@@ -1,0 +1,106 @@
+// Tarayıcı regresyon testleri. Çalıştırma: node --test tests/regresyon.test.js
+// Gerekli: Playwright (npm i -D playwright && npx playwright install chromium)
+// Başka bir kopyayı sınamak için: UYGULAMA=/yol node --test tests/regresyon.test.js
+const {test,before,after}=require('node:test'),assert=require('node:assert/strict');
+const http=require('http'),fs=require('fs'),path=require('path');
+const {chromium}=require('playwright');
+const ROOT=path.resolve(process.env.UYGULAMA||path.join(__dirname,'..'));
+const MIME={'.html':'text/html','.js':'text/javascript','.json':'application/json','.png':'image/png'};
+const SEED={zm2:JSON.stringify({setupDone:true,welcome:false,themeV:2,ts:1})};
+let browser;
+before(async()=>{browser=await chromium.launch()});
+after(async()=>{await browser.close()});
+
+// Her test kendi sunucusunu ve tarayıcı profilini kullanır.
+async function uygulama(fn,{seed=SEED,ctx={}}={}){
+  const st={hata:false,sw:null},errs=[];
+  const srv=http.createServer((q,r)=>{
+    const p=q.url.split('?')[0];
+    if(p==='/onceki'){r.writeHead(200,{'content-type':'text/html'});return r.end('önceki')}
+    if(st.hata){r.writeHead(503,{'content-type':'text/html'});return r.end('SUNUCU HATASI')}
+    const f=path.join(ROOT,p==='/'?'index.html':p);
+    if(!fs.existsSync(f)){r.writeHead(404);return r.end()}
+    r.writeHead(200,{'content-type':MIME[path.extname(f)]||'text/plain','cache-control':'no-store'});
+    r.end(p==='/sw.js'&&st.sw?st.sw:fs.readFileSync(f));
+  });
+  await new Promise(r=>srv.listen(0,r));
+  const c=await browser.newContext({viewport:{width:390,height:844},baseURL:'http://localhost:'+srv.address().port,...ctx});
+  await c.addInitScript(s=>{if(location.pathname==='/'&&!localStorage.getItem('test_seed')){localStorage.setItem('test_seed','1');for(const k in s)localStorage.setItem(k,s[k])}},seed);
+  const sayfa=async()=>{const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));return p};
+  try{await fn({c,sayfa,st});assert.deepEqual(errs,[],'sayfada JS hatası')}
+  finally{await c.close();srv.closeAllConnections();srv.close()}
+}
+const T=(ad,fn,opt)=>test(ad,()=>uygulama(fn,opt));
+// waitForFunction, async koşulun sonucunu beklemez; bu yüzden elle yoklanır.
+const bekle=async(p,fn)=>{const son=Date.now()+5000;for(;;){if(await p.evaluate(fn))return;if(Date.now()>son)throw new Error('zaman aşımı: '+fn);await p.waitForTimeout(50)}};
+const hazirSW=async p=>{await p.goto('/');await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>1));await bekle(p,()=>!!navigator.serviceWorker.controller);await p.reload();await bekle(p,async()=>!!(await caches.match('./index.html')))};
+const gorunur=(p,v)=>p.evaluate(v=>{Object.defineProperty(document,'visibilityState',{value:v,configurable:true});document.dispatchEvent(new Event('visibilitychange'))},v);
+
+test.describe('uygulama',{concurrency:4},()=>{
+T('tüm ekranlar, bölümler ve maddeler açılır',async({sayfa})=>{const p=await sayfa();await p.goto('/');
+  for(const k of['lib','count','stats','set','today']){await p.click(`#tabbar button[data-k=${k}]`);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,k+' yatay taşıyor')}
+  const r=await p.evaluate(()=>{Object.keys(SUBS).forEach(k=>openSub(k));closeSub();ORDER.concat(['fav','k:kor']).forEach(k=>openCat(k));const ids=I.map(x=>x.id);ids.forEach(id=>openItem(id,[id]));return{n:ids.length,u:new Set(ids).size}});
+  assert.deepEqual(r,{n:251,u:251})});
+
+T('sayma, geri alma ve hedef; yenilemede korunur',async({sayfa})=>{const p=await sayfa();await p.goto('/');
+  await p.evaluate(()=>{S.tg.b1=3;openItem('b1',['b1'])});for(let i=0;i<4;i++)await p.click('#rring');await p.click('#rminus');await p.reload();
+  assert.deepEqual(await p.evaluate(()=>[S.today.b1,S.all.b1,S.hist[S.day],isDone(get('b1'))]),[3,3,3,true])});
+
+T('yedek dışa/içe aktarma; bozuk yedek reddedilir',async({sayfa})=>{const p=await sayfa();await p.goto('/');
+  assert.deepEqual(await p.evaluate(()=>{setCount('b1',42);S.fav.b2=1;const id=customSave(null,{t:'deneme',n:5}),j=exportJSON();setCount('b1',0);S.fav={};customDelete(id);return[importData(j,'replace'),S.today.b1,!!S.fav.b2,S.custom.length,importData('{bozuk','merge'),S.today.b1]}),[true,42,true,1,false,42])});
+
+T('bozuk kayıt aynadan kurtarılır',async({sayfa})=>{const p=await sayfa();await p.goto('/');assert.equal(await p.evaluate(()=>S.all.b1),7)},
+  {seed:{zm2:'{bozuk',zm2_mirror:JSON.stringify({all:{b1:7},setupDone:true,welcome:false,ts:5})}});
+
+T('çevrimdışı açılır; sunucu hatası önbelleği bozmaz',async({c,sayfa,st})=>{const p=await sayfa();await hazirSW(p);
+  st.hata=true;await p.goto('/');assert.equal(await p.title(),'Zikirmatik');
+  await c.setOffline(true);await p.goto('/');assert.equal(await p.title(),'Zikirmatik')});
+
+T('eski service worker’dan geçiş: veri durur, yalnızca kendi eski önbelleği silinir',async({sayfa,st})=>{
+  st.sw="self.addEventListener('install',e=>e.waitUntil(caches.open('zikirmatik-4.0.0-a2').then(c=>c.add('./index.html')).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));";
+  const p=await sayfa();await p.goto('/');await bekle(p,()=>!!navigator.serviceWorker.controller);
+  await p.evaluate(()=>{setCount('b1',9);save();flush();return caches.open('baska-uygulama')});
+  st.sw=null;await p.evaluate(()=>navigator.serviceWorker.getRegistration().then(r=>r.update()).then(()=>1));
+  await bekle(p,async()=>{const k=await caches.keys();return k.some(x=>x.startsWith('zikirmatik-'))&&!k.includes('zikirmatik-4.0.0-a2')});
+  assert.ok((await p.evaluate(()=>caches.keys())).includes('baska-uygulama'));
+  await p.reload();assert.equal(await p.evaluate(()=>S.today.b1),9)});
+
+T('iki sekme: sıfırlama/silme yayılır, sayılar kaybolmaz, açık zikir değişmez',async({sayfa})=>{const a=await sayfa(),b=await sayfa();await a.goto('/');await b.goto('/');
+  await a.evaluate(()=>{setCount('b1',50);S.fav.b1=1;customSave(null,{t:'silinecek'});flush()});await bekle(b,()=>S.today.b1===50&&S.custom.length===1);
+  await b.evaluate(()=>openItem('b2',['b2']));await bekle(a,()=>S.recent[0]==='b2');
+  await a.evaluate(()=>{openItem('b3',['b3']);setCount('b1',0);delete S.fav.b1;customDelete(S.custom[0].id);flush()});
+  await bekle(b,()=>S.today.b1===0);
+  assert.deepEqual(await b.evaluate(()=>[S.sel,!!S.fav.b1,S.custom.length]),['b2',false,0]);
+  for(const[p,n]of[[a,3],[b,2],[a,1]]){for(let i=0;i<n;i++)await p.click('#rring');await p.evaluate(()=>flush());await p.waitForTimeout(150)}
+  for(const p of[a,b])assert.deepEqual(await p.evaluate(()=>[S.today.b3,S.today.b2]),[4,2])});
+
+T('iki sekme: tüm verileri silme öteki sekmeden geri yazılmaz',async({sayfa})=>{const a=await sayfa(),b=await sayfa();await a.goto('/');await b.goto('/');
+  await a.evaluate(()=>{setCount('b1',50);save();flush()});await bekle(b,()=>S.today.b1===50);
+  await a.evaluate(()=>{wipeAll()});await bekle(b,()=>!S.all.b1);await b.evaluate(()=>{save();flush()});
+  assert.equal(await b.evaluate(()=>JSON.parse(localStorage.zm2).all.b1),undefined)});
+
+T('arka planda geçen süre zikir süresine eklenmez',async({sayfa})=>{const p=await sayfa();await p.clock.install();await p.goto('/');
+  await p.clock.runFor(10000);await gorunur(p,'hidden');await p.clock.fastForward(3*3600e3);await gorunur(p,'visible');await p.clock.runFor(10000);await gorunur(p,'hidden');
+  const ms=await p.evaluate(()=>S.totalMs);assert.ok(ms>19000&&ms<25000,String(ms))});
+
+T('uygulama açıkken gece yarısı yeni gün başlar',async({sayfa})=>{const p=await sayfa();await p.clock.install({time:new Date('2026-12-21T23:58:00+03:00')});await p.goto('/');
+  await p.evaluate(()=>{setCount('b1',50);save();refresh()});await p.clock.runFor(200000);
+  assert.deepEqual(await p.evaluate(()=>[S.day,todayTotal(),S.hist['2026-12-21'],S.all.b1,document.querySelector('#today .big').textContent]),['2026-12-22',0,50,50,'0'])},{ctx:{timezoneId:'Europe/Istanbul'}});
+
+T('sayı elle girilince süreç günü işaretlenir, geri alınca kalkar',async({sayfa})=>{const p=await sayfa();await p.goto('/');
+  await p.evaluate(()=>{S.progs.push({id:'p1',item:'b1',days:7,start:S.day,done:{}});openItem('b1',['b1']);countSheet('b1')});
+  await p.fill('#asheet input','100');await p.click('#asheet button.full');assert.equal(await p.evaluate(()=>S.progs[0].done[S.day]),1);
+  await p.click('#toast .tundo');assert.deepEqual(await p.evaluate(()=>[S.progs[0].done,S.today.b1]),[{},0])});
+
+T('geri tuşu: kökte basıldıktan sonra açılan katmanı kapatır, uygulamadan çıkmaz',async({sayfa})=>{const p=await sayfa();await p.goto('/onceki');await p.goto('/');
+  const geri=()=>p.evaluate(()=>{setTimeout(()=>history.back(),0)}).then(()=>p.waitForTimeout(400));
+  await p.click('#tabbar button[data-k=lib]');await p.waitForTimeout(200);await geri();
+  await p.click('.cc[data-k=b]');await p.waitForTimeout(400);assert.equal(await p.evaluate(()=>topLayer()),'cat');
+  await geri();assert.equal(new URL(p.url()).pathname,'/');assert.equal(await p.evaluate(()=>topLayer()),null);
+  await geri();await geri();assert.equal(new URL(p.url()).pathname,'/onceki')});
+
+T('anahtarlar ve kaydırıcılar ekran okuyucuya ad ve durum bildirir',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.click('#tabbar button[data-k=set]');await p.evaluate(()=>openSub('sound'));
+  const sw=p.getByRole('switch',{name:'Titreşim'});assert.equal(await sw.getAttribute('aria-checked'),'true');await sw.click();
+  assert.equal(await sw.getAttribute('aria-checked'),'false');assert.equal(await p.evaluate(()=>S.vib),false);
+  assert.equal(await p.getByRole('slider',{name:'Ses seviyesi'}).count(),1)});
+});
