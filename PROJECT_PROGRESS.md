@@ -13,7 +13,7 @@ Aşama 5 (Kur'an): okunuş ve anlamla çalışır durumda (kullanıcı 2026-12-2
 ## Çözülmemiş hatalar ve engeller
 - YAYIN ENGELİ: site artık derleme ister. GitHub Pages kök klasörü yayınlıyorsa bu dal `main`e birleştirildiğinde site AÇILMAZ. Önce Pages'in `dist/` yayınlaması sağlanmalı (GitHub Actions). Ayar buradan okunamadı.
 - GitHub push 403: Claude GitHub App erişimi yok. Bütün commit'ler yalnızca yerelde.
-- Ağ: ahmedhulusi.org açık (kullanıcı izin verdi); tanzil.net kapalı (kullanıcı 2026-12-21'de reddetti, yeniden sorma).
+- Ağ: ahmedhulusi.org ve hadeethenc.com açık (kullanıcı izin verdi); tanzil.net kapalı (kullanıcı 2026-12-21'de reddetti, yeniden sorma).
 - npm'deki Arapça metin kopyalarının karşılaştırılması ve quran-meta'nın çalıştırılması izin denetiminde engellendi; dolanılmadı.
 - Safari/iPhone ve gerçek Android'de test yapılmadı.
 - Saatli kayıtlar 4.1.0-a2 öncesi günler için yoktur; ekranda böyle yazılır.
@@ -21,6 +21,6 @@ Aşama 5 (Kur'an): okunuş ve anlamla çalışır durumda (kullanıcı 2026-12-2
 ## Son başarılı testler
 2026-12-21: 34/34 (Chromium), tip denetimi temiz.
 ## Bir sonraki somut işlem
-251 madde kitapla karşılaştırıldı (sonuç SOURCES'ta), x8 ve 4 okunuş düzeltildi. Aşama 6, 1. adım (36 rivayetin kaynağı) bitti; commit onayı bekleniyor. Uygulamaya hadis metni eklenmedi. Sonra 2. adım: izinli Türkçe hadis kaynağı.
+251 madde kitapla karşılaştırıldı (sonuç SOURCES'ta), x8 ve 4 okunuş düzeltildi. Aşama 6, 1. adım (36 rivayetin kaynağı) bitti ve commit edildi (1301de4). 2. adımda HadeethEnc bulundu ve incelendi; uygulamaya hadis metni eklenmedi. Kullanıcının kaynak ve kapsam kararı bekleniyor.
 ## Kullanıcıdan beklenen onaylar
 Arapça metin dosyası; GitHub erişimi.

@@ -10,6 +10,7 @@ Son bakış: 2026-12-21. "Arama özeti" = asıl sayfa bu ortamdan açılamadı; 
 | [adhan](https://github.com/batoulapps/adhan-js) 4.4.6 | Vakit/kıble hesabı | MIT. Türkiye yöntemi kendi belgesinde "yaklaşık" | Doğrudan |
 | [quran-meta](https://github.com/quran-center/quran-meta) 7.1.0 | Cüz/sure bilgisi | MIT; içerik doğruluğu denetlenmedi | Lisans npm'den |
 | [fawazahmed0 hadith-api](https://github.com/fawazahmed0/hadith-api) | Hadis | Depo "kamu malı" diyor; bu, çevirilerin hak sahibinin izni anlamına gelmez | Yalnızca lisans dosyası |
+| [HadeethEnc](https://hadeethenc.com/tr/home) Türkçe v1.71.0 (2026-09-20), 2150 hadis | Hadis metni | Yeniden yayınlanabilir: içerik değiştirilemez/eklenemez/çıkarılamaz; kaynak (HadeethEnc.com) ve sürüm yazılır; hatalar siteye bildirilir; son sürüme güncellenir; uygunsuz reklam olmaz. Seçme yapmanın "çıkarma" sayılıp sayılmadığı yazmıyor | Doğrudan (ana sayfa, 2026-12-21) |
 | Diyanet Hadislerle İslam | Hadis | Kullanım izni/API bulunamadı; Diyanet'e sorulmalı | Bulunamadı |
 
 Tanzil metin şartları, `@muslims-community/quran` 1.1.0 paketinin lisans notunda aktarıldığı biçimiyle: CC BY 3.0; metin değiştirilemez; kaynak ve tanzil.net bağlantısı gösterilir; telif notu metinle birlikte bulunur. İkinci elden bilgidir, resmî sayfadan doğrulanmadı.
@@ -24,5 +25,7 @@ Madde kayıtları: `src/content/sources.json`. Âyet numaraları 2026-12-21'de [
 ### Rivayetler
 2026-12-21: 36 maddenin rivayeti Kütüb-i Sitte ve Muvatta'nın Arapça metninde (fawazahmed0/hadith-api, yalnızca denetim için; metin uygulamaya eklenmedi) ayırt edici ifadeyle arandı, bulunan hadisler kitabın anlatımıyla okunarak karşılaştırıldı. Denetim: `tools/hadis-denetimi.cjs`. Numaralar bu veri kümesinin sıralamasıdır; Müslim'de Abdülbâkî numarası. Basılı nüshayla karşılaştırılmadı. "Zayıf sayan âlimler vardır" notları aynı kümedeki değerlendirmelere (Elbânî, Ahmed Şâkir, Zübeyr Ali Zey vb.) dayanır.
 Mişkât, Dârimî ve Riyâzü's-Sâlihîn (AhmedBaset/hadith-json) ek olarak tarandı; Ahmed b. Hanbel'in Müsned'i o kümede eksik. Taberânî, Hâkim ve Beyhakî'nin eserlerine bakılamadı.
+### HadeethEnc incelemesi (2026-12-21; uygulamaya eklenmedi)
+Türkçe CSV'de eser adı ve sıhhat derecesi var, hadis numarası yok. Sitede bakılan 40 hadisin 21'inde numara vardı; karşılaştırılabilen 20'sinden 17'si Arapça metinle uyuştu, bu yüzden site numarası denetimsiz alınmamalı. Arapça metin eşleştirmesiyle (üçlü kelime, en az %80) 1536 hadise Kütüb-i Sitte/Muvatta'da aday bulundu; aday numaralar tek tek doğrulanmadı.
 ## Kayıt alanları (yeni içerik)
 kaynak adı, bağlantı, alındığı tarih, tür, telif/kullanım durumu, doğrulayan
