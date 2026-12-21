@@ -5,6 +5,7 @@ import { applyGlass, applyTheme } from "../../ui/theme.js";
 import { goTab } from "../../app/navigation.js";
 import { I } from "../../content/library.js";
 import { openCat } from "../library/library.js";
+import { HADISLER, hadisSifirla } from "../hadith/hadith.ts";
 import { openSub, themeSheet, THN } from "../settings/settings.js";
 import { ACH } from "../zikir/progress.js";
 
@@ -54,6 +55,13 @@ export function renderMore(): void {
       lnk("📚 Dua ve zikir kütüphanesi", I.length + " zikir, dua ve âyet", () => goTab("lib")),
       lnk("⭐ Favoriler ve klasörler", favori + " favori", () => openCat("fav")),
       lnk("🛡️ Korunma duaları", "Kitaptaki özel bölüm", () => openCat("k:kor")),
+    ),
+    secT("Hadis"),
+    grp(
+      lnk("📜 Hadisler", HADISLER.length + " sahih hadis, arama ve favoriler", () => {
+        hadisSifirla();
+        openCat("hadis");
+      }),
     ),
     secT("Takip"),
     grp(

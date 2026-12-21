@@ -11,6 +11,7 @@
 | Serbest sayaç, hafta/ay/yıl toplamları, günlük program | Geçti |
 | Dosyadan geri yükleme (bozuk dosya dahil) | Geçti |
 | Her maddede kaynak kaydı; hadis numarası ya da neden bulunmadığı görünür | Geçti |
+| Hadisler ekranı: veri, arama, konu, favori, yedek, dar ekran | Geçti |
 | `tools/hadis-denetimi.cjs`: 41 numara Arapça metinle uyuşuyor; bozuk numarayı yakalıyor | Geçti |
 | Âyet numaraları (`tools/ayet-denetimi.cjs`) | 77/77 uyuştu |
 | Vakit ve konu bölümleri maddelerin notuyla uyumlu | Geçti |

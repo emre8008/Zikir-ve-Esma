@@ -245,6 +245,18 @@ T('Kur’an metni çevrimdışı açılır; yüklenemezse söyler ve yeniden den
   await c.setOffline(false);await p.evaluate(async()=>{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();for(const k of await caches.keys())await caches.delete(k)});
   await p.goto('/onceki');await p.goto('/');st.hata=true;await p.click('#tabbar button[data-k=quran]');await p.getByText(/Metin yüklenemedi/).waitFor();st.hata=false;await p.getByRole('button',{name:'Yeniden dene'}).click();await p.getByText('Mushaf sırası').waitFor()});
 
+T('hadisler: veri tam, arama, konu, favori, paylaşma metni; favori yedekte taşınır',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.click('#tabbar button[data-k=more]');await p.getByRole('button',{name:/Hadisler/}).click();await p.locator('.hkart').first().waitFor();
+  const r=await p.evaluate(()=>({n:HADISLER.length,id:new Set(HADISLER.map(h=>h.id)).size,kotu:HADISLER.filter(h=>!h.metin||!h.ar||h.derece!=='Sahih Hadis'||!h.no.length||h.no.some(x=>!/^(Buhârî|Müslim|Ebû Dâvûd|Tirmizî|Nesâî|İbn Mâce) [1-9]\d*$/.test(x))).length,pay:hadisMetni(HADISLER.find(h=>h.id==='5516'))}));
+  assert.deepEqual([r.n,r.id,r.kotu],[98,98,0]);assert.equal(await p.locator('.hkart').count(),98);assert.match(r.pay,/^Ebû Hureyre.*— Buhârî 6405 · Sahih Hadis\nKaynak: HadeethEnc\.com · sürüm 1\.71\.0\nhttps:\/\/hadeethenc\.com\/tr\/browse\/hadith\/5516$/s);
+  await p.fill('#catb input[type=search]','buhari 6405');assert.equal(await p.locator('.hkart').count(),1);await p.getByRole('button',{name:'Favorilere ekle'}).click();
+  await p.fill('#catb input[type=search]','zzzz');await p.getByText('Sonuç bulunamadı').waitFor();await p.fill('#catb input[type=search]','');await p.getByRole('button',{name:'Günlük hayat',exact:true}).click();assert.equal(await p.locator('.hkart').count(),9);
+  await p.getByRole('button',{name:'★ Favoriler'}).click();assert.equal(await p.locator('.hkart').count(),1);await p.getByRole('button',{name:'Arapça ve paylaş'}).click();assert.equal(await p.locator('.har[dir=rtl][lang=ar]').count(),1);await p.getByRole('button',{name:'Kapat'}).click();
+  assert.deepEqual(await p.evaluate(()=>{const j=exportJSON();S.hFav={};importData(j,'replace');return[S.hFav,sanitize({hFav:{'5516':1,'<x>':1,'5475':0}}).hFav,mergeState({hFav:{a:1},ts:1},{hFav:{b:1},ts:2}).hFav]}),[{'5516':1},{'5516':1},{a:1,b:1}]);
+  await p.getByRole('button',{name:'Favorilerden çıkar'}).click();await p.getByText(/yıldızına dokunup/).waitFor();await p.goBack();await p.waitForTimeout(300);assert.equal(await p.evaluate(()=>CATV),null)});
+
+T('hadis ekranı dar ekran ve büyük yazıda taşmaz',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.evaluate(()=>{S.uiz=130;S.fsMe=3;save();applyAll();goTab('more');openCat('hadis')});await p.waitForTimeout(500);
+  assert.equal(await p.evaluate(()=>{const e=document.querySelector('#catb');return e.scrollWidth>e.clientWidth}),false)},{ctx:{viewport:{width:320,height:568}}});
+
 T('uzun âyetler dar ekran ve büyük yazıda taşmaz',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.evaluate(async()=>{await kuranYukle();S.uiz=130;S.fsTr=3;S.fsMe=3;save();applyAll();goTab('quran')});
   const tasma=()=>p.evaluate(()=>['#quran','#catb'].map(q=>{const e=document.querySelector(q);return e.scrollWidth>e.clientWidth}));
   for(const n of[2,20,73,114]){await p.evaluate(n=>sureAc(n),n);await p.waitForTimeout(500);assert.deepEqual(await tasma(),[false,false],'sûre '+n)}},{ctx:{viewport:{width:320,height:568}}});

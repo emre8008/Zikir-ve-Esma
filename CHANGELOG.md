@@ -1,5 +1,6 @@
 # Değişiklik Günlüğü
-## Aşama 6, 1. adım (yayınlanmadı)
+## 4.1.0-a6 (yayınlanmadı)
+- Yeni: Hadisler ekranı (Daha Fazla): 98 sahih hadis, Türkçe ve Arapça metin, eser ve numara, konular, arama, favori, kopyalama/paylaşma
 - Yeni: rivayet içeren 25 maddede hadis eseri ve numarası; bulunamayan, tartışmalı ya da hadis olmayan nakiller açıkça yazılır
 ## 4.1.0-a5 (yayınlanmadı)
 - Düzeltildi: tespih namazı tarifinde fazladan yazılmış bir 10'luk tespih (rekât başına 75)

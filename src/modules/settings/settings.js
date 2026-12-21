@@ -940,6 +940,10 @@ export const SUBS = {
     (h) => {
       const L = [
           [
+            "4.1.0-a6",
+            "Hadisler: eser ve numarasıyla 98 sahih hadis; arama, konular, favoriler ve paylaşma. Zikirlerdeki rivayetlere hadis kaynağı bilgisi",
+          ],
+          [
             "4.1.0-a5",
             "Kur’an okuma: 114 sûrenin okunuşu ve Ahmed Hulûsi’nin anlamı; arama, mushaf ve nüzûl sırası, kaldığın yerden devam, favori âyetler, hatim ve günlük hedef, gece okuma",
           ],

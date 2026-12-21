@@ -3637,3 +3637,52 @@ h1.lg,
 #p-cat.gece .nav::before {
   background: #000;
 }
+
+/* ===== Aşama 6: Hadisler ===== */
+.hcip {
+  margin: 12px 0 4px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.hcip::-webkit-scrollbar {
+  display: none;
+}
+.hcip button {
+  flex: none;
+  min-height: var(--tap);
+  color: var(--ink);
+}
+.hcip button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--tint);
+  font-weight: 600;
+}
+.hkart {
+  padding: 16px 0 12px;
+  border-bottom: 0.5px solid var(--line);
+}
+.hkart p {
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+.hkart .kan {
+  white-space: pre-line;
+}
+.hkart .rsub {
+  white-space: normal;
+}
+.halt {
+  display: flex;
+  gap: 8px;
+}
+.halt .ano {
+  margin: 0;
+}
+.har {
+  font-size: 22px;
+  line-height: 1.9;
+  text-align: right;
+  color: var(--ink);
+  margin: 0 0 14px;
+  overflow-wrap: anywhere;
+}

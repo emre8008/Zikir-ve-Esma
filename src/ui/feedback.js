@@ -298,6 +298,7 @@ export function showNews() {
   sheet("Zikirmatik " + VER + " · Yenilikler", (a) => {
     const g = mk("div", "group");
     [
+      ["📜", "Hadisler", "Daha Fazla’da 98 sahih hadis: eser ve numara, konular, arama, favoriler."],
       [
         "📖",
         "Kur’an okuma",

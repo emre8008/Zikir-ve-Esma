@@ -1,6 +1,6 @@
 # Kararlar
 ## Bekleyen
-- K4 Hadis kaynağı: izinli kaynak bulunana kadar modül boş/bağlantılı kalsın (öneri).
+- K4 Hadis kaynağı: HadeethEnc (kullanıcı onayı, 2026-12-21). Yalnızca hadis metni alınır, açıklamalar alınmaz; Ahmed Hulûsi içeriğinden ayrı tutulur.
 - K5 Diyanet API başvurusunu kim yapacak? Onay gelene kadar "yaklaşık hesap" etiketiyle adhan (öneri).
 - K6 Bildirim yolu: web push sunucusu mu, Capacitor mağaza uygulaması mı? (öneri: Capacitor)
 ## Alınan

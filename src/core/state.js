@@ -101,6 +101,9 @@ export let S = {
   /* Kur’an: favori âyetler, kalınan yer, hatim ilerlemesi (sûre → âyet), hatim no, biten hatimler, günlük âyet */
   /** @type {Record<string, number>} */
   kFav: {},
+  /** Favori hadisler
+   * @type {Record<string, number>} */
+  hFav: {},
   /** @type {{ s: number, a: number, ts: number } | null} */
   kSon: null,
   /** @type {Record<string, number>} */

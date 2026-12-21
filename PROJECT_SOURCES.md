@@ -25,7 +25,9 @@ Madde kayıtları: `src/content/sources.json`. Âyet numaraları 2026-12-21'de [
 ### Rivayetler
 2026-12-21: 36 maddenin rivayeti Kütüb-i Sitte ve Muvatta'nın Arapça metninde (fawazahmed0/hadith-api, yalnızca denetim için; metin uygulamaya eklenmedi) ayırt edici ifadeyle arandı, bulunan hadisler kitabın anlatımıyla okunarak karşılaştırıldı. Denetim: `tools/hadis-denetimi.cjs`. Numaralar bu veri kümesinin sıralamasıdır; Müslim'de Abdülbâkî numarası. Basılı nüshayla karşılaştırılmadı. "Zayıf sayan âlimler vardır" notları aynı kümedeki değerlendirmelere (Elbânî, Ahmed Şâkir, Zübeyr Ali Zey vb.) dayanır.
 Mişkât, Dârimî ve Riyâzü's-Sâlihîn (AhmedBaset/hadith-json) ek olarak tarandı; Ahmed b. Hanbel'in Müsned'i o kümede eksik. Taberânî, Hâkim ve Beyhakî'nin eserlerine bakılamadı.
-### HadeethEnc incelemesi (2026-12-21; uygulamaya eklenmedi)
+### Hadisler (`src/content/hadis.json`)
+HadeethEnc Türkçe 1.71.0 içinden, metni değiştirilmeden 98 sahih hadis; açıklama ve faydalar alınmadı. Seçki Türkçe metin Arapçasıyla okunarak yapıldı. Üretim: `tools/hadis-hazirla.cjs`. Numara, hadisin Arapça sözündeki bütün üçlü kelime dizileri o numaradaki metinde geçiyorsa yazılır; Müslim'de Abdülbâkî numarası. Basılı nüshayla karşılaştırılmadı. Seçki yapmanın şartlara uygunluğu siteye sorulmadan yayınlanmamalı.
+### HadeethEnc incelemesi (2026-12-21)
 Türkçe CSV'de eser adı ve sıhhat derecesi var, hadis numarası yok. Sitede bakılan 40 hadisin 21'inde numara vardı; karşılaştırılabilen 20'sinden 17'si Arapça metinle uyuştu, bu yüzden site numarası denetimsiz alınmamalı. Arapça metin eşleştirmesiyle (üçlü kelime, en az %80) 1536 hadise Kütüb-i Sitte/Muvatta'da aday bulundu; aday numaralar tek tek doğrulanmadı.
 ## Kayıt alanları (yeni içerik)
 kaynak adı, bağlantı, alındığı tarih, tür, telif/kullanım durumu, doğrulayan
