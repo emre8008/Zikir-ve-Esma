@@ -1,4 +1,6 @@
 # Değişiklik Günlüğü
+## Aşama 6, 1. adım (yayınlanmadı)
+- Yeni: rivayet içeren 25 maddede hadis eseri ve numarası; bulunamayan, tartışmalı ya da hadis olmayan nakiller açıkça yazılır
 ## 4.1.0-a5 (yayınlanmadı)
 - Düzeltildi: tespih namazı tarifinde fazladan yazılmış bir 10'luk tespih (rekât başına 75)
 - Düzeltildi: Fâtiha, Alak 1-5, Fetih 1-3 ve Felak-Nâs okunuşları kitaptaki yazıma çevrildi

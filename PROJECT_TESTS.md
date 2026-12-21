@@ -10,7 +10,8 @@
 | Saatli geçmiş, arşiv, veritabanı yokken çalışma | Geçti |
 | Serbest sayaç, hafta/ay/yıl toplamları, günlük program | Geçti |
 | Dosyadan geri yükleme (bozuk dosya dahil) | Geçti |
-| Her maddede kaynak kaydı; doğrulanmamış rivayet görünür | Geçti |
+| Her maddede kaynak kaydı; hadis numarası ya da neden bulunmadığı görünür | Geçti |
+| `tools/hadis-denetimi.cjs`: 41 numara Arapça metinle uyuşuyor; bozuk numarayı yakalıyor | Geçti |
 | Âyet numaraları (`tools/ayet-denetimi.cjs`) | 77/77 uyuştu |
 | Vakit ve konu bölümleri maddelerin notuyla uyumlu | Geçti |
 | Kur'an: 114/6236, boş âyet yok, arama, kaldığın yer, hatim, yedek, çevrimdışı, 320 px taşma | Geçti |

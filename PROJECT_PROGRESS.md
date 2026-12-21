@@ -21,6 +21,6 @@ Aşama 5 (Kur'an): okunuş ve anlamla çalışır durumda (kullanıcı 2026-12-2
 ## Son başarılı testler
 2026-12-21: 34/34 (Chromium), tip denetimi temiz.
 ## Bir sonraki somut işlem
-251 madde kitapla karşılaştırıldı (sonuç SOURCES'ta), x8 ve 4 okunuş düzeltildi. Aşama 6 (hadis) için kullanıcı onayı bekleniyor.
+251 madde kitapla karşılaştırıldı (sonuç SOURCES'ta), x8 ve 4 okunuş düzeltildi. Aşama 6, 1. adım (36 rivayetin kaynağı) bitti; commit onayı bekleniyor. Uygulamaya hadis metni eklenmedi. Sonra 2. adım: izinli Türkçe hadis kaynağı.
 ## Kullanıcıdan beklenen onaylar
 Arapça metin dosyası; GitHub erişimi.

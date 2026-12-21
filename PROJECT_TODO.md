@@ -11,7 +11,9 @@
 - [ ] Şifa bölümü (kaynaklı içerik gerekir)
 - [x] Metin, anlam ve sayıların kitapla karşılaştırılması; bulunan hata (x8) düzeltildi
 - [x] a1, a6, a7, a11 okunuşları kitaptaki yazıma çevrildi
-- [ ] 36 rivayetin hadis eseri ve numarası
+- [x] 36 rivayetin kaynak araştırması: 25 maddede eser ve numara bulundu, 7 madde kitapta hadis olarak geçmiyor, 4 maddenin kaynağı bulunamadı (s4, x6, y3, z29)
+- [ ] Bu 4 madde ile t6, a11, x3, y1 notlarındaki kısmî eksikler için Taberânî, Beyhakî gibi eserlere bakılması
+- [ ] Aşama 6, 2. adım: izinli Türkçe hadis metni kaynağı (kullanıcı onayı gerekir)
 - [ ] Arapça yazılışlar (izinli kaynak gerekir)
 ## Aşama 5 (onaylandı)
 - [x] Okunuş ve anlam: kaynak, izin, 114 sûre / 6236 âyet denetimi
