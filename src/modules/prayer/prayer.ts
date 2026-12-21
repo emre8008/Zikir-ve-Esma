@@ -8,6 +8,7 @@ import { openSub } from "../settings/settings.js";
 import { konumAl, YERLER, yerAdi, yerOku, yerSec, yerYaz } from "../../services/place.ts";
 import { kalan, saat, siradaki, vakitler } from "../../services/times.ts";
 import type { Yer } from "../../services/times.ts";
+import { vakitHatirlat } from "./reminder.ts";
 import { kibleKarti, pusulaKapat } from "./qibla.ts";
 
 function kaydet(y: Yer): void {
@@ -101,7 +102,7 @@ function baglantilar(): HTMLElement[] {
     secT("Namaz için"),
     grp(
       lnk("🕌 Namaz sûre ve duaları", "Okunuş ve anlam", () => openCat("m")),
-      lnk("⏰ Takvim hatırlatması", "Sabah ve akşam zikri için", () => openSub("remind", "Namaz")),
+      lnk("⏰ Zikir hatırlatması", "Sabah ve akşam zikri için", () => openSub("remind", "Namaz")),
     ),
   ];
 }
@@ -169,7 +170,10 @@ export function renderPrayer(secili?: Yer): void {
   }, 5000);
   h.append(
     mk("div", "vara"),
-    grp(lnk("📅 7 günlük vakitler", "", () => hafta(y))),
+    grp(
+      lnk("📅 7 günlük vakitler", "", () => hafta(y)),
+      lnk("🔔 Vakitleri takvime ekle", "Seçtiğin vakitlerde telefonun uyarsın", () => vakitHatirlat(y)),
+    ),
     foot(
       "Yaklaşık hesap: resmî Diyanet takvimi değildir, birkaç dakika fark olabilir. " +
         "Oruca başlarken ve iftarda resmî takvimi ya da ezanı esas al." +

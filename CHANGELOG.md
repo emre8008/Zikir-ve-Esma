@@ -1,4 +1,7 @@
 # Değişiklik Günlüğü
+## 4.1.0-a8 (yayınlanmadı)
+- Yeni: namaz vakitleri için 30 günlük takvim dosyası; vakit ve 0/5/10/15/30 dakika önce seçimi, bitmeden yenileme hatırlatması
+
 ## 4.1.0-a7 (yayınlanmadı)
 - Yeni: Namaz ekranı: altı vakit (yaklaşık hesap), kalan süre, 7 günlük liste, kıble açısı ve canlı pusula
 - Yer: 81 il ve 903 ilçe ya da bir kezlik konum; yalnızca cihazda saklanır

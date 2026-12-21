@@ -2,7 +2,7 @@
 ## Bekleyen
 - K4 Hadis kaynağı: HadeethEnc (kullanıcı onayı, 2026-12-21). Yalnızca hadis metni alınır, açıklamalar alınmaz; Ahmed Hulûsi içeriğinden ayrı tutulur.
 - K5 Diyanet API başvurusunu kim yapacak? Onay gelene kadar "yaklaşık hesap" etiketiyle adhan (kullanıcı onayı, 2026-12-21).
-- K6 Bildirim yolu: web push sunucusu mu, Capacitor mağaza uygulaması mı? (öneri: Capacitor)
+- K6 Bildirim yolu: şimdilik takvim dosyası (kullanıcı onayı, 2026-12-21). Sunucu yok, bildirim izni istenmez. Mağaza uygulaması (Capacitor) kararı yayın aşamasında.
 ## Alınan
 - 2026-12-21 K3: kullanıcı metnin ahmedhulusi.org'dan alınmasını istedi. "Kur'ân-ı Kerîm Çözümü" e-kitabının telif sayfası yayınlamaya izin veriyor; şartlar: parasız ve karşılıksız, aslına tümüyle sadık, kaynak belirtilerek. SONUÇ: bu metin uygulamada kaldıkça uygulama ücretli olamaz, metin değiştirilemez.
 - 2026-12-21 Teknik: Kur'an metninde site esas; sitede eksik ya da kod kalıntılı 7 âyet (2:34, 3:155, 5:76, 7:75, 11:73, 22:24, 65:12) bütün hâlinde kitaptan. Âyet içinde iki sürüm karıştırılmaz. Besmele satırı kitaptaki gibi (Tevbe'de yok).

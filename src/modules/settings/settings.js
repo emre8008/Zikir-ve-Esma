@@ -620,6 +620,7 @@ export const SUBS = {
           srow("Akşam zikri", mk("span", "rsub", S.rPm)),
           act("Saatleri ayarla ve takvime ekle…", remindSheet),
         ),
+        foot("Namaz vakitleri için hatırlatma: Namaz ekranı › Vakitleri takvime ekle."),
         secT("Bildirim"),
         grp(
           srow(
@@ -943,6 +944,7 @@ export const SUBS = {
     "Sürüm geçmişi",
     (h) => {
       const L = [
+          ["4.1.0-a8", "Namaz vakitleri için 30 günlük takvim hatırlatması: vakit ve kaç dakika önce seçimi"],
           ["4.1.0-a7", "Namaz vakitleri (yaklaşık hesap), sıradaki vakte kalan süre, 7 günlük liste ve kıble yönü"],
           [
             "4.1.0-a6",

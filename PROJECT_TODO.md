@@ -28,6 +28,8 @@
 ## Kullanıcıda
 - [ ] GitHub App erişimi; Tanzil "Uthmani" metin dosyası
 - [x] Aşama 7: vakit (yaklaşık hesap), yer seçimi, kıble
+- [x] Aşama 8: namaz vakitleri takvim hatırlatması (.ics)
+- [ ] Takvim dosyasını gerçek iPhone ve Android'de denemek (ana ekrandan açılan uygulamada indirme dahil)
 - [ ] Pusulayı gerçek iPhone ve Android'de denemek
 - [ ] Manyetik sapma katsayıları (`times.ts` sapma) 2029 sonunda yenilenmeli
 - [ ] Yer listesinde olmayan 18 ilçe (kaynakta koordinat yok; il merkezi ya da konum kullanılır)

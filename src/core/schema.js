@@ -28,6 +28,7 @@ export const ENUM = {
   libview: ["grid", "list"],
   kSira: ["mushaf", "nuzul"],
   kGor: ["ikisi", "okunus", "anlam"],
+  vOnce: [0, 5, 10, 15, 30],
 };
 export const RANGE = {
   fsAr: [0, 3],
@@ -158,6 +159,7 @@ export function sanitize(o) {
       case "fav":
       case "af":
       case "hFav":
+      case "vHat":
         out[k] = cFlag(v);
         break;
       case "kFav":

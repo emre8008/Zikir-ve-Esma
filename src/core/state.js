@@ -104,6 +104,11 @@ export let S = {
   /** Favori hadisler
    * @type {Record<string, number>} */
   hFav: {},
+  /** Takvime eklenecek vakitler
+   * @type {Record<string, number>} */
+  vHat: { fajr: 1, dhuhr: 1, asr: 1, maghrib: 1, isha: 1 },
+  /** Vakitten kaç dakika önce uyarılsın */
+  vOnce: 10,
   /** @type {{ s: number, a: number, ts: number } | null} */
   kSon: null,
   /** @type {Record<string, number>} */
