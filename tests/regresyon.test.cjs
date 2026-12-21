@@ -32,7 +32,7 @@ async function uygulama(fn,{seed=SEED,ctx={}}={}){
 }
 const T=(ad,fn,opt)=>test(ad,()=>uygulama(fn,opt));
 // waitForFunction, async koşulun sonucunu beklemez; bu yüzden elle yoklanır.
-const bekle=async(p,fn)=>{const son=Date.now()+5000;for(;;){try{if(await p.evaluate(fn))return}catch(e){if(!/context was destroyed/.test(e.message))throw e}if(Date.now()>son)throw new Error('zaman aşımı: '+fn);await p.waitForTimeout(50)}};
+const bekle=async(p,fn)=>{const son=Date.now()+5000;for(;;){try{if(await p.evaluate(fn))return}catch(e){if(!/context was destroyed|is not defined/.test(e.message))throw e}if(Date.now()>son)throw new Error('zaman aşımı: '+fn);await p.waitForTimeout(50)}};
 const hazirSW=async p=>{await p.goto('/');await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>1));await bekle(p,()=>!!navigator.serviceWorker.controller);await p.reload();await bekle(p,async()=>!!(await caches.match('./index.html')))};
 const gorunur=(p,v)=>p.evaluate(v=>{Object.defineProperty(document,'visibilityState',{value:v,configurable:true});document.dispatchEvent(new Event('visibilitychange'))},v);
 
@@ -129,4 +129,59 @@ T('panel açılınca arka plan kapanır, kapanınca odak geri döner',async({say
 T('eski sürümün kaydı aynen açılır',async({sayfa})=>{const p=await sayfa();await p.goto('/');
   assert.deepEqual(await p.evaluate(()=>[S.all.b1,S.hist['2026-01-05'],S.log['2026-01-05'].b1,S.fav.b2,S.custom[0].t,get('ctest1').n,S.folders[0].items,S.notes.b1,S.theme,S.goal,TAB]),[120,120,120,1,'özel',11,['b1','ctest1'],'niyet','cream',500,'stats'])},
   {seed:{zm2:JSON.stringify({schema:2,themeV:2,setupDone:true,welcome:false,ts:1700000000000,day:'2026-01-05',today:{b1:120},all:{b1:120},hist:{'2026-01-05':120},log:{'2026-01-05':{b1:120}},fav:{b2:1},custom:[{id:'ctest1',t:'özel',m:'',ar:'',n:11}],folders:[{id:'f1',name:'K',items:['b1','ctest1']}],notes:{b1:'niyet'},theme:'cream',goal:500,start:'last',lastTab:'stats'})}});
+
+T('serbest sayaç hedefe, seriye ve istatistiğe girer; sıfırlama kaydı silmez',async({sayfa})=>{const p=await sayfa();await p.goto('/');
+  await p.evaluate(()=>{S.goal=50;S.free=10;S.guard='off';setCount('b1',47);goTab('count')});
+  for(let i=0;i<4;i++)await p.click('#cbig');await p.click('#cminus');
+  assert.deepEqual(await p.evaluate(()=>[S.free,S.today.serbest,todayTotal(),statsData().total,streak(),statsData().goalRate]),[13,3,50,50,1,{dolan:1,gun:1,yuzde:100}]);
+  await p.click('#creset');await p.click('#asheet button.bad');assert.deepEqual(await p.evaluate(()=>[S.free,S.today.serbest]),[0,3]);
+  await p.click('#cminus');assert.equal(await p.evaluate(()=>S.today.serbest),3)});
+
+T('saatli kayıt: ara verince yeni satır, eksiltme sondan düşer, geri al özgün saati korur',async({sayfa})=>{const p=await sayfa();await p.clock.install({time:new Date('2026-12-21T09:00:00+03:00')});await p.goto('/');
+  await p.evaluate(()=>{S.tg.b1=5;S.auto=false;openItem('b1',['b1'])});
+  for(let i=0;i<3;i++)await p.click('#rring');await p.clock.fastForward(10*60e3);for(let i=0;i<2;i++)await p.click('#rring');
+  const say=()=>p.evaluate(()=>S.ses.map(k=>[new Date(k.b).getHours()*60+new Date(k.b).getMinutes(),k.n,k.t||0]));
+  assert.deepEqual(await say(),[[540,3,0],[550,2,1]]);
+  await p.click('#rminus');assert.deepEqual(await say(),[[540,3,0],[550,1,0]]);
+  await p.click('#rreset');await p.click('#asheet button.bad');assert.deepEqual(await say(),[]);
+  await p.click('#toast .tundo');assert.deepEqual(await say(),[[540,3,0],[550,1,0]])},{ctx:{timezoneId:'Europe/Istanbul'}});
+
+T('geçmiş gün veritabanına taşınır, gün sayfasında saatiyle görünür, yeniden açılışta kaybolmaz',async({sayfa})=>{const p=await sayfa();await p.clock.install({time:new Date('2026-12-21T23:50:00+03:00')});await p.goto('/');
+  await p.evaluate(()=>{setCount('b1',50);save();flush()});await p.clock.runFor(20*60e3);await bekle(p,()=>S.day==='2026-12-22'&&S.ses.length===0);
+  await p.evaluate(()=>flush());await p.reload();
+  const d=await p.evaluate(()=>gunDetay('2026-12-21'));assert.deepEqual([d.sayilar.b1,d.kayitlar.length,d.kayitlar[0].n],[50,1,50]);
+  assert.equal(await p.evaluate(()=>statsData().yesterday),50);
+  await p.evaluate(()=>gunSayfasi('2026-12-21'));await p.getByText('23:50').waitFor({timeout:4000})},{ctx:{timezoneId:'Europe/Istanbul'}});
+
+T('yedek dosyası geçmişi taşır: sil, dosyadan geri yükle',async({sayfa})=>{const p=await sayfa();await p.goto('/');
+  const j=await p.evaluate(async()=>{setCount('b1',9);S.hist['2025-01-05']=33;S.ses.push({g:'2025-01-05',i:'b1',b:1736060000000,s:1736060060000,n:33});await arsivle();save();flush();return exportJSON(await arsivOku())});
+  await p.evaluate(()=>{wipeAll()});await bekle(p,()=>!S.all.b1&&!localStorage.zm2_prev);
+  assert.equal(await p.evaluate(async()=>(await arsivOku()).kayitlar.length),0);
+  await p.evaluate(()=>{S.setupDone=true;closeSheet();importDataSheet()});
+  await p.setInputFiles('#asheet input[type=file]',{name:'bozuk.json',mimeType:'application/json',buffer:Buffer.from('{"a":1}')});
+  await p.getByText('Bu bir Zikirmatik yedeği değil.').waitFor({timeout:4000});assert.equal(await p.locator('#asheet button.full:enabled').count(),1);
+  await p.setInputFiles('#asheet input[type=file]',{name:'yedek.json',mimeType:'application/json',buffer:Buffer.from(j)});
+  await p.getByText(/9 zikir · 2 gün/).waitFor({timeout:4000});await p.getByRole('button',{name:/Birleştir/}).click();
+  await bekle(p,async()=>(await arsivOku()).kayitlar.length===1);
+  assert.deepEqual(await p.evaluate(()=>[S.today.b1,S.hist['2025-01-05']]),[9,33])});
+
+T('veritabanı yoksa uygulama çalışır, kayıt kaybolmaz',async({c,sayfa})=>{await c.addInitScript(()=>{IDBFactory.prototype.open=()=>{throw new Error('kapalı')}});const p=await sayfa();await p.goto('/');
+  assert.deepEqual(await p.evaluate(async()=>{S.ses.push({g:'2026-01-05',i:'b1',b:1.7e12,s:1.7e12,n:4});await arsivle();setCount('b1',2);save();return[S.today.b1,S.ses.length,(await gunDetay('2026-01-05')).kayitlar[0].n]}),[2,2,4]);
+  await p.evaluate(()=>exportSheet());await p.getByText(/Eski günlerin ayrıntısı okunamadı/).waitFor({timeout:4000})});
+
+T('grafik toplamları: hafta pazartesi başlar, ay ve yıl sınırı; veri yoksa oran üretilmez',async({sayfa})=>{const p=await sayfa();await p.goto('/');
+  assert.deepEqual(await p.evaluate(()=>{const t=new Date(2027,0,3);S.hist={};const bos=hedefOrani(t);S.goal=10;S.hist={'2026-12-27':1,'2026-12-28':2,'2026-12-31':20,'2027-01-03':40};
+    const h=dilimler('hafta',t),a=dilimler('ay',t);return[bos,h.slice(-2).map(x=>x.n),a.slice(-2).map(x=>x.n),dilimler('gun',t).at(-1).n,hedefOrani(t)]}),
+    [null,[1,62],[23,40],40,{dolan:2,gun:8,yuzde:25}])});
+
+T('günlük program: seçilen günde ana sayfada görünür ve kaydedilir',async({sayfa})=>{const p=await sayfa();await p.clock.install({time:new Date('2026-12-21T10:00:00+03:00')});await p.goto('/');
+  await p.evaluate(()=>{S.folders=[{id:'f1',name:'Sabah virdim',items:['b1','b2']}];save();goTab('lib');openCat('f:f1')});
+  await p.getByRole('switch',{name:/Günlük programıma/}).click();
+  const kart=()=>p.evaluate(()=>{goTab('today');return document.querySelector('#today').textContent.includes('Bugünkü programım')});
+  assert.equal(await kart(),true);await p.evaluate(()=>flush());await p.reload();assert.deepEqual(await p.evaluate(()=>S.folders[0].p),[0,1,2,3,4,5,6]);assert.equal(await kart(),true);
+  await p.evaluate(()=>{goTab('lib');openCat('f:f1')});await p.getByRole('button',{name:'Pazartesi',exact:true}).click();assert.equal(await kart(),false)},{ctx:{timezoneId:'Europe/Istanbul'}});
+
+T('grafikler dar ekran ve büyük yazıda karttan taşmaz',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.evaluate(()=>{setCount('b1',5);S.uiz=130;save();applyAll();goTab('stats')});
+  for(const ad of['Gün','Hafta','Ay']){await p.getByRole('button',{name:ad,exact:true}).click();
+    assert.equal(await p.evaluate(()=>{const k=document.querySelector('.grafik').getBoundingClientRect();return[...document.querySelectorAll('.grafik .bc')].every(e=>e.getBoundingClientRect().right<=k.right)}),true,ad)}},{ctx:{viewport:{width:320,height:568}}});
 });

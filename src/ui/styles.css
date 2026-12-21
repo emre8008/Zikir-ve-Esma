@@ -3453,3 +3453,59 @@ h1.lg,
 .cc {
   padding-top: calc(var(--f34) * 1.25 + 20px);
 }
+
+/* ===== Aşama 3: grafik, program günleri ===== */
+.grafik .sec {
+  margin: 14px 0 0;
+}
+.card > .sec:first-child {
+  margin: 0 0 10px;
+}
+.gunsec {
+  gap: 4px;
+  justify-content: space-between;
+}
+.gunsec button {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--tap);
+  border-radius: var(--r12);
+  background: var(--fill);
+  font-size: var(--f13);
+}
+.gunsec button.on {
+  background: var(--tint);
+  color: var(--ontint, #fff);
+  font-weight: 700;
+}
+#asheet button:disabled {
+  opacity: 0.4;
+}
+[hidden] {
+  display: none !important;
+}
+.grafik {
+  container-type: inline-size;
+}
+.grafik .bars {
+  gap: clamp(3px, 2cqi, 8px);
+}
+.grafik .bc {
+  min-width: 0;
+}
+.grafik .bc small {
+  white-space: nowrap;
+}
+/* Dar alanda etiketler üst üste binmesin: her ikinci etiket gizlenir */
+@container (max-width: 330px) {
+  .grafik .bars:has(.bc:nth-child(8)) .bc:nth-last-child(even) small {
+    visibility: hidden;
+  }
+}
+.program {
+  margin-top: 14px;
+}
+.program .rsub,
+.gundetay .rsub {
+  white-space: normal;
+}

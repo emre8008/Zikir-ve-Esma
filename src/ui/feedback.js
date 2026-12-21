@@ -298,10 +298,12 @@ export function showNews() {
   sheet("Zikirmatik " + VER + " · Yenilikler", (a) => {
     const g = mk("div", "group");
     [
-      ["🧭", "Yeni menü", "Ana Sayfa, Zikir, Kur’an, Namaz ve Daha Fazla. İstatistik ve Ayarlar artık Daha Fazla’da."],
-      ["🏠", "Sade ana sayfa", "Günün özeti, hızlı sayaç, favoriler ve rutinler önde; grafikler İstatistik’te."],
-      ["🌗", "Açık ve koyu tema", "Daha Fazla ekranından tek dokunuşla seçilir."],
-      ["🛠️", "Düzeltmeler", "Gece yarısı gün değişimi, geri tuşu ve silinen kayıtların geri gelmesi düzeltildi."],
+      ["🕰️", "Saatli geçmiş", "İstatistikler’de bir güne dokununca hangi zikri saat kaçta çektiğin görünür."],
+      ["📊", "Yeni istatistikler", "Dün, bu yıl, hedef oranı; günlük, haftalık ve aylık grafikler."],
+      ["🔢", "Serbest sayaç", "Artık günlük hedefe, seriye ve istatistiklere eklenir."],
+      ["🗓️", "Günlük program", "Bir klasörü seçtiğin günlerde ana sayfada göster."],
+      ["💾", "Dosyadan geri yükleme", "Ayarlar › Veriler’den yedek dosyanı seçebilirsin."],
+      ["🧭", "Yeni menü ve sade ana sayfa", "İstatistik ve Ayarlar artık Daha Fazla’da."],
     ].forEach(([i, t, d]) => {
       const r = mk("div", "row"),
         ic = mk("div", "ico", i);

@@ -1,3 +1,4 @@
+import { arsivle } from "../core/history.ts";
 import { isPage } from "../ui/dom.js";
 import { $, ICONURI, S, assignBOOT, flush, save, syncFromStorage } from "../core/state.js";
 import { cloudInit } from "../services/cloud.js";
@@ -65,6 +66,9 @@ export function initPwa() {
     syncFromStorage();
     assignBOOT(false);
     flush();
+    arsivle();
+    // Yüklü uygulamada tarayıcıdan veriyi kendiliğinden silmemesini iste
+    if (matchMedia("(display-mode: standalone)").matches) navigator.storage?.persist?.().catch(() => {});
   }, 1500);
   showWelcome();
   {

@@ -1,8 +1,10 @@
+import { arsivle, arsivOku, arsivYaz, temizArsiv } from "../../core/history.ts";
+import { aralik, gunOnce, hedefOrani } from "./summary.ts";
 import { DEF_S, S, assignS, day, dk, flush, persist, save } from "../../core/state.js";
 import { cloudQueue } from "../../services/cloud.js";
-import { get, setCount, todayTotal } from "../../core/counts.js";
+import { adOf, setCount, todayTotal } from "../../core/counts.js";
 import { applyAll, isObj, mergeState, normalize, pickKeys, rebuildCustom, sanitize } from "../../core/schema.js";
-import { VER, first, mk } from "../../ui/dom.js";
+import { VER, mk } from "../../ui/dom.js";
 import { toast, toastUndo } from "../../ui/feedback.js";
 import { closeSheet, sheet } from "../../ui/sheet.js";
 import { refresh } from "../../app/navigation.js";
@@ -28,6 +30,9 @@ export function statsData() {
   });
   return {
     today: todayTotal(),
+    yesterday: H[dk(gunOnce(1))] || 0,
+    year: aralik(new Date(new Date().getFullYear(), 0, 1), new Date()),
+    goalRate: hedefOrani(),
     week: sum(7),
     month: sum(30),
     total: Object.values(S.all).reduce((a, b) => a + b, 0),
@@ -40,30 +45,32 @@ export function statsData() {
 }
 export const fmtDate = (d) =>
   new Date(d + "T00:00:00").toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "short" });
-export function exportJSON() {
+/** Arşiv verilirse yedeğe geçmiş günlerin ayrıntısı da girer */
+export function exportJSON(arsiv) {
   return JSON.stringify({
     app: "zikirmatik",
-    schema: 2,
+    schema: 3,
     version: VER,
     exportedAt: new Date().toISOString(),
     data: sanitize(S),
+    ...(arsiv ? { arsiv } : {}),
   });
 }
-export function exportCSV() {
+export function exportCSV(arsiv) {
+  const log = { ...(arsiv ? arsiv.gunler : {}), ...S.log };
   const q = (v) => '"' + String(v).replace(/"/g, '""') + '"',
     rows = ["tarih,zikir_kodu,zikir,sayi"];
-  Object.keys(S.log)
+  Object.keys(log)
     .sort()
     .forEach((d) =>
-      Object.entries(S.log[d]).forEach(([id, n]) => {
-        const x = get(id);
-        rows.push([d, id, q(x ? first(x.t).slice(0, 80) : ""), n].join(","));
+      Object.entries(log[d]).forEach(([id, n]) => {
+        rows.push([d, id, q(adOf(id).slice(0, 80)), n].join(","));
       }),
     );
   Object.keys(S.hist)
     .sort()
     .forEach((d) => {
-      if (!S.log[d] && S.hist[d]) rows.push([d, "", q("(toplam)"), S.hist[d]].join(","));
+      if (!log[d] && S.hist[d]) rows.push([d, "", q("(toplam)"), S.hist[d]].join(","));
     });
   return rows.join("\n");
 }
@@ -86,15 +93,18 @@ export function downloadText(name, text, mime) {
 export function importData(text, mode) {
   try {
     const c = String(text || "").trim();
-    if (c.length > 4e6) throw new Error("büyük");
-    let data;
+    if (c.length > 4e7) throw new Error("büyük");
+    let data,
+      arsiv = null;
     if (c.startsWith("ZKR1:")) {
       const z = JSON.parse(decodeURIComponent(escape(atob(c.slice(5).replace(/\s+/g, "")))));
       data = Object.assign({}, pickKeys(z.s, SNAPK), { modes: z.modes, bootMode: z.boot || "" });
     } else {
       const o = JSON.parse(c);
-      if (isObj(o) && o.app === "zikirmatik" && isObj(o.data)) data = o.data;
-      else if (isObj(o) && (o.hist || o.today || o.all)) data = o;
+      if (isObj(o) && o.app === "zikirmatik" && isObj(o.data)) {
+        data = o.data;
+        arsiv = temizArsiv(o.arsiv);
+      } else if (isObj(o) && (o.hist || o.today || o.all)) data = o;
       else throw new Error("format");
     }
     const R = sanitize(data);
@@ -121,62 +131,124 @@ export function importData(text, mode) {
     flush();
     cloudQueue();
     applyAll();
+    if (arsiv || mode === "replace")
+      arsivYaz(arsiv || temizArsiv(null), mode === "replace")
+        .then(arsivle)
+        .catch(() => toast("Sayılar yüklendi; eski günlerin ayrıntısı yazılamadı"));
     return true;
   } catch (e) {
     toast("Geçersiz yedek");
     return false;
   }
 }
-export function exportSheet() {
+export async function exportSheet() {
+  let ars = null;
+  try {
+    ars = await arsivOku();
+  } catch (e) {}
   sheet("Dışa aktar", (a) => {
-    const t = mk("textarea");
-    t.readOnly = true;
-    t.value = exportJSON();
-    t.style.height = "110px";
-    t.setAttribute("aria-label", "Yedek metni");
-    const b1 = mk("button", "full", "JSON’u kopyala");
-    b1.onclick = async () => {
+    const json = exportJSON(ars);
+    const b1 = mk("button", "full", "Yedek dosyası indir (JSON)");
+    b1.onclick = () => downloadText("zikirmatik-yedek-" + day() + ".json", json, "application/json");
+    const b2 = mk("button", "full", "Yedeği metin olarak kopyala");
+    b2.onclick = async () => {
       try {
-        await navigator.clipboard.writeText(t.value);
+        await navigator.clipboard.writeText(json);
         toast("Kopyalandı");
       } catch (e) {
+        t.hidden = false;
         t.focus();
         t.select();
         toast("Metni seçip kopyalayın");
       }
     };
-    const b2 = mk("button", "full", "JSON dosyası indir");
-    b2.onclick = () => downloadText("zikirmatik-yedek-" + day() + ".json", t.value, "application/json");
+    const t = mk("textarea");
+    t.readOnly = true;
+    t.hidden = true;
+    t.value = json;
+    t.setAttribute("aria-label", "Yedek metni");
     const b3 = mk("button", "full", "Geçmişi CSV indir");
-    b3.onclick = () => downloadText("zikirmatik-gecmis-" + day() + ".csv", "\ufeff" + exportCSV(), "text/csv");
-    a.append(
-      t,
-      b1,
-      b2,
-      b3,
-      mk("p", "foot", "İndirme bu görünümde çalışmazsa JSON’u kopyalayıp bir notlar uygulamasına yapıştırın."),
-    );
+    b3.onclick = () => downloadText("zikirmatik-gecmis-" + day() + ".csv", "\ufeff" + exportCSV(ars), "text/csv");
+    a.append(b1, b2, t, b3);
+    if (!ars) a.append(mk("p", "foot", "Eski günlerin ayrıntısı okunamadı; yedek yalnızca güncel verileri içeriyor."));
+    a.append(mk("p", "foot", "İndirme çalışmazsa yedeği kopyalayıp bir notlar uygulamasına yapıştırın."));
   });
 }
+/* Yedeğin içinde ne olduğunu yüklemeden önce gösterir; okunamıyorsa null */
+export function yedekOzeti(text) {
+  try {
+    const o = JSON.parse(String(text).trim()),
+      d = isObj(o.data) ? o.data : o;
+    if (!(d.hist || d.today || d.all)) return null;
+    const R = sanitize(d);
+    return {
+      tarih: o.exportedAt ? new Date(o.exportedAt).toLocaleDateString("tr-TR", { dateStyle: "long" }) : "tarih yok",
+      zikir: Object.values(R.all || {}).reduce((x, y) => x + y, 0),
+      gun: Object.keys(R.hist || {}).length,
+    };
+  } catch (e) {
+    return null;
+  }
+}
 export function importDataSheet() {
-  sheet("İçe aktar", (a) => {
+  let metin = "";
+  sheet("Yedeği geri yükle", (a) => {
+    const f = mk("input");
+    f.type = "file";
+    f.accept = ".json,application/json,text/plain";
+    f.hidden = true;
+    const sec = mk("button", "full", "Yedek dosyası seç");
+    sec.onclick = () => f.click();
+    const bilgi = mk("p", "foot", "Dosya seçin ya da yedek metnini yapıştırın.");
+    bilgi.setAttribute("role", "status");
     const t = mk("textarea");
-    t.placeholder = "Yedek metnini yapıştırın (JSON ya da ZKR1 kodu)";
-    t.style.height = "110px";
+    t.placeholder = "Yedek metni (JSON ya da ZKR1 kodu)";
+    t.style.height = "80px";
     t.setAttribute("aria-label", "Yedek metni");
-    const m = mk("button", "full", "Birleştir (önerilen)");
+    const m = mk("button", "full", "Birleştir (önerilen)"),
+      r = mk("button", "full bad", "Yerine koy (mevcut veriler silinir)");
+    const al = (v) => {
+      metin = v.trim();
+      const o = yedekOzeti(metin),
+        kod = metin.startsWith("ZKR1:");
+      bilgi.textContent = o
+        ? "Yedek: " + o.tarih + " · " + o.zikir.toLocaleString("tr") + " zikir · " + o.gun + " gün"
+        : kod
+          ? "Ayar kodu: yalnızca görünüm ve modlar"
+          : metin
+            ? "Bu bir Zikirmatik yedeği değil."
+            : "Dosya seçin ya da yedek metnini yapıştırın.";
+      m.disabled = r.disabled = !o && !kod;
+      r.hidden = kod;
+    };
+    f.onchange = async () => {
+      const d = f.files && f.files[0];
+      if (!d) return;
+      if (d.size > 4e7) {
+        bilgi.textContent = "Dosya çok büyük.";
+        return;
+      }
+      try {
+        t.value = "";
+        al(await d.text());
+      } catch (e) {
+        bilgi.textContent = "Dosya okunamadı.";
+      }
+      f.value = "";
+    };
+    t.oninput = () => al(t.value);
+    al("");
     m.onclick = () => {
-      if (importData(t.value, "merge")) {
+      if (importData(metin, "merge")) {
         closeSheet();
         toast("Yedek birleştirildi");
       }
     };
-    const r = mk("button", "full bad", "Yerine koy (mevcut veriler silinir)");
     r.onclick = () =>
       sheet("Mevcut veriler silinip yedek yüklensin mi?", (b) => {
         const y = mk("button", "full bad", "Evet, yerine koy");
         y.onclick = () => {
-          if (importData(t.value, "replace")) {
+          if (importData(metin, "replace")) {
             closeSheet();
             toast("Yedek yüklendi");
           }
@@ -185,7 +257,7 @@ export function importDataSheet() {
         n.onclick = closeSheet;
         b.append(y, n);
       });
-    a.append(t, m, r);
+    a.append(sec, f, bilgi, t, m, r);
   });
 }
 export function resetToday() {
@@ -193,7 +265,7 @@ export function resetToday() {
     a.append(mk("p", "foot", "Bugünkü sayılar silinir ve toplamlarınızdan düşer. Sonra “Geri al” diyebilirsiniz."));
     const b = mk("button", "full bad", "Evet, sıfırla");
     b.onclick = () => {
-      const sn = JSON.stringify({ today: S.today, all: S.all, hist: S.hist, log: S.log[S.day] || null });
+      const sn = JSON.stringify({ today: S.today, all: S.all, hist: S.hist, log: S.log[S.day] || null, ses: S.ses });
       Object.keys(S.today).forEach((id) => setCount(id, 0));
       save();
       closeSheet();
@@ -203,6 +275,7 @@ export function resetToday() {
         S.today = o.today;
         S.all = o.all;
         S.hist = o.hist;
+        S.ses = o.ses;
         if (o.log) S.log[S.day] = o.log;
         else delete S.log[S.day];
         save();

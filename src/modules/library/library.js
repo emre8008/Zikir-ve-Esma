@@ -1,3 +1,4 @@
+import { programAyari } from "../zikir/daily-plan.ts";
 import { CATS, I, META, NOTE, ORDER } from "../../content/library.js";
 import { $, S, save } from "../../core/state.js";
 import { get, target } from "../../core/counts.js";
@@ -286,6 +287,7 @@ export function renderCat() {
         k.onclick = closeSheet;
         a.append(b, k);
       });
+    if (fo.items.length) h.append(programAyari(fo, refresh));
     h.append(rn, dl);
     return;
   }

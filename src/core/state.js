@@ -96,6 +96,7 @@ export let S = {
   symImg: "",
   hc: false,
   log: {},
+  ses: [],
   custom: [],
   setupDone: false,
   setupSeeded: false,

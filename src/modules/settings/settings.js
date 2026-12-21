@@ -1,3 +1,5 @@
+import { adOf } from "../../core/counts.js";
+import { gunSayfasi } from "../stats/day-detail.ts";
 import { I } from "../../content/library.js";
 import { $, S, dk, save, syncMode } from "../../core/state.js";
 import { cloudText } from "../../services/cloud.js";
@@ -688,10 +690,10 @@ export const SUBS = {
         secT("Yedek ve geri yükleme"),
         grp(
           act("Dışa aktar (JSON / CSV)…", exportSheet),
-          act("İçe aktar…", importDataSheet),
+          act("Yedekten geri yükle…", importDataSheet),
           act("Bugünü sıfırla…", resetToday, true),
         ),
-        foot("Düzenli yedek almanız önerilir. İçe aktarırken “Birleştir” mevcut sayılarınızı korur."),
+        foot("Düzenli yedek almanız önerilir. Geri yüklerken “Birleştir” mevcut sayılarınızı korur."),
         secT("Veri ve gizlilik"),
         grp(lnk("Verileriniz nasıl saklanır?", "Cihazda, gizlilik ve silme", () => openSub("privacy", "Veriler"))),
         secT("Tehlikeli bölge"),
@@ -725,7 +727,7 @@ export const SUBS = {
       const T = [
           [
             "Sayılar ve ayarlar nerede?",
-            "Bu cihazın tarayıcı deposunda (localStorage). Bozulmaya karşı iki ek yedek kopya (günlük ve oturum başı) tutulur.",
+            "Bu cihazın tarayıcı deposunda (localStorage; eski günlerin ayrıntısı IndexedDB). Bozulmaya karşı iki ek yedek kopya (günlük ve oturum başı) tutulur.",
           ],
           [
             "Hesap kaydı",
@@ -737,7 +739,10 @@ export const SUBS = {
           ],
           ["Görseller", "Yüklediğiniz sembol görseli yalnızca sizde saklanır."],
           ["Silme", "Ayarlar > Veriler > Tüm verileri sil: cihazdaki tüm kayıtlar ve varsa hesap kaydı silinir."],
-          ["Yedek", "Dışa aktar ile JSON/CSV alabilir, içe aktar ile geri yükleyebilirsiniz."],
+          [
+            "Yedek",
+            "“Dışa aktar” ile yedek dosyası alabilir, “Yedekten geri yükle” ile dosyayı seçerek geri yükleyebilirsiniz.",
+          ],
         ],
         g = mk("div", "group");
       T.forEach(([t, d]) => {
@@ -755,29 +760,34 @@ export const SUBS = {
         grid = mk("div", "sg");
       [
         ["Bugün", s.today],
+        ["Dün", s.yesterday],
         ["Son 7 gün", s.week],
         ["Son 30 gün", s.month],
+        ["Bu yıl", s.year],
         ["Toplam", s.total],
         ["Aktif gün", s.activeDays],
         ["Günlük ortalama", s.avg],
         ["En iyi gün", s.best.n ? s.best.n.toLocaleString(NL()) + " · " + s.best.date.slice(5) : "—"],
         ["Seri / en uzun", s.streak + " / " + s.bestStreak],
+        [
+          s.goalRate ? "Hedefe ulaşılan gün (" + s.goalRate.dolan + "/" + s.goalRate.gun + ")" : "Hedefe ulaşılan gün",
+          s.goalRate ? "%" + s.goalRate.yuzde : "—",
+        ],
       ].forEach(([k, v]) => {
         const c = mk("div", "sc");
         c.append(mk("b", "", typeof v === "number" ? v.toLocaleString(NL()) : v), mk("span", "", k));
         grid.append(c);
       });
-      h.append(grid);
+      h.append(grid, foot("Hedef oranı, son 30 günün şu anki günlük hedefinle (" + S.goal + ") karşılaştırmasıdır."));
       const top = Object.entries(S.all)
+        .filter(([id, n]) => n > 0 && adOf(id))
         .sort((a, b) => b[1] - a[1])
-        .slice(0, 8)
-        .map(([id, n]) => [get(id), n])
-        .filter((a) => a[0]);
+        .slice(0, 8);
       if (top.length) {
         h.append(secT("En çok okunanlar"));
         const g = mk("div", "group");
-        top.forEach(([x, n]) => {
-          const r = srow(first(x.t).slice(0, 60), mk("span", "pill", n.toLocaleString(NL())));
+        top.forEach(([id, n]) => {
+          const r = srow(adOf(id).slice(0, 60), mk("span", "pill", n.toLocaleString(NL())));
           r.querySelector(".rm div").className = "rtt serif";
           g.append(r);
         });
@@ -787,12 +797,11 @@ export const SUBS = {
       const days = Object.keys(S.hist)
         .filter((k) => S.hist[k] > 0)
         .sort()
-        .reverse()
-        .slice(0, 30);
+        .reverse();
       if (!days.length) h.append(mk("div", "empty", "Henüz kayıt yok"));
       else {
         const g = mk("div", "group");
-        days.forEach((d) => {
+        const satir = (d) => {
           const b = mk("button", "row"),
             m = mk("div", "rm");
           m.append(mk("div", "", fmtDate(d)));
@@ -800,25 +809,18 @@ export const SUBS = {
           r.append(mk("span", "pill", S.hist[d].toLocaleString(NL())));
           r.insertAdjacentHTML("beforeend", CHEV);
           b.append(m, r);
-          b.onclick = () =>
-            sheet(fmtDate(d), (a) => {
-              const L = Object.entries(S.log[d] || {}).sort((x, y) => y[1] - x[1]);
-              if (!L.length) a.append(mk("p", "foot", "Bu gün için ayrıntı yok; yalnızca toplam kaydedilmiş."));
-              else {
-                const gg = mk("div", "group");
-                L.forEach(([id, n]) => {
-                  const x = get(id);
-                  if (!x) return;
-                  const rr = srow(first(x.t).slice(0, 60), mk("span", "pill", n.toLocaleString(NL())));
-                  rr.querySelector(".rm div").className = "rtt serif";
-                  gg.append(rr);
-                });
-                a.append(gg);
-              }
-            });
+          b.onclick = () => gunSayfasi(d);
           g.append(b);
-        });
+        };
         h.append(g);
+        let k = 0;
+        const eski = mk("button", "full", "Daha eski günler");
+        eski.onclick = () => {
+          days.slice(k, (k += 30)).forEach(satir);
+          eski.hidden = k >= days.length;
+        };
+        eski.onclick();
+        h.append(eski);
       }
       h.append(grp(act("Dışa aktar (JSON / CSV)…", exportSheet)));
     },
@@ -937,8 +939,8 @@ export const SUBS = {
     (h) => {
       const L = [
           [
-            "4.1.0-a1",
-            "Yeni alt menü (Ana Sayfa, Zikir, Kur’an, Namaz, Daha Fazla), sadeleşen ana sayfa, hızlı açık/koyu tema seçimi, grafikler İstatistik’te; veri kaybı, gün dönümü ve geri tuşu düzeltmeleri",
+            "4.1.0-a2",
+            "Saatli zikir geçmişi, dün/yıl toplamları, hedef oranı, haftalık ve aylık grafikler, serbest sayacın istatistiğe eklenmesi, günlük program, yedeği dosyadan geri yükleme; yeni alt menü (Ana Sayfa, Zikir, Kur’an, Namaz, Daha Fazla), sadeleşen ana sayfa, hızlı açık/koyu tema seçimi, grafikler İstatistik’te; veri kaybı, gün dönümü ve geri tuşu düzeltmeleri",
           ],
           [
             "4.0.0-a2",

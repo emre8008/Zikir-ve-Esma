@@ -1,3 +1,4 @@
+import { programKartlari } from "../zikir/daily-plan.ts";
 import { I } from "../../content/library.js";
 import { $, ICONURI, S, day, dk } from "../../core/state.js";
 import { get, target, todayTotal } from "../../core/counts.js";
@@ -151,6 +152,8 @@ export function renderToday() {
     };
     rg.append(b);
   });
+  const prog = programKartlari();
+  if (prog) h.append(mk("div", "sec", "Bugünkü programım"), prog);
   h.append(mk("div", "sec", "Rutinler"), rg);
   if (S.progs.length) {
     h.append(mk("div", "sec", "Süreçlerim"));

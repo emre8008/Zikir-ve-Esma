@@ -1,4 +1,4 @@
-import { appendCharts } from "../stats/charts.js";
+import { appendCharts } from "../stats/charts.ts";
 import { I } from "../../content/library.js";
 import { $, S } from "../../core/state.js";
 import { CHEV, mk } from "../../ui/dom.js";

@@ -1,3 +1,4 @@
+import { anlik, geriKoy } from "../../core/history.ts";
 import { CATS, NOTE } from "../../content/library.js";
 import { $, S, save } from "../../core/state.js";
 import { cur, get, setCount, target, todayTotal } from "../../core/counts.js";
@@ -178,6 +179,13 @@ export function markProgs(x) {
     });
   return m;
 }
+/* Her +1 sayımdan sonra ortak işler: günlük hedef, seans, gece rozeti */
+export function sayildi() {
+  const t = todayTotal();
+  if (t - 1 < S.goal && t >= S.goal) dayGoalReached(t);
+  SESS.n++;
+  if (new Date().getHours() < 4) S.af.night = 1;
+}
 export function bump(d) {
   rollDay();
   const x = cur(),
@@ -185,14 +193,8 @@ export function bump(d) {
     b = S.today[x.id] || 0,
     n = Math.max(0, b + d);
   setCount(x.id, n);
-  {
-    const after = todayTotal(),
-      before = after - (n - b);
-    if (d > 0 && before < S.goal && after >= S.goal) dayGoalReached(after);
-  }
   if (d > 0) {
-    SESS.n++;
-    if (new Date().getHours() < 4) S.af.night = 1;
+    sayildi();
     markProgs(x);
     const sl = slotNow(),
       sm = (S.slot[sl] = S.slot[sl] || {});
@@ -353,13 +355,15 @@ export function initReader() {
       "Sıfırla",
       () => {
         const x = cur(),
-          prev = S.today[x.id] || 0;
+          prev = S.today[x.id] || 0,
+          eski = anlik(x.id);
         setCount(x.id, 0);
         save();
         paint();
         if (prev)
           toastUndo("Sayı sıfırlandı", () => {
             setCount(x.id, prev);
+            geriKoy(x.id, eski);
             save();
             paint();
           });

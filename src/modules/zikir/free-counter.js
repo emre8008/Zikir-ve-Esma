@@ -1,11 +1,12 @@
+import { anlik, geriKoy } from "../../core/history.ts";
 import { $, S, save } from "../../core/state.js";
-import { get, setCount } from "../../core/counts.js";
+import { SERBEST, get, setCount } from "../../core/counts.js";
 import { NL, mk } from "../../ui/dom.js";
 import { buzz, mile, popEl, tick, toast, toastUndo } from "../../ui/feedback.js";
 import { closeSheet, sheet } from "../../ui/sheet.js";
 import { checkAch, confirmSheet, rollDay } from "./progress.js";
 import { renderSub } from "../settings/settings.js";
-import { CLOCK, guardOK, lockHint, markProgs, paint } from "./reader.js";
+import { CLOCK, guardOK, lockHint, markProgs, paint, sayildi } from "./reader.js";
 
 /* Counter tab */
 export function symEl() {
@@ -76,6 +77,7 @@ export function countSheet(id) {
       const v = Math.max(0, Math.min(1e7, parseInt(i.value) || 0)),
         o = S.today[id] || 0;
       rollDay();
+      const eski = anlik(id);
       setCount(id, v);
       const dn = S.day,
         mp = markProgs(get(id));
@@ -86,6 +88,7 @@ export function countSheet(id) {
       if (v !== o)
         toastUndo("Sayı güncellendi", () => {
           setCount(id, o);
+          geriKoy(id, eski);
           mp.forEach((p) => delete p.done[dn]);
           save();
           paint();
@@ -107,7 +110,10 @@ export function initFreeCounter() {
       return;
     }
     if (!guardOK()) return;
+    rollDay();
     S.free++;
+    setCount(SERBEST, (S.today[SERBEST] || 0) + 1);
+    sayildi();
     buzz(10);
     tick();
     if (S.free % 33 === 0) {
@@ -119,23 +125,31 @@ export function initFreeCounter() {
     setTimeout(() => $("cbig").classList.remove("press"), 90);
     save();
     renderCount();
+    checkAch();
   });
   $("cminus").onclick = () => {
+    rollDay();
+    if (S.free > 0 && S.today[SERBEST] > 0) setCount(SERBEST, S.today[SERBEST] - 1);
     S.free = Math.max(0, S.free - 1);
     save();
     renderCount();
   };
   $("creset").onclick = () =>
-    confirmSheet("Sayaç sıfırlansın mı?", "Bu sayaç 0’a döner; sonra “Geri al” diyebilirsin.", "Sıfırla", () => {
-      const prev = S.free;
-      S.free = 0;
-      save();
-      renderCount();
-      if (prev)
-        toastUndo("Sayaç sıfırlandı", () => {
-          S.free = prev;
-          save();
-          renderCount();
-        });
-    });
+    confirmSheet(
+      "Sayaç sıfırlansın mı?",
+      "Ekrandaki sayaç 0’a döner. Saydıkların istatistiklerinde kalır.",
+      "Sıfırla",
+      () => {
+        const prev = S.free;
+        S.free = 0;
+        save();
+        renderCount();
+        if (prev)
+          toastUndo("Sayaç sıfırlandı", () => {
+            S.free = prev;
+            save();
+            renderCount();
+          });
+      },
+    );
 }

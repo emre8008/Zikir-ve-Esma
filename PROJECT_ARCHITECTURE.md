@@ -3,8 +3,9 @@
 Vite + ES modülleri. `src/app` (açılış, menü, geri tuşu), `src/core` (durum, doğrulama, birleştirme), `src/ui`, `src/modules`, `src/services`, `src/content/library.json` (251 madde). Açılış sırası `src/app/main.js` içindedir ve önemlidir.
 Alt menüde düğmesi olmayan ekranlar `src/ui/dom.js` > `PARENT` ile sekmesine bağlanır. `src/sw.js` derlemede dosya listesi ve sürümle doldurulur.
 `npm test` ayrı bir derleme (`dist-test`) yapar; modül adlarını testlere yalnızca bu derleme açar.
-Durum tek `S` nesnesi; localStorage: `zm2`, `zm2_mirror`, `zm2_prev`, `zm2_bak`. Günlük ayrıntı ~180 gün, saat bilgisi yok.
-## Hedef (onaylandı; IndexedDB Aşama 3)
+Durum tek `S` nesnesi; localStorage: `zm2`, `zm2_mirror`, `zm2_prev`, `zm2_bak`. Günlük ayrıntı ~180 gün.
+Geçmiş: `src/core/history.ts`. Bugünün saatli kayıtları `S.ses`; eski günler IndexedDB `zikirmatik` (`kayitlar`, `gunler`). Veri, yazma kesinleşmeden durum nesnesinden silinmez; veritabanı açılamazsa durumda kalır.
+## Hedef (onaylandı)
 - TypeScript + Vite; arayüz çatısı yok, mevcut DOM yardımcıları kademeli taşınır.
 - Ayarlar localStorage'da; büyüyen kayıtlar IndexedDB'de. `zm2` okunup taşınır, eski kayıt silinmez.
 - Dini içerik koddan ayrı, sürümlü JSON; her kayıtta kaynak alanları. Şema testte doğrulanır.

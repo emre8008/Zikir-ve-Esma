@@ -1,3 +1,4 @@
+import { arsivSil, birlestir, temizKayitlar } from "./history.ts";
 import { I } from "../content/library.js";
 import { DEF_S, KBAK, KEY, KMIR, KPREV, RECOVERED, S, _pt, assignNOSAVE, assignRECOVERED, day } from "./state.js";
 import { CLOUD, cloudT } from "../services/cloud.js";
@@ -85,6 +86,11 @@ export function cFlag(m) {
       });
   return o;
 }
+/* Klasörün günlük program günleri (0 = pazartesi) */
+const progGun = (p) => {
+  const g = Array.isArray(p) ? [0, 1, 2, 3, 4, 5, 6].filter((i) => p.includes(i)) : [];
+  return g.length ? { p: g } : {};
+};
 export function sanitize(o) {
   const out = {};
   if (!isObj(o)) return out;
@@ -170,6 +176,9 @@ export function sanitize(o) {
         out[k] = l;
         break;
       }
+      case "ses":
+        out[k] = temizKayitlar(v, 5000);
+        break;
       case "slot": {
         const l = {};
         if (isObj(v))
@@ -195,6 +204,7 @@ export function sanitize(o) {
               items: (Array.isArray(f.items) ? f.items : [])
                 .filter((i) => typeof i === "string" && ID_RE.test(i))
                 .slice(0, 500),
+              ...progGun(f.p),
             }));
         break;
       case "modes":
@@ -290,6 +300,7 @@ export function mergeState(L, R, rNew) {
     lg[d] = maxMap((L.log || {})[d], (R.log || {})[d]);
   });
   M.log = lg;
+  M.ses = birlestir(L.ses, R.ses);
   M.ach = Object.assign({}, A.ach, B.ach);
   M.af = Object.assign({}, A.af, B.af);
   M.fav = Object.assign({}, A.fav, B.fav);
@@ -312,7 +323,12 @@ export function normalize() {
   const sf = new Set();
   S.folders = (S.folders || [])
     .filter((f) => f && f.id && !sf.has(f.id) && sf.add(f.id))
-    .map((f) => ({ id: f.id, name: f.name, items: [...new Set(f.items || [])].filter((i) => ids.has(i)) }));
+    .map((f) => ({
+      id: f.id,
+      name: f.name,
+      items: [...new Set(f.items || [])].filter((i) => ids.has(i)),
+      ...progGun(f.p),
+    }));
   const sm = new Set();
   S.modes = (S.modes || []).filter((m) => m && m.id && !sm.has(m.id) && sm.add(m.id));
   const sp = new Set();
@@ -407,6 +423,10 @@ export async function wipeAll() {
     Object.keys(localStorage)
       .filter((k) => k.startsWith("zm2"))
       .forEach((k) => localStorage.removeItem(k));
+  } catch (e) {}
+  try {
+    // Veritabanı yanıt vermezse yenileme takılı kalmasın
+    await Promise.race([arsivSil(), new Promise((r) => setTimeout(r, 3000))]);
   } catch (e) {}
   location.reload();
 }

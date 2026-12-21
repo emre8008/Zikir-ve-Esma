@@ -1,3 +1,4 @@
+import { zikriSil } from "../../core/history.ts";
 import { I } from "../../content/library.js";
 import { $, S, save } from "../../core/state.js";
 import { get, todayTotal } from "../../core/counts.js";
@@ -72,6 +73,7 @@ export function customDelete(id) {
   S.progs = S.progs.filter((p) => p.item !== id);
   S.recent = S.recent.filter((x) => x !== id);
   Object.keys(S.log).forEach((d) => delete S.log[d][id]);
+  zikriSil(id).catch(() => {});
   if (S.sel === id) S.sel = I[0].id;
   S.hist[S.day] = todayTotal();
   save();

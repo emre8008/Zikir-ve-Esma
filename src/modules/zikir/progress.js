@@ -1,3 +1,4 @@
+import { arsivle } from "../../core/history.ts";
 import { S, day, dk, flush, save, syncFromStorage } from "../../core/state.js";
 import { cloudSave } from "../../services/cloud.js";
 import { get, target } from "../../core/counts.js";
@@ -158,6 +159,7 @@ export function rollDay() {
   if (S.day === day()) return false;
   S.day = day();
   S.today = {};
+  setTimeout(arsivle, 0);
   return true;
 }
 export function endSess() {

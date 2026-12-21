@@ -1,4 +1,9 @@
 # Değişiklik Günlüğü
+## 4.1.0-a2 (yayınlanmadı)
+- Yeni: saatli zikir geçmişi, gün ayrıntısı; dün, bu yıl ve hedef oranı; haftalık ve aylık grafik
+- Yeni: klasörden günlük program; yedeği dosyadan geri yükleme
+- Değişti: serbest sayaç istatistik, seri ve günlük hedefe girer; sıfırlamak geçmişi silmez
+- Değişti: yedek dosyası eski günlerin ayrıntısını da içerir
 ## 4.1.0-a1 (yayınlanmadı)
 - Yeni: 5 sekmeli menü, sade ana sayfa, Açık/Koyu/Oto tema seçimi
 - Değişti: grafikler İstatistik'te, modlar Daha Fazla'da; kod modüllere ayrıldı

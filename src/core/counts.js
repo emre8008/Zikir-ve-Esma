@@ -1,5 +1,11 @@
 import { I } from "../content/library.js";
 import { S } from "./state.js";
+import { kaydet } from "./history.ts";
+
+/** Serbest sayacın istatistiklerdeki kodu */
+export const SERBEST = "serbest";
+/** @param {string} id @returns {string} */
+export const adOf = (id) => (id === SERBEST ? "Serbest sayaç" : (get(id)?.t || "").split("\n")[0]);
 
 export const get = (id) => I.find((x) => x.id === id);
 export const cur = () => get(S.sel);
@@ -14,9 +20,7 @@ export function setCount(id, v) {
   const L = (S.log[S.day] = S.log[S.day] || {});
   if (v) L[id] = v;
   else delete L[id];
-  const ks = Object.keys(S.log);
-  if (ks.length > 200)
-    ks.sort()
-      .slice(0, ks.length - 180)
-      .forEach((k) => delete S.log[k]);
+  const x = get(id),
+    T = x ? target(x) : 0;
+  kaydet(id, v - o, !!T && v >= T && (v < o || o < T));
 }

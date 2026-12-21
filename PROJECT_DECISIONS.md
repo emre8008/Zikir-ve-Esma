@@ -4,8 +4,10 @@
 - K4 Hadis kaynağı: izinli kaynak bulunana kadar modül boş/bağlantılı kalsın (öneri).
 - K5 Diyanet API başvurusunu kim yapacak? Onay gelene kadar "yaklaşık hesap" etiketiyle adhan (öneri).
 - K6 Bildirim yolu: web push sunucusu mu, Capacitor mağaza uygulaması mı? (öneri: Capacitor)
-- K7 Serbest sayaç istatistik, seri ve hedefe dahil edilsin mi?
 ## Alınan
 - 2026-12-21 K1: TypeScript + Vite, çatısız. Eski kod JavaScript modülü olarak kalır, dokunuldukça taşınır.
 - 2026-12-21 K2: Alt menü Ana Sayfa, Zikir, Kur'an, Namaz, Daha Fazla.
 - 2026-12-21 Kullanıcı: onaysız commit/push yok; aşamalar tek tek onaylanır; proje sıfırdan yazılmaz.
+- 2026-12-21 K7 (kullanıcı): serbest sayaç istatistik, seri ve günlük hedefe dahil. Uygulama: −1 istatistikten de düşer; sayacı sıfırlamak geçmişi silmez.
+- 2026-12-21 Teknik: 5 dakikadan kısa aralıklı dokunuşlar tek geçmiş satırıdır. Bugünün kaydı localStorage'da kalır (ani kapanmada kaybolmasın), gün dönünce IndexedDB'ye taşınır.
+- 2026-12-21 Teknik: hedef oranı şu anki hedefe göre, ilk kayıttan itibaren en çok son 30 gün için hesaplanır; geçmişteki hedefler saklanmadığı ekranda belirtilir.
