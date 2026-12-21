@@ -939,6 +939,10 @@ export const SUBS = {
     "Sürüm geçmişi",
     (h) => {
       const L = [
+          [
+            "4.1.0-a4",
+            "Zikir ekranında vakte ve konuya göre bölümler: sabah, akşam ve gece, namaz sonrası, günlük, cuma, huzur, peygamber duaları",
+          ],
           ["4.1.0-a3", "Her maddede kaynak bilgisi ve âyet numarası; doğrulanmamış rivayetlerin işaretlenmesi"],
           [
             "4.1.0-a2",

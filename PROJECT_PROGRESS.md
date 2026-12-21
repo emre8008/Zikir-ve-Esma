@@ -4,13 +4,14 @@
 - Aşama 2: modüler yapı, menü, ana sayfa (kullanıcı onayladı; yerel commit `24f9cf1`).
 - Aşama 3: kayıt sistemi ve istatistikler (kullanıcı onayladı; yerel commit `c02adc6`).
 ## Devam eden aşama
-Aşama 4: kaynak bölümü onaylandı; mevcut maddelerden kategoriler hazırlanıyor. Yeni metin eklenmedi (sınır: yazılı izin).
+Aşama 4: kaynak bölümü onaylandı (yerel commit `e45e8fb`). Vakit ve konu bölümleri onaylandı. Kalanı dış kaynak bekliyor.
+Aşama 5 (Kur'an) başladı. Sınır: anlam metni yok; Arapça metin ancak lisansı ve 6236 âyeti doğrulanınca eklenir.
 ## Son yapılan işlemler
-- `src/content/sources.json`: 251 maddenin her birine kaynak kaydı. 70 maddede âyet numarası, 36 maddede "rivayet doğrulanmadı", 13 maddede "anlam kitapta yok" işareti.
-- Okuma ekranında "Kaynak" kutusu, paylaşılan metinde kaynak satırı, Hakkında'da kaynak durumu (`src/modules/library/source.ts`).
-- `tools/ayet-denetimi.cjs`: âyet numaralarını quran-json 3.1.2 okunuş verisiyle karşılaştırır; 77 aralık, 0 uyuşmazlık.
+- `src/content/collections.ts`: Sabah, Akşam ve gece, Namaz sonrası, Günlük, Cuma, Huzur ve sıkıntı, Peygamber duaları. Yalnızca mevcut maddeler gruplandı; gerekçeler maddelerin kendi notundan.
+- Şifa bölümü AÇILMADI: hiçbir maddenin notunda dayanağı yok.
+- Zikir ekranı: "Vakte göre", "Favoriler ve konular", "Kitabın bölümleri".
 ## Değiştirilen dosyalar
-Yeni: yukarıdaki üç dosya. Değişen: `reader.js`, `progress.js`, `settings.js`, `feedback.js`, `dom.js`, `styles.css`, testler, belgeler.
+Yeni: `src/content/collections.ts`. Değişen: `collections.js`, `library.js`, `settings.js`, `feedback.js`, `dom.js`, `styles.css`, testler, belgeler.
 ## Çözülmemiş hatalar ve engeller
 - YAYIN ENGELİ: site artık derleme ister. GitHub Pages kök klasörü yayınlıyorsa bu dal `main`e birleştirildiğinde site AÇILMAZ. Önce Pages'in `dist/` yayınlaması sağlanmalı (GitHub Actions). Ayar buradan okunamadı.
 - GitHub push 403: Claude GitHub App erişimi yok. Bütün commit'ler yalnızca yerelde.
@@ -19,8 +20,8 @@ Yeni: yukarıdaki üç dosya. Değişen: `reader.js`, `progress.js`, `settings.j
 - Saatli kayıtlar 4.1.0-a2 öncesi günler için yoktur; ekranda böyle yazılır.
 - Hicri tarih ana sayfada yok; takvim yöntemi Aşama 9'da belirlenecek.
 ## Son başarılı testler
-2026-12-21: 27/27 (Chromium), tip denetimi temiz, âyet denetimi 77/77.
+2026-12-21: 28/28 (Chromium), tip denetimi temiz, âyet denetimi 77/77.
 ## Bir sonraki somut işlem
-Onay gelince Aşama 4 commit'i. Sonra kategori ekranları (sabah, akşam, namaz sonrası, korunma, şifa vb.; yalnızca mevcut maddelerden) veya Aşama 5.
+Onay gelince bölümlerin commit'i, sonra Aşama 5 (Kur'an). Aşama 4'ün kalanı (kitapla karşılaştırma, hadis kaynakları, Arapça yazılış) dış kaynağa bağlı.
 ## Kullanıcıdan beklenen onaylar
-Aşama 4 kaynak bölümünün kabulü ve commit'i; sıradaki iş seçimi; GitHub erişimi; K3.
+Vakit ve konu bölümlerinin kabulü ve commit'i; Aşama 5'e geçiş; GitHub erişimi; K3.

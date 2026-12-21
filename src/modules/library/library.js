@@ -9,7 +9,8 @@ import { closeSheet, sheet } from "../../ui/sheet.js";
 import { goTab, refresh } from "../../app/navigation.js";
 import { group } from "../../ui/item-list.js";
 import { rank } from "./smart.js";
-import { COLL, renderColl } from "./collections.js";
+import { KONU, VAKIT } from "../../content/collections.ts";
+import { collCard, renderColl } from "./collections.js";
 import { folderSection, renderFavPage } from "./favorites.js";
 import { openItem } from "../zikir/reader.js";
 
@@ -131,13 +132,6 @@ export function renderLib() {
       body.append(mk("div", "sec", L.length + " sonuç"), group(L.slice(0, 80), true));
       return;
     }
-    const K = COLL.kor,
-      kn = K.groups.flatMap((g) => g[1]).filter((r) => get(r[0])).length,
-      kb = mk("button", "cc");
-    kb.dataset.k = "kor";
-    kb.style.setProperty("--c", K.color);
-    kb.append(mk("div", "cci", K.icon), mk("div", "ccn", K.name), mk("div", "ccs", kn + " âyet ve dua"));
-    kb.onclick = () => openCat("k:kor", kb);
     const nf = I.filter((x) => S.fav[x.id]).length,
       fb = mk("button", "cc");
     fb.dataset.k = "fav";
@@ -148,9 +142,17 @@ export function renderLib() {
       mk("div", "ccs", nf + " favori · " + S.folders.length + " klasör"),
     );
     fb.onclick = () => openCat("fav", fb);
-    const sg = mk("div", "ccg");
-    sg.append(kb, fb);
-    body.append(mk("div", "sec", "Özel bölümler"), sg, mk("div", "sec", "Bölümler"));
+    const sg = mk("div", "ccg"),
+      vg = mk("div", "ccg");
+    sg.append(fb, ...["kor", ...Object.keys(KONU)].map(collCard));
+    vg.append(...Object.keys(VAKIT).map(collCard));
+    body.append(
+      mk("div", "sec", "Vakte göre"),
+      vg,
+      mk("div", "sec", "Favoriler ve konular"),
+      sg,
+      mk("div", "sec", "Kitabın bölümleri"),
+    );
     const gr = mk("div", "ccg");
     ORDER.forEach((c) => gr.append(catCard(c)));
     body.append(gr);

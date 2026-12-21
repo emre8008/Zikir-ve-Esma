@@ -12,3 +12,4 @@
 - 2026-12-21 Teknik: 5 dakikadan kısa aralıklı dokunuşlar tek geçmiş satırıdır. Bugünün kaydı localStorage'da kalır (ani kapanmada kaybolmasın), gün dönünce IndexedDB'ye taşınır.
 - 2026-12-21 Teknik: hedef oranı şu anki hedefe göre, ilk kayıttan itibaren en çok son 30 gün için hesaplanır; geçmişteki hedefler saklanmadığı ekranda belirtilir.
 - 2026-12-21 Aşama 4 sınırı (kullanıcı): Ahmed Hulûsi metinleri için yazılı izin gelene kadar yeni metin eklenmez; mevcut maddelere kaynak alanı eklenir, doğrulanmayanlar işaretlenir.
+- 2026-12-21 Teknik: bir madde vakit bölümüne ancak notunda o vakit geçiyorsa girer; dayanağı olmayan bölüm (şifa) açılmaz.

@@ -1,8 +1,9 @@
+import { KONU, VAKIT } from "../../content/collections.ts";
 import { $ } from "../../core/state.js";
 import { get } from "../../core/counts.js";
 import { mk } from "../../ui/dom.js";
 import { itemRow } from "../../ui/item-list.js";
-import { isDone } from "./library.js";
+import { isDone, openCat } from "./library.js";
 
 /* Özel bölüm: Korunma (kitaba göre) */
 export const COLL = {
@@ -59,20 +60,22 @@ export const COLL = {
       ["Zikirle korunma", [["t4", "Sabah okuyan akşama kadar şeytandan korunur"]]],
     ],
   },
+  ...VAKIT,
+  ...KONU,
 };
 export function renderColl(k) {
   const C = COLL[k],
     h = $("catb");
   h.innerHTML = "";
   $("cnt2").textContent = C.name;
-  const all = C.groups.flatMap((g) => g[1].map((r) => r[0])).filter((id) => get(id)),
+  const all = [...new Set(C.groups.flatMap((g) => g[1].map((r) => r[0])))].filter((id) => get(id)),
     dn = all.filter((id) => isDone(get(id))).length,
     bn = mk("div", "cban"),
     tx = mk("div");
   bn.style.setProperty("--c", C.color);
   tx.append(
     mk("div", "cbn", C.name),
-    mk("div", "cbs", all.length + " âyet ve dua" + (dn ? " · " + dn + " bugün tamam" : "")),
+    mk("div", "cbs", all.length + " madde" + (dn ? " · " + dn + " bugün tamam" : "")),
   );
   bn.append(mk("div", "cbi", C.icon), tx);
   h.append(bn, mk("p", "cap", C.desc));
@@ -81,9 +84,20 @@ export function renderColl(k) {
     const L = rows.filter((r) => get(r[0]));
     if (!L.length) return;
     h.append(mk("div", "sec", t));
-    const g = mk("div", "group");
+    const g = mk("div", "group gerekce");
     L.forEach(([id, why]) => g.append(itemRow(get(id), all, false, n++, why)));
     h.append(g);
   });
   h.append(mk("p", "foot", C.foot));
+}
+/** Kütüphanedeki bölüm kartı */
+export function collCard(k) {
+  const C = COLL[k],
+    b = mk("button", "cc"),
+    n = new Set(C.groups.flatMap((g) => g[1].map((r) => r[0]))).size;
+  b.dataset.k = k;
+  b.style.setProperty("--c", C.color);
+  b.append(mk("div", "cci", C.icon), mk("div", "ccn", C.name), mk("div", "ccs", n + " madde"));
+  b.onclick = () => openCat("k:" + k, b);
+  return b;
 }

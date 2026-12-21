@@ -299,6 +299,11 @@ export function showNews() {
     const g = mk("div", "group");
     [
       [
+        "🗂️",
+        "Vakte ve konuya göre",
+        "Zikir ekranında sabah, akşam, namaz sonrası, günlük, cuma, huzur ve peygamber duaları.",
+      ],
+      [
         "📚",
         "Kaynak bilgisi",
         "Her zikrin altında kaynağı ve âyet numarası; doğrulanmamış rivayetler açıkça belirtilir.",

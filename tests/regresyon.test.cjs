@@ -40,7 +40,7 @@ test.describe('uygulama',{concurrency:4},()=>{
 T('tüm ekranlar, bölümler ve maddeler açılır',async({sayfa})=>{const p=await sayfa();await p.goto('/');
   for(const k of['lib','quran','prayer','more','today']){await p.click(`#tabbar button[data-k=${k}]`);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,k+' yatay taşıyor')}
   for(const k of['count','stats','set'])assert.equal(await p.evaluate(k=>{goTab(k);return document.documentElement.scrollWidth>innerWidth},k),false,k+' yatay taşıyor');
-  const r=await p.evaluate(()=>{Object.keys(SUBS).forEach(k=>openSub(k));closeSub();ORDER.concat(['fav','k:kor']).forEach(k=>openCat(k));const ids=I.map(x=>x.id);ids.forEach(id=>openItem(id,[id]));return{n:ids.length,u:new Set(ids).size}});
+  const r=await p.evaluate(()=>{Object.keys(SUBS).forEach(k=>openSub(k));closeSub();ORDER.concat(['fav',...Object.keys(COLL).map(k=>'k:'+k)]).forEach(k=>openCat(k));const ids=I.map(x=>x.id);ids.forEach(id=>openItem(id,[id]));return{n:ids.length,u:new Set(ids).size}});
   assert.deepEqual(r,{n:251,u:251})});
 
 T('sayma, geri alma ve hedef; yenilemede korunur',async({sayfa})=>{const p=await sayfa();await p.goto('/');
@@ -190,4 +190,16 @@ T('her maddenin kaynağı var; âyet numarası ve doğrulanmamış rivayet gör�
     const ozel=customSave(null,{t:'özel',n:3});return{eksik:I.filter(x=>x.c!=='u'&&!kaynakOf(x.id)).length,bozuk:I.filter(x=>(kaynakOf(x.id)?.ayet||[]).some(a=>!/^\d+:\d+(-\d+)?$/.test(a)||ayetAdi(a).includes('undefined'))).length,a2:g('a2'),x7:g('x7'),e5:g('e5'),d14:g('d14'),ozel:g(ozel),pay:[kaynakSatiri('a2'),kaynakSatiri(ozel)]}});
   assert.deepEqual([r.eksik,r.bozuk,r.ozel],[0,0,null]);assert.match(r.a2,/Bakara 2:255/);assert.match(r.x7,/numarası henüz doğrulanmadı/);assert.match(r.e5,/karşılaştırılmadı/);assert.doesNotMatch(r.e5,/Rivayet/);assert.match(r.d14,/birebir kendisi değildir/);
   assert.match(r.pay[0],/Ahmed Hulûsi.*Bakara 2:255/);assert.equal(r.pay[1],'')});
+
+T('vakit ve konu bölümleri: maddeler gerçek, gerekçe maddenin notuyla uyumlu, sırayla açılır',async({sayfa})=>{const p=await sayfa();await p.goto('/');
+  const r=await p.evaluate(()=>{const yok=[],uy=[];
+    // Vakit bölümlerinde maddenin kendi notu o vakti anmalı. İstisna: a1 ve a2'nin namaz sonrası önerisi x1'in notunda geçer.
+    const D={sabah:/sabah/i,aksam:/akşam|gece|yat/i,namaz:/namaz|farz|selâmdan/i,gunluk:/günde|her gün/i,cuma:/cuma/i},IST={namaz:['a1','a2']};
+    for(const k in COLL)for(const[,L]of COLL[k].groups)for(const[id]of L){const x=get(id);if(!x)yok.push(k+id);else if(D[k]&&!(IST[k]||[]).includes(id)&&!D[k].test(x.note+x.t))uy.push(k+':'+id)}
+    return{yok,uy,say:Object.keys(COLL).length}});
+  assert.deepEqual(r,{yok:[],uy:[],say:8});
+  await p.click('#tabbar button[data-k=lib]');await p.click('.cc[data-k=sabah]');await p.waitForTimeout(400);
+  assert.equal(await p.textContent('#cnt2'),'Sabah');await p.locator('#catb .row').first().click();await p.waitForTimeout(400);
+  assert.deepEqual(await p.evaluate(()=>[S.sel,CTX.length,new Set(CTX).size]),['h4',10,10]);
+  assert.equal(await p.evaluate(()=>COLL.peygamber.groups[0][1].every(([id,w])=>w.endsWith(ayetAdi(kaynakOf(id).ayet[0])))),true)});
 });

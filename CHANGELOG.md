@@ -1,4 +1,6 @@
 # Değişiklik Günlüğü
+## 4.1.0-a4 (yayınlanmadı)
+- Yeni: vakte göre (sabah, akşam ve gece, namaz sonrası, günlük, cuma) ve konuya göre (huzur ve sıkıntı, peygamber duaları) bölümler
 ## 4.1.0-a3 (yayınlanmadı)
 - Yeni: her maddede kaynak bilgisi ve varsa âyet numarası; doğrulanmamış rivayetler belirtilir
 - Yeni: paylaşılan metne kaynak satırı
