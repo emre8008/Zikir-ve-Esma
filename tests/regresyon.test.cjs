@@ -189,7 +189,7 @@ T('grafikler dar ekran ve büyük yazıda karttan taşmaz',async({sayfa})=>{cons
 T('her maddenin kaynağı var; âyet numarası ve doğrulanmamış rivayet görünür',async({sayfa})=>{const p=await sayfa();await p.goto('/');
   const r=await p.evaluate(()=>{const g=id=>{openItem(id,[id]);const k=document.querySelector('.kaynak');return k&&k.textContent};
     const ozel=customSave(null,{t:'özel',n:3});return{eksik:I.filter(x=>x.c!=='u'&&!kaynakOf(x.id)).length,bozuk:I.filter(x=>(kaynakOf(x.id)?.ayet||[]).some(a=>!/^\d+:\d+(-\d+)?$/.test(a)||ayetAdi(a).includes('undefined'))).length,a2:g('a2'),x7:g('x7'),e5:g('e5'),d14:g('d14'),ozel:g(ozel),pay:[kaynakSatiri('a2'),kaynakSatiri(ozel)]}});
-  assert.deepEqual([r.eksik,r.bozuk,r.ozel],[0,0,null]);assert.match(r.a2,/Bakara 2:255/);assert.match(r.x7,/numarası henüz doğrulanmadı/);assert.match(r.e5,/karşılaştırılmadı/);assert.doesNotMatch(r.e5,/Rivayet/);assert.match(r.d14,/birebir kendisi değildir/);
+  assert.deepEqual([r.eksik,r.bozuk,r.ozel],[0,0,null]);assert.match(r.a2,/Bakara 2:255/);assert.match(r.x7,/numarası henüz doğrulanmadı/);assert.match(r.e5,/kitapla karşılaştırıldı/);assert.doesNotMatch(r.e5,/Rivayet/);assert.match(r.d14,/birebir kendisi değildir/);
   assert.match(r.pay[0],/Ahmed Hulûsi.*Bakara 2:255/);assert.equal(r.pay[1],'')});
 
 T('vakit ve konu bölümleri: maddeler gerçek, gerekçe maddenin notuyla uyumlu, sırayla açılır',async({sayfa})=>{const p=await sayfa();await p.goto('/');

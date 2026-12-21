@@ -9,7 +9,8 @@
 - [x] Her maddeye kaynak kaydı, âyet numarası denetimi, doğrulanmamış rivayet işareti (onaylandı)
 - [x] Mevcut maddelerden bölümler: sabah, akşam, namaz sonrası, günlük, cuma, huzur, peygamber duaları (onaylandı)
 - [ ] Şifa bölümü (kaynaklı içerik gerekir)
-- [ ] Metin, okunuş ve sayıların kitapla karşılaştırılması (site artık açık; yapılabilir)
+- [x] Metin, anlam ve sayıların kitapla karşılaştırılması; bulunan hata (x8) düzeltildi
+- [x] a1, a6, a7, a11 okunuşları kitaptaki yazıma çevrildi
 - [ ] 36 rivayetin hadis eseri ve numarası
 - [ ] Arapça yazılışlar (izinli kaynak gerekir)
 ## Aşama 5 (onaylandı)

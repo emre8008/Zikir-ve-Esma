@@ -21,6 +21,6 @@ Aşama 5 (Kur'an): okunuş ve anlamla çalışır durumda (kullanıcı 2026-12-2
 ## Son başarılı testler
 2026-12-21: 34/34 (Chromium), tip denetimi temiz.
 ## Bir sonraki somut işlem
-Kullanıcının onayıyla: 251 "Dua ve Zikir" maddesinin kitabın aslıyla karşılaştırılması.
+251 madde kitapla karşılaştırıldı (sonuç SOURCES'ta), x8 ve 4 okunuş düzeltildi. Aşama 6 (hadis) için kullanıcı onayı bekleniyor.
 ## Kullanıcıdan beklenen onaylar
 Arapça metin dosyası; GitHub erişimi.

@@ -18,7 +18,8 @@ Tanzil metin şartları, `@muslims-community/quran` 1.1.0 paketinin lisans notun
 ### Kur'an (`src/content/kuran.json`)
 114 sûre, 6236 âyet: Latin harfli okunuş ve anlam. Arapça yazı YOK (site ve e-kitapta bulunamadı). `tools/kuran-hazirla.cjs` ile üretildi. Denetimler: âyet sayıları Kûfe sayımıyla aynı; site ile e-kitap 6171 âyette harf harf aynı, 65'inde küçük fark var; âyet numaraları quran-json okunuşuyla karşılaştırıldı (tek işaret 82:18, 82:17 ile neredeyse aynı metin olduğu için). Kalan küçük dizgi farkları siteye göre bırakıldı. Bu denetim, okunuşun kelime kelime doğruluğunu kanıtlamaz.
 ### Dua ve zikir
-251 madde, "Ahmed Hulûsi, Dua ve Zikir" kaynaklı olarak işaretli. Madde bazında kitap sayfası yok, Arapça metin yok; metinler kitapla karşılaştırılmadı.
+251 madde, "Ahmed Hulûsi, Dua ve Zikir" kaynaklı olarak işaretli. Madde bazında kitap sayfası yok, Arapça metin yok.
+Karşılaştırma (2026-12-21, `dua-ve-zikir.epub` ve site bölümleri; noktalama, büyük/küçük harf ve şapka farkı sayılmadan): okunuş/metin 245/251, anlam 235/251 aynı. a1, a6, a7, a11 kitaptaki yazıma çevrildi (kitapta olmayan "Âmin" Fâtiha'dan çıktı). Küçük harf farkı: s6, i4. Kalanlar uygulamanın kendi özet ya da başlık satırları (t7, y1, z19, z21) ve notlarında "kelime karşılığıdır" denen anlamlar. Önerilen 91 sayının dayanağı kitapta bulundu. Notların cümleleri tek tek karşılaştırılmadı; yalnızca içlerindeki 84 sayı tarandı.
 Madde kayıtları: `src/content/sources.json`. Âyet numaraları 2026-12-21'de [quran-json](https://www.npmjs.com/package/quran-json) 3.1.2 (CC BY 4.0) okunuş verisiyle karşılaştırıldı: 77 aralık uyuştu. Bu, ünsüz benzerliğine dayalı otomatik bir denetimdir; harekeleri ve anlamı doğrulamaz. Veri uygulamaya eklenmedi.
 ## Kayıt alanları (yeni içerik)
 kaynak adı, bağlantı, alındığı tarih, tür, telif/kullanım durumu, doğrulayan

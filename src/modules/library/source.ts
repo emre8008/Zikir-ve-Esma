@@ -27,8 +27,8 @@ export function kaynakKutusu(id: string): HTMLElement | null {
       p.append(mk("b", "", b + ": "), t);
       d.append(p);
     };
-  d.append(mk("summary", "", "Kaynak · " + (m.ayet ? ayetler(m) : "kitapla karşılaştırılmadı")));
-  satir("Kitap", KITAP + ". Metin, okunuş ve sayı kitapla henüz karşılaştırılmadı.");
+  d.append(mk("summary", "", "Kaynak · " + (m.ayet ? ayetler(m) : "Dua ve Zikir")));
+  satir("Kitap", KITAP + ". Okunuş, anlam ve önerilen sayı kitapla karşılaştırıldı.");
   if (m.ayet)
     satir(
       m.uyarlama ? "İlgili âyet" : "Âyet",
@@ -51,6 +51,7 @@ export const kaynakOzeti = (): string => {
     n = (f: (m: Madde) => unknown) => L.filter(f).length;
   return (
     `${n((m) => m.ayet)} maddede âyet numarası karşılaştırıldı. ` +
-    `${L.length} maddenin metni kitapla, ${n((m) => m.rivayet)} maddedeki rivayet hadis kaynaklarıyla henüz karşılaştırılmadı.`
+    `${L.length} madde kitapla karşılaştırıldı. ` +
+    `${n((m) => m.rivayet)} maddedeki rivayet hadis kaynaklarıyla henüz karşılaştırılmadı.`
   );
 };
