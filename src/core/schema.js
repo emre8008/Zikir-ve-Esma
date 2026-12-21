@@ -1,0 +1,412 @@
+import { I } from "../content/library.js";
+import { DEF_S, KBAK, KEY, KMIR, KPREV, RECOVERED, S, _pt, assignNOSAVE, assignRECOVERED, day } from "./state.js";
+import { CLOUD, cloudT } from "../services/cloud.js";
+import { ENDS, MILES, TICKS, toast } from "../ui/feedback.js";
+import { PALS, applyGlass, applyTheme, wake } from "../ui/theme.js";
+import { refresh } from "../app/navigation.js";
+import { SNAPK } from "../modules/settings/modes.js";
+import { applySym } from "../modules/zikir/free-counter.js";
+
+/* --- veri güvenliği --- */
+export const ENUM = {
+  anim: ["full", "low", "off"],
+  guard: ["off", "light", "strong"],
+  autoLock: [0, 15, 30, 60],
+  hand: ["right", "left"],
+  uiz: [100, 115, 130],
+  theme: ["emerald", "cream", "light", "dark", "amoled", "gece", "huzur", "nakis", "teknoloji", "auto"],
+  paper: ["c", "w"],
+  gstyle: ["clear", "tint"],
+  lh: ["1.35", "1.55", "1.8"],
+  fxEnd: ["glow", "confetti", "off"],
+  start: ["today", "lib", "quran", "prayer", "more", "count", "stats", "fav", "last"],
+  sym: ["none", "hu", "custom"],
+  font: ["serif", "sans", "georgia"],
+  tab: ["today", "lib", "count", "stats", "fav", "set"],
+  lastTab: ["today", "lib", "quran", "prayer", "more", "count", "stats", "fav", "set"],
+  libview: ["grid", "list"],
+};
+export const RANGE = {
+  fsAr: [0, 3],
+  fsTr: [0, 3],
+  fsMe: [0, 3],
+  gl: [0, 100],
+  blur: [0, 100],
+  shine: [0, 100],
+  vol: [0, 100],
+  rad: [0, 2],
+  fs: [0, 3],
+  goal: [50, 100000],
+  free: [0, 1e9],
+  sessions: [0, 1e7],
+  totalMs: [0, 1e13],
+  bestStreak: [0, 1e5],
+  ts: [0, 4e12],
+  schema: [1, 99],
+  themeV: [0, 99],
+};
+export const DATE_RE = /^\d{4}-\d{2}-\d{2}$/,
+  TIME_RE = /^\d{2}:\d{2}$/,
+  ID_RE = /^[\w.-]{1,40}$/,
+  BAD = (k) => k === "__proto__" || k === "constructor" || k === "prototype";
+export const sStr = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
+export const sNum = (v, a, b, d) => {
+  v = +v;
+  return Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : d;
+};
+export const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
+export const pickKeys = (o, ks) => {
+  const r = {};
+  if (isObj(o))
+    ks.forEach((k) => {
+      if (k in o) r[k] = o[k];
+    });
+  return r;
+};
+export function cMap(m, max, hi) {
+  const o = {};
+  if (isObj(m))
+    Object.keys(m)
+      .slice(0, max || 5000)
+      .forEach((k) => {
+        if (BAD(k)) return;
+        const v = +m[k];
+        if (Number.isFinite(v) && v >= 0) o[k.slice(0, 60)] = Math.min(v, hi || 1e9);
+      });
+  return o;
+}
+export function cFlag(m) {
+  const o = {};
+  if (isObj(m))
+    Object.keys(m)
+      .slice(0, 5000)
+      .forEach((k) => {
+        if (!BAD(k) && ID_RE.test(k) && m[k]) o[k] = 1;
+      });
+  return o;
+}
+export function sanitize(o) {
+  const out = {};
+  if (!isObj(o)) return out;
+  for (const k of Object.keys(o)) {
+    if (BAD(k) || !(k in DEF_S)) continue;
+    const v = o[k],
+      d = DEF_S[k];
+    if (ENUM[k]) {
+      if (ENUM[k].includes(v)) out[k] = v;
+      continue;
+    }
+    if (RANGE[k]) {
+      const n = +v;
+      if (Number.isFinite(n)) out[k] = Math.round(Math.min(RANGE[k][1], Math.max(RANGE[k][0], n)));
+      continue;
+    }
+    switch (k) {
+      case "pal":
+        if (v === "ozel" || PALS[v]) out[k] = v;
+        break;
+      case "sTick":
+        if (TICKS[v]) out[k] = v;
+        break;
+      case "sEnd":
+        if (ENDS[v]) out[k] = v;
+        break;
+      case "sMile":
+        if (MILES[v]) out[k] = v;
+        break;
+      case "day":
+        if (typeof v === "string" && DATE_RE.test(v)) out[k] = v;
+        break;
+      case "rAm":
+      case "rPm":
+        if (typeof v === "string" && TIME_RE.test(v)) out[k] = v;
+        break;
+      case "symImg":
+        out[k] =
+          typeof v === "string" &&
+          v.length < 250000 &&
+          /^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(v)
+            ? v
+            : "";
+        break;
+      case "accent":
+        out[k] = typeof v === "string" && /^#[0-9a-fA-F]{6}$/.test(v) ? v : "";
+        break;
+      case "cust":
+        if (isObj(v)) out[k] = { h: sNum(v.h, 0, 360, 170), s: sNum(v.s, 10, 90, 62), l: sNum(v.l, 14, 52, 30) };
+        break;
+      case "today":
+      case "all":
+      case "hist":
+      case "ach":
+        out[k] = cMap(v);
+        break;
+      case "tg":
+        out[k] = cMap(v, 1000, 100000);
+        break;
+      case "fav":
+      case "af":
+        out[k] = cFlag(v);
+        break;
+      case "notes": {
+        const n = {};
+        if (isObj(v))
+          Object.keys(v)
+            .slice(0, 500)
+            .forEach((i) => {
+              if (!BAD(i) && ID_RE.test(i) && typeof v[i] === "string" && v[i].trim()) n[i] = v[i].slice(0, 500);
+            });
+        out[k] = n;
+        break;
+      }
+      case "log": {
+        const l = {};
+        if (isObj(v))
+          Object.keys(v)
+            .slice(0, 400)
+            .forEach((dd) => {
+              if (DATE_RE.test(dd)) l[dd] = cMap(v[dd], 500);
+            });
+        out[k] = l;
+        break;
+      }
+      case "slot": {
+        const l = {};
+        if (isObj(v))
+          ["sabah", "gunduz", "aksam", "gece"].forEach((z) => {
+            if (isObj(v[z])) l[z] = cMap(v[z], 500);
+          });
+        out[k] = l;
+        break;
+      }
+      case "recent":
+      case "seeded":
+        if (Array.isArray(v))
+          out[k] = v.filter((i) => typeof i === "string" && ID_RE.test(i)).slice(0, k === "recent" ? 10 : 80);
+        break;
+      case "folders":
+        if (Array.isArray(v))
+          out[k] = v
+            .slice(0, 100)
+            .filter((f) => isObj(f) && ID_RE.test(f.id || "") && sStr(f.name, 30).trim())
+            .map((f) => ({
+              id: f.id,
+              name: sStr(f.name, 30),
+              items: (Array.isArray(f.items) ? f.items : [])
+                .filter((i) => typeof i === "string" && ID_RE.test(i))
+                .slice(0, 500),
+            }));
+        break;
+      case "modes":
+        if (Array.isArray(v))
+          out[k] = v
+            .slice(0, 80)
+            .filter((m) => isObj(m) && ID_RE.test(m.id || "") && sStr(m.name, 24).trim())
+            .map((m) => ({
+              id: m.id,
+              name: sStr(m.name, 24),
+              icon: sStr(m.icon, 8) || "🎨",
+              s: sanitize(pickKeys(m.s, SNAPK)),
+              auto:
+                isObj(m.auto) && TIME_RE.test(m.auto.from || "") && TIME_RE.test(m.auto.to || "")
+                  ? { from: m.auto.from, to: m.auto.to }
+                  : null,
+            }));
+        break;
+      case "progs":
+        if (Array.isArray(v))
+          out[k] = v
+            .slice(0, 100)
+            .filter(
+              (p) => isObj(p) && ID_RE.test(p.id || "") && ID_RE.test(p.item || "") && DATE_RE.test(p.start || ""),
+            )
+            .map((p) => ({
+              id: p.id,
+              item: p.item,
+              days: Math.round(sNum(p.days, 1, 365, 19)),
+              start: p.start,
+              done: Object.keys(isObj(p.done) ? p.done : {})
+                .filter((x) => DATE_RE.test(x))
+                .reduce((a, x) => ((a[x] = 1), a), {}),
+            }));
+        break;
+      case "custom":
+        if (Array.isArray(v))
+          out[k] = v
+            .slice(0, 500)
+            .filter((c) => isObj(c) && /^c[\w-]{3,40}$/.test(c.id || "") && sStr(c.t, 400).trim())
+            .map((c) => ({
+              id: c.id,
+              t: sStr(c.t, 400).trim(),
+              m: sStr(c.m, 600).trim(),
+              ar: sStr(c.ar, 600).trim(),
+              n: Math.round(sNum(c.n, 0, 100000, 0)),
+            }));
+        break;
+      case "last":
+        out[k] = isObj(v) && ID_RE.test(v.id || "") ? { id: v.id, ts: sNum(v.ts, 0, 4e12, 0) } : null;
+        break;
+      case "lastSess":
+        out[k] = isObj(v) ? { ms: sNum(v.ms, 0, 1e11, 0), n: sNum(v.n, 0, 1e7, 0), ts: sNum(v.ts, 0, 4e12, 0) } : null;
+        break;
+      default:
+        if (typeof d === "boolean") {
+          if (typeof v === "boolean") out[k] = v;
+        } else if (typeof d === "number") {
+          const n = +v;
+          if (Number.isFinite(n) && Math.abs(n) < 1e13) out[k] = n;
+        } else if (typeof d === "string") out[k] = sStr(v, 80);
+    }
+  }
+  return out;
+}
+export function maxMap(a, b) {
+  const o = Object.assign({}, a);
+  for (const k in b) o[k] = Math.max(o[k] || 0, b[k] || 0);
+  return o;
+}
+export function unionBy(a, b, f) {
+  const m = new Map();
+  (a || []).forEach((x) => m.set(x.id, x));
+  (b || []).forEach((x) => {
+    const o = m.get(x.id);
+    m.set(x.id, o && f ? f(o, x) : x);
+  });
+  return [...m.values()];
+}
+export function mergeState(L, R, rNew) {
+  const rn = rNew === undefined ? (R.ts || 0) >= (L.ts || 0) : rNew,
+    B = rn ? R : L,
+    A = rn ? L : R,
+    M = Object.assign({}, A, B);
+  M.all = maxMap(L.all, R.all);
+  M.hist = maxMap(L.hist, R.hist);
+  const ld = L.day || "",
+    rd = R.day || "";
+  M.day = ld > rd ? ld : rd;
+  M.today = ld === rd ? maxMap(L.today, R.today) : ld > rd ? L.today || {} : R.today || {};
+  const lg = {};
+  new Set([...Object.keys(L.log || {}), ...Object.keys(R.log || {})]).forEach((d) => {
+    lg[d] = maxMap((L.log || {})[d], (R.log || {})[d]);
+  });
+  M.log = lg;
+  M.ach = Object.assign({}, A.ach, B.ach);
+  M.af = Object.assign({}, A.af, B.af);
+  M.fav = Object.assign({}, A.fav, B.fav);
+  M.notes = Object.assign({}, A.notes, B.notes);
+  M.folders = unionBy(A.folders, B.folders, (o, x) =>
+    Object.assign({}, x, { items: [...new Set([...(o.items || []), ...(x.items || [])])] }),
+  );
+  M.modes = unionBy(A.modes, B.modes);
+  M.custom = unionBy(A.custom, B.custom);
+  M.progs = unionBy(A.progs, B.progs, (o, x) => Object.assign({}, x, { done: Object.assign({}, o.done, x.done) }));
+  M.recent = [...new Set([...(B.recent || []), ...(A.recent || [])])].slice(0, 10);
+  M.sessions = Math.max(L.sessions || 0, R.sessions || 0);
+  M.totalMs = Math.max(L.totalMs || 0, R.totalMs || 0);
+  M.bestStreak = Math.max(L.bestStreak || 0, R.bestStreak || 0);
+  return M;
+}
+export function normalize() {
+  const ids = new Set(I.map((x) => x.id));
+  S.recent = [...new Set(S.recent || [])].filter((i) => ids.has(i)).slice(0, 10);
+  const sf = new Set();
+  S.folders = (S.folders || [])
+    .filter((f) => f && f.id && !sf.has(f.id) && sf.add(f.id))
+    .map((f) => ({ id: f.id, name: f.name, items: [...new Set(f.items || [])].filter((i) => ids.has(i)) }));
+  const sm = new Set();
+  S.modes = (S.modes || []).filter((m) => m && m.id && !sm.has(m.id) && sm.add(m.id));
+  const sp = new Set();
+  S.progs = (S.progs || []).filter((p) => p && p.id && !sp.has(p.id) && sp.add(p.id) && ids.has(p.item));
+  ["fav", "notes", "tg"].forEach((k) => {
+    for (const id of Object.keys(S[k] || {})) if (!ids.has(id)) delete S[k][id];
+  });
+  if (!ids.has(S.sel)) S.sel = I[0].id;
+  if (S.last && !ids.has(S.last.id)) S.last = null;
+}
+export function rebuildCustom() {
+  for (let i = I.length - 1; i >= 0; i--) if (I[i].c === "u") I.splice(i, 1);
+  (S.custom || []).forEach((c) =>
+    I.push({ c: "u", id: c.id, t: c.t, m: c.m || "", n: c.n || 0, note: "", ar: c.ar || "" }),
+  );
+}
+export function readKey(k) {
+  try {
+    const r = localStorage.getItem(k);
+    if (!r) return null;
+    const o = JSON.parse(r);
+    return isObj(o) ? o : null;
+  } catch (e) {
+    return null;
+  }
+}
+export function loadState() {
+  let raw = null;
+  try {
+    raw = localStorage.getItem(KEY);
+  } catch (e) {}
+  let r = null,
+    a = readKey(KEY);
+  {
+    const b = readKey(KMIR);
+    r = a && b ? ((+b.ts || 0) > (+a.ts || 0) ? b : a) : a || b;
+    if (!a && raw) {
+      try {
+        localStorage.setItem("zm2_corrupt_" + Date.now(), raw.slice(0, 200000));
+        Object.keys(localStorage)
+          .filter((k) => k.startsWith("zm2_corrupt_"))
+          .sort()
+          .slice(0, -2)
+          .forEach((k) => localStorage.removeItem(k));
+      } catch (e) {}
+      if (b) assignRECOVERED(KMIR);
+    }
+  }
+  if (!r) {
+    for (const k of [KPREV, KBAK]) {
+      r = readKey(k);
+      if (r) {
+        assignRECOVERED(k);
+        break;
+      }
+    }
+  }
+  if (r) {
+    Object.assign(S, sanitize(r));
+    ["fsAr", "fsTr", "fsMe"].forEach((k) => {
+      if (!(k in r)) S[k] = S.fs;
+    });
+    if (r.themeV !== 2) {
+      S.theme = "emerald";
+      S.themeV = 2;
+    }
+    if (S.day !== day()) {
+      S.day = day();
+      S.today = {};
+    }
+  }
+  rebuildCustom();
+  if (RECOVERED && (raw || RECOVERED)) setTimeout(() => toast("Kayıt bozuktu; yedekten geri yüklendi"), 1500);
+}
+export function applyAll() {
+  rebuildCustom();
+  normalize();
+  applyTheme();
+  applyGlass();
+  applySym();
+  wake(S.wake);
+  refresh();
+}
+export async function wipeAll() {
+  assignNOSAVE(true);
+  clearTimeout(cloudT);
+  clearTimeout(_pt);
+  try {
+    if (CLOUD) await CLOUD.set({ d: "", ts: Date.now() });
+  } catch (e) {}
+  try {
+    Object.keys(localStorage)
+      .filter((k) => k.startsWith("zm2"))
+      .forEach((k) => localStorage.removeItem(k));
+  } catch (e) {}
+  location.reload();
+}

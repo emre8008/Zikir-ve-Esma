@@ -1,0 +1,246 @@
+import { cloudQueue } from "../services/cloud.js";
+import { get } from "./counts.js";
+import { applyAll, mergeState, normalize, readKey, rebuildCustom, sNum, sanitize } from "./schema.js";
+import { toast } from "../ui/feedback.js";
+import { snap } from "../modules/settings/modes.js";
+import { renderReader } from "../modules/zikir/reader.js";
+
+export const ARPX = [26, 32, 38, 46],
+  TRPX = [18, 21, 24, 28],
+  MEPX = [15, 17, 20, 24];
+export const ICONURI = "icon-180.png";
+export const dk = (d) =>
+  d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+export const day = () => dk(new Date());
+export let S = {
+  fsAr: 1,
+  fsTr: 1,
+  fsMe: 1,
+  guard: "off",
+  lockOpen: false,
+  autoLock: 0,
+  hand: "right",
+  calm: true,
+  goalNotif: false,
+  anim: "full",
+  uiz: 100,
+  rAm: "07:30",
+  rPm: "21:00",
+  notifAsked: false,
+  sel: "b1",
+  day: day(),
+  today: {},
+  all: {},
+  tg: {},
+  free: 0,
+  fs: 1,
+  fav: {},
+  hist: {},
+  theme: "emerald",
+  themeV: 2,
+  vib: true,
+  wake: false,
+  goal: 300,
+  snd: false,
+  paper: "c",
+  recent: [],
+  gl: 55,
+  gstyle: "clear",
+  folders: [],
+  libview: "grid",
+  auto: true,
+  seen: "",
+  bes: true,
+  vol: 75,
+  pal: "zumrut",
+  cust: { h: 170, s: 62, l: 30 },
+  accent: "",
+  autoPal: false,
+  blur: 55,
+  shine: 70,
+  rad: 1,
+  tabl: true,
+  sTick: "soft",
+  sEnd: "chime",
+  sMile: "soft",
+  sUi: true,
+  font: "serif",
+  lh: "1.55",
+  ital: true,
+  arnum: false,
+  smart: true,
+  slot: {},
+  start: "today",
+  lastTab: "today",
+  fxEnd: "glow",
+  modes: [],
+  modesSeeded: false,
+  modeId: "",
+  modeAuto: false,
+  lastAuto: "",
+  notes: {},
+  progs: [],
+  ach: {},
+  af: {},
+  last: null,
+  lastSess: null,
+  sessions: 0,
+  totalMs: 0,
+  resume: true,
+  bestStreak: 0,
+  modeSync: true,
+  bootMode: "",
+  rememberMode: true,
+  welcome: true,
+  sym: "none",
+  symImg: "",
+  hc: false,
+  log: {},
+  custom: [],
+  setupDone: false,
+  setupSeeded: false,
+  seeded: [],
+  schema: 2,
+  ts: 0,
+};
+export const DEF_S = JSON.parse(JSON.stringify(S));
+export const $ = (id) => document.getElementById(id);
+export function syncMode() {
+  const m = S.modes.find((x) => x.id === S.modeId);
+  if (m) m.s = snap();
+}
+export const KEY = "zm2",
+  KMIR = "zm2_mirror",
+  KPREV = "zm2_prev",
+  KBAK = "zm2_bak";
+export let _pt = null,
+  _dirty = false,
+  _first = true,
+  _warned = false,
+  NOSAVE = false,
+  RECOVERED = "",
+  BOOT = true,
+  _user = false;
+export function absorbNewer() {
+  const c = readKey(KEY);
+  if (c && (+c.ts || 0) > (S.ts || 0)) {
+    const R = sanitize(c);
+    R.ts = sNum(c.ts, 0, 4e12, 0);
+    const M = mergeState(JSON.parse(JSON.stringify(S)), R),
+      sel = S.sel;
+    Object.assign(S, sanitize(M));
+    S.ts = Math.max(S.ts || 0, R.ts);
+    rebuildCustom();
+    if (get(sel)) S.sel = sel;
+    normalize();
+    return true;
+  }
+  return false;
+}
+export function writeNow() {
+  clearTimeout(_pt);
+  _pt = null;
+  if (NOSAVE) return;
+  if (BOOT && !_user) return;
+  try {
+    if (absorbNewer()) setTimeout(applyAll, 0);
+    const str = JSON.stringify(S);
+    if (_first) {
+      const old = localStorage.getItem(KEY);
+      if (old) {
+        try {
+          JSON.parse(old);
+          localStorage.setItem(KPREV, old);
+        } catch (e) {}
+      }
+      _first = false;
+    }
+    localStorage.setItem(KEY, str);
+    localStorage.setItem(KMIR, str);
+    _last = Date.now();
+    const d = day();
+    if (localStorage.getItem("zm2_bakd") !== d) {
+      localStorage.setItem(KBAK, str);
+      localStorage.setItem("zm2_bakd", d);
+    }
+    _dirty = false;
+  } catch (e) {
+    if (!_warned) {
+      _warned = true;
+      try {
+        toast("Kayıt alanı dolu ya da kapalı. Ayarlar > Veriler’den yedek alın.");
+      } catch (_) {}
+    }
+  }
+}
+export let _last = 0;
+export const persist = () => {
+  _dirty = true;
+  if (_pt) return;
+  _pt = setTimeout(writeNow, Math.max(0, 120 - (Date.now() - _last)));
+};
+export function flush() {
+  if (_dirty || _pt) writeNow();
+}
+/* Bu sekmede bekleyen değişiklik yoksa yeni kayıt olduğu gibi alınır; birleştirme (en büyük sayı) sıfırlama ve silmeleri geri getirirdi */
+export function adoptNewer() {
+  const c = readKey(KEY);
+  if (!c || !((+c.ts || 0) > (S.ts || 0))) return false;
+  const R = sanitize(c),
+    sel = S.sel;
+  Object.assign(S, R);
+  S.ts = sNum(c.ts, 0, 4e12, 0);
+  if (S.day !== day()) {
+    S.day = day();
+    S.today = {};
+  }
+  rebuildCustom();
+  if (get(sel)) S.sel = sel;
+  normalize();
+  return true;
+}
+export function syncFromStorage() {
+  try {
+    if (_dirty || _pt ? absorbNewer() : adoptNewer()) {
+      applyAll();
+      if ($("p-read").classList.contains("on")) renderReader();
+    }
+  } catch (e) {}
+}
+export const save = () => {
+  _user = true;
+  try {
+    if (S.modeSync && S.modeId) syncMode();
+  } catch (e) {}
+  S.ts = Date.now();
+  persist();
+  cloudQueue();
+};
+export function assignS(v) {
+  return (S = v);
+}
+export function assignNOSAVE(v) {
+  return (NOSAVE = v);
+}
+export function assignRECOVERED(v) {
+  return (RECOVERED = v);
+}
+export function assignBOOT(v) {
+  return (BOOT = v);
+}
+
+export function initState() {
+  addEventListener("storage", (e) => {
+    if (e.key === KEY && e.newValue === null) {
+      NOSAVE = true;
+      location.reload();
+      return;
+    }
+    if (e.key === KEY || e.key === KMIR) syncFromStorage();
+  });
+  addEventListener("pageshow", () => setTimeout(syncFromStorage, 50));
+  addEventListener("pagehide", flush);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") flush();
+  });
+}

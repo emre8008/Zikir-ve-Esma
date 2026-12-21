@@ -1,11 +1,11 @@
-// Tarayıcı regresyon testleri. Çalıştırma: node --test tests/regresyon.test.js
-// Gerekli: Playwright (npm i -D playwright && npx playwright install chromium)
-// Başka bir kopyayı sınamak için: UYGULAMA=/yol node --test tests/regresyon.test.js
+// Tarayıcı regresyon testleri. Çalıştırma: npm test (dist-test derlemesini sınar)
+// Gerekli: Playwright + Chromium
+// Başka bir derlemeyi sınamak için: UYGULAMA=/yol node --test tests/regresyon.test.cjs
 const {test,before,after}=require('node:test'),assert=require('node:assert/strict');
 const http=require('http'),fs=require('fs'),path=require('path');
 const {chromium}=require('playwright');
-const ROOT=path.resolve(process.env.UYGULAMA||path.join(__dirname,'..'));
-const MIME={'.html':'text/html','.js':'text/javascript','.json':'application/json','.png':'image/png'};
+const ROOT=path.resolve(process.env.UYGULAMA||path.join(__dirname,'../dist-test'));
+const MIME={'.html':'text/html','.js':'text/javascript','.json':'application/json','.png':'image/png','.css':'text/css'};
 const SEED={zm2:JSON.stringify({setupDone:true,welcome:false,themeV:2,ts:1})};
 let browser;
 before(async()=>{browser=await chromium.launch()});
@@ -32,13 +32,14 @@ async function uygulama(fn,{seed=SEED,ctx={}}={}){
 }
 const T=(ad,fn,opt)=>test(ad,()=>uygulama(fn,opt));
 // waitForFunction, async koşulun sonucunu beklemez; bu yüzden elle yoklanır.
-const bekle=async(p,fn)=>{const son=Date.now()+5000;for(;;){if(await p.evaluate(fn))return;if(Date.now()>son)throw new Error('zaman aşımı: '+fn);await p.waitForTimeout(50)}};
+const bekle=async(p,fn)=>{const son=Date.now()+5000;for(;;){try{if(await p.evaluate(fn))return}catch(e){if(!/context was destroyed/.test(e.message))throw e}if(Date.now()>son)throw new Error('zaman aşımı: '+fn);await p.waitForTimeout(50)}};
 const hazirSW=async p=>{await p.goto('/');await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>1));await bekle(p,()=>!!navigator.serviceWorker.controller);await p.reload();await bekle(p,async()=>!!(await caches.match('./index.html')))};
 const gorunur=(p,v)=>p.evaluate(v=>{Object.defineProperty(document,'visibilityState',{value:v,configurable:true});document.dispatchEvent(new Event('visibilitychange'))},v);
 
 test.describe('uygulama',{concurrency:4},()=>{
 T('tüm ekranlar, bölümler ve maddeler açılır',async({sayfa})=>{const p=await sayfa();await p.goto('/');
-  for(const k of['lib','count','stats','set','today']){await p.click(`#tabbar button[data-k=${k}]`);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,k+' yatay taşıyor')}
+  for(const k of['lib','quran','prayer','more','today']){await p.click(`#tabbar button[data-k=${k}]`);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,k+' yatay taşıyor')}
+  for(const k of['count','stats','set'])assert.equal(await p.evaluate(k=>{goTab(k);return document.documentElement.scrollWidth>innerWidth},k),false,k+' yatay taşıyor');
   const r=await p.evaluate(()=>{Object.keys(SUBS).forEach(k=>openSub(k));closeSub();ORDER.concat(['fav','k:kor']).forEach(k=>openCat(k));const ids=I.map(x=>x.id);ids.forEach(id=>openItem(id,[id]));return{n:ids.length,u:new Set(ids).size}});
   assert.deepEqual(r,{n:251,u:251})});
 
@@ -99,8 +100,33 @@ T('geri tuşu: kökte basıldıktan sonra açılan katmanı kapatır, uygulamada
   await geri();assert.equal(new URL(p.url()).pathname,'/');assert.equal(await p.evaluate(()=>topLayer()),null);
   await geri();await geri();assert.equal(new URL(p.url()).pathname,'/onceki')});
 
-T('anahtarlar ve kaydırıcılar ekran okuyucuya ad ve durum bildirir',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.click('#tabbar button[data-k=set]');await p.evaluate(()=>openSub('sound'));
+T('anahtarlar ve kaydırıcılar ekran okuyucuya ad ve durum bildirir',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.evaluate(()=>{goTab('set');openSub('sound')});
   const sw=p.getByRole('switch',{name:'Titreşim'});assert.equal(await sw.getAttribute('aria-checked'),'true');await sw.click();
   assert.equal(await sw.getAttribute('aria-checked'),'false');assert.equal(await p.evaluate(()=>S.vib),false);
   assert.equal(await p.getByRole('slider',{name:'Ses seviyesi'}).count(),1)});
+
+T('alt menü 5 sekme; alt ekranlardan geri dönülür',async({sayfa})=>{const p=await sayfa();await p.goto('/');
+  assert.deepEqual(await p.locator('#tabbar button').allTextContents(),['Ana Sayfa','Zikir','Kur’an','Namaz','Daha Fazla']);
+  await p.click('#tabbar button[data-k=more]');await p.getByRole('button',{name:/İstatistikler/}).click();
+  assert.deepEqual(await p.evaluate(()=>[TAB,document.querySelector('#tabbar .on').dataset.k]),['stats','more']);
+  await p.waitForTimeout(400);await p.click('#t-stats [data-ust]');assert.equal(await p.evaluate(()=>TAB),'more');
+  await p.evaluate(()=>goTab('count'));await p.waitForTimeout(200);await p.evaluate(()=>{setTimeout(()=>history.back(),0)});await bekle(p,()=>TAB==='lib')});
+
+T('Kur’an ve Namaz sekmeleri hazır olmadığını açıkça söyler',async({sayfa})=>{const p=await sayfa();await p.goto('/');
+  for(const k of['quran','prayer']){await p.click(`#tabbar button[data-k=${k}]`);assert.match(await p.textContent('#'+k),/henüz hazır değil/)}
+  await p.getByRole('button',{name:/Namaz sûre/}).click();assert.equal((await p.textContent('#cback')).trim(),'Namaz')});
+
+T('hızlı sayaç, favoriler ve açık/koyu tema',async({sayfa})=>{const p=await sayfa();await p.goto('/');
+  await p.evaluate(()=>{S.fav.b2=1;save();refresh()});assert.equal(await p.locator('#today .mini').count(),1);
+  await p.getByRole('button',{name:'Hızlı sayaç'}).click();await p.click('#cbig');await p.click('#cbig');assert.equal(await p.evaluate(()=>S.free),2);
+  await p.click('#tabbar button[data-k=more]');await p.getByRole('button',{name:'Koyu',exact:true}).click();assert.equal(await p.evaluate(()=>document.documentElement.dataset.theme),'dark');
+  await p.reload();assert.equal(await p.evaluate(()=>S.theme),'dark')});
+
+T('panel açılınca arka plan kapanır, kapanınca odak geri döner',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.evaluate(()=>openItem('b1',['b1']));await p.waitForTimeout(400);
+  await p.focus('#rtg');await p.keyboard.press('Enter');assert.deepEqual(await p.evaluate(()=>[document.activeElement.id,$('p-read').inert]),['asheet',true]);
+  await p.keyboard.press('Escape');assert.deepEqual(await p.evaluate(()=>[document.activeElement.id,$('p-read').inert]),['rtg',false])});
+
+T('eski sürümün kaydı aynen açılır',async({sayfa})=>{const p=await sayfa();await p.goto('/');
+  assert.deepEqual(await p.evaluate(()=>[S.all.b1,S.hist['2026-01-05'],S.log['2026-01-05'].b1,S.fav.b2,S.custom[0].t,get('ctest1').n,S.folders[0].items,S.notes.b1,S.theme,S.goal,TAB]),[120,120,120,1,'özel',11,['b1','ctest1'],'niyet','cream',500,'stats'])},
+  {seed:{zm2:JSON.stringify({schema:2,themeV:2,setupDone:true,welcome:false,ts:1700000000000,day:'2026-01-05',today:{b1:120},all:{b1:120},hist:{'2026-01-05':120},log:{'2026-01-05':{b1:120}},fav:{b2:1},custom:[{id:'ctest1',t:'özel',m:'',ar:'',n:11}],folders:[{id:'f1',name:'K',items:['b1','ctest1']}],notes:{b1:'niyet'},theme:'cream',goal:500,start:'last',lastTab:'stats'})}});
 });
