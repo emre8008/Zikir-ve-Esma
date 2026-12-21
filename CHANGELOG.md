@@ -1,4 +1,7 @@
 # Değişiklik Günlüğü
+## 4.1.0-a5 (yayınlanmadı)
+- Yeni: Kur'an okuma (okunuş ve anlam), sûre/âyet/kelime arama, mushaf ve nüzûl sırası, görünen metin ve gece okuma
+- Yeni: kaldığın yerden devam, favori âyetler, âyet kopyalama/paylaşma, hatim ilerlemesi, günlük âyet hedefi
 ## 4.1.0-a4 (yayınlanmadı)
 - Yeni: vakte göre (sabah, akşam ve gece, namaz sonrası, günlük, cuma) ve konuya göre (huzur ve sıkıntı, peygamber duaları) bölümler
 ## 4.1.0-a3 (yayınlanmadı)

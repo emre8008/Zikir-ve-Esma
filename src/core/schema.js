@@ -26,6 +26,8 @@ export const ENUM = {
   tab: ["today", "lib", "count", "stats", "fav", "set"],
   lastTab: ["today", "lib", "quran", "prayer", "more", "count", "stats", "fav", "set"],
   libview: ["grid", "list"],
+  kSira: ["mushaf", "nuzul"],
+  kGor: ["ikisi", "okunus", "anlam"],
 };
 export const RANGE = {
   fsAr: [0, 3],
@@ -45,10 +47,13 @@ export const RANGE = {
   ts: [0, 4e12],
   schema: [1, 99],
   themeV: [0, 99],
+  kHat: [0, 1e5],
+  kHed: [0, 6236],
 };
 export const DATE_RE = /^\d{4}-\d{2}-\d{2}$/,
   TIME_RE = /^\d{2}:\d{2}$/,
   ID_RE = /^[\w.-]{1,40}$/,
+  AYET_RE = /^\d{1,3}:\d{1,3}$/,
   BAD = (k) => k === "__proto__" || k === "constructor" || k === "prototype";
 export const sStr = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
 export const sNum = (v, a, b, d) => {
@@ -153,6 +158,32 @@ export function sanitize(o) {
       case "fav":
       case "af":
         out[k] = cFlag(v);
+        break;
+      case "kFav":
+        out[k] = Object.fromEntries(
+          Object.keys(isObj(v) ? v : {})
+            .filter((x) => AYET_RE.test(x) && v[x])
+            .map((x) => [x, 1]),
+        );
+        break;
+      case "kIl":
+        out[k] = Object.fromEntries(
+          Object.entries(cMap(v, 200, 286))
+            .filter(([s]) => /^\d{1,3}$/.test(s) && +s >= 1 && +s <= 114)
+            .map(([s, n]) => [s, Math.floor(n)]),
+        );
+        break;
+      case "kGun":
+        out[k] = Object.fromEntries(Object.entries(cMap(v, 5000, 1e6)).filter(([d]) => DATE_RE.test(d)));
+        break;
+      case "kBit":
+        if (Array.isArray(v)) out[k] = v.filter((d) => typeof d === "string" && DATE_RE.test(d)).slice(-500);
+        break;
+      case "kSon":
+        out[k] =
+          isObj(v) && AYET_RE.test(v.s + ":" + v.a) && +v.s >= 1 && +v.s <= 114
+            ? { s: +v.s, a: Math.max(1, +v.a), ts: sNum(v.ts, 0, 4e12, 0) }
+            : null;
         break;
       case "notes": {
         const n = {};
@@ -305,6 +336,15 @@ export function mergeState(L, R, rNew) {
   M.af = Object.assign({}, A.af, B.af);
   M.fav = Object.assign({}, A.fav, B.fav);
   M.notes = Object.assign({}, A.notes, B.notes);
+  M.kFav = Object.assign({}, A.kFav, B.kFav);
+  M.kGun = maxMap(L.kGun, R.kGun);
+  M.kBit = [...new Set([...(A.kBit || []), ...(B.kBit || [])])].sort();
+  M.kSon = ((A.kSon || {}).ts || 0) > ((B.kSon || {}).ts || 0) ? A.kSon : B.kSon || A.kSon || null;
+  // Aynı hatimse ilerlemeler birleşir; değilse yeni başlanan hatim geçerlidir
+  const lh = L.kHat || 0,
+    rh = R.kHat || 0;
+  M.kHat = Math.max(lh, rh);
+  M.kIl = lh === rh ? maxMap(L.kIl, R.kIl) : (lh > rh ? L.kIl : R.kIl) || {};
   M.folders = unionBy(A.folders, B.folders, (o, x) =>
     Object.assign({}, x, { items: [...new Set([...(o.items || []), ...(x.items || [])])] }),
   );

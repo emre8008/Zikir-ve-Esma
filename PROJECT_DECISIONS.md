@@ -1,10 +1,12 @@
 # Kararlar
 ## Bekleyen
-- K3 Ahmed Hulûsi metinleri: yazılı izin alınacak mı? (öneri: evet)
 - K4 Hadis kaynağı: izinli kaynak bulunana kadar modül boş/bağlantılı kalsın (öneri).
 - K5 Diyanet API başvurusunu kim yapacak? Onay gelene kadar "yaklaşık hesap" etiketiyle adhan (öneri).
 - K6 Bildirim yolu: web push sunucusu mu, Capacitor mağaza uygulaması mı? (öneri: Capacitor)
 ## Alınan
+- 2026-12-21 K3: kullanıcı metnin ahmedhulusi.org'dan alınmasını istedi. "Kur'ân-ı Kerîm Çözümü" e-kitabının telif sayfası yayınlamaya izin veriyor; şartlar: parasız ve karşılıksız, aslına tümüyle sadık, kaynak belirtilerek. SONUÇ: bu metin uygulamada kaldıkça uygulama ücretli olamaz, metin değiştirilemez.
+- 2026-12-21 Teknik: Kur'an metninde site esas; sitede eksik ya da kod kalıntılı 7 âyet (2:34, 3:155, 5:76, 7:75, 11:73, 22:24, 65:12) bütün hâlinde kitaptan. Âyet içinde iki sürüm karıştırılmaz. Besmele satırı kitaptaki gibi (Tevbe'de yok).
+- 2026-12-21 Teknik: hatim yalnızca kullanıcının işaretiyle ilerler; kaydırmak "okundu" saymaz, yalnızca kalınan yeri saklar.
 - 2026-12-21 K1: TypeScript + Vite, çatısız. Eski kod JavaScript modülü olarak kalır, dokunuldukça taşınır.
 - 2026-12-21 K2: Alt menü Ana Sayfa, Zikir, Kur'an, Namaz, Daha Fazla.
 - 2026-12-21 Kullanıcı: onaysız commit/push yok; aşamalar tek tek onaylanır; proje sıfırdan yazılmaz.

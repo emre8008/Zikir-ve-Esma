@@ -9,9 +9,15 @@
 - [x] Her maddeye kaynak kaydı, âyet numarası denetimi, doğrulanmamış rivayet işareti (onaylandı)
 - [x] Mevcut maddelerden bölümler: sabah, akşam, namaz sonrası, günlük, cuma, huzur, peygamber duaları (onaylandı)
 - [ ] Şifa bölümü (kaynaklı içerik gerekir)
-- [ ] Metin, okunuş ve sayıların kitapla karşılaştırılması (kitap/izin gerekir)
+- [ ] Metin, okunuş ve sayıların kitapla karşılaştırılması (site artık açık; yapılabilir)
 - [ ] 36 rivayetin hadis eseri ve numarası
 - [ ] Arapça yazılışlar (izinli kaynak gerekir)
+## Aşama 5 (onaylandı)
+- [x] Okunuş ve anlam: kaynak, izin, 114 sûre / 6236 âyet denetimi
+- [x] Sûre listesi (mushaf, nüzûl), arama, okuma ekranı, gece okuma, yazı boyutları
+- [x] Kaldığın yer, favori, kopyala/paylaş, hatim, günlük hedef
+- [ ] Arapça metin (lisanslı kaynak dosyası gerekir)
+- [ ] Cüz görünümü (doğrulanmış cüz sınırları gerekir)
 ## Kullanıcıda
-- [ ] GitHub App erişimi; ağ izinleri
-- [ ] Ahmed Hulûsi yazılı izin; Diyanet API başvurusu
+- [ ] GitHub App erişimi; Tanzil "Uthmani" metin dosyası
+- [ ] Diyanet API başvurusu

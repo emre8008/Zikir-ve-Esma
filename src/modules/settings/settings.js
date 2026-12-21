@@ -940,6 +940,10 @@ export const SUBS = {
     (h) => {
       const L = [
           [
+            "4.1.0-a5",
+            "Kur’an okuma: 114 sûrenin okunuşu ve Ahmed Hulûsi’nin anlamı; arama, mushaf ve nüzûl sırası, kaldığın yerden devam, favori âyetler, hatim ve günlük hedef, gece okuma",
+          ],
+          [
             "4.1.0-a4",
             "Zikir ekranında vakte ve konuya göre bölümler: sabah, akşam ve gece, namaz sonrası, günlük, cuma, huzur, peygamber duaları",
           ],
@@ -1017,7 +1021,7 @@ export const SUBS = {
           srow(
             "Ahmed Hulûsi Hocamıza teşekkürlerimizle",
             null,
-            "Bu uygulama, “Dua ve Zikir” kitabındaki bilgilere göre hazırlandı.",
+            "Bu uygulama, “Dua ve Zikir” ve “Kur’ân-ı Kerîm Çözümü” kitaplarındaki bilgilere göre hazırlandı.",
           ),
           srow("En büyük özelliğimiz", null, "Allâh’ın kulu olmak; bunun dışında bir özelliğimiz yoktur."),
           srow("Halife", null, "İnsan, yeryüzünde halife olarak yaratıldı."),

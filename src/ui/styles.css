@@ -3518,3 +3518,122 @@ h1.lg,
 .gerekce .rsub {
   white-space: normal;
 }
+
+/* ===== Aşama 5: Kur’an ===== */
+.sno {
+  background: var(--fill);
+  font-size: var(--f15);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.bulgu .rsub {
+  white-space: normal;
+}
+.devam {
+  width: 100%;
+  margin: 0 0 14px;
+  white-space: normal;
+}
+.kbar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--fill);
+  overflow: hidden;
+  margin: 10px 0;
+}
+.kbar i {
+  display: block;
+  height: 100%;
+  background: var(--tint);
+}
+.kust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.kust h1 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.khed {
+  display: flex;
+}
+#quran .search + div > .group:first-child {
+  margin-top: 12px;
+}
+.kust .nb {
+  padding: 0;
+  flex: none;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  justify-content: center;
+}
+.kbas {
+  text-align: center;
+  font: 400 var(--fs-tr, 21px)/1.6 var(--font-read);
+  color: var(--ink);
+}
+.ayet {
+  padding: 14px 0 16px;
+  border-bottom: 0.5px solid var(--line);
+}
+.ayet p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.ano {
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0 12px;
+  margin-bottom: 6px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--ink);
+  font-size: var(--f15);
+  font-weight: 600;
+}
+.ayet.okundu .ano {
+  box-shadow: inset 0 0 0 2px var(--tint);
+}
+.kok {
+  font: italic 400 var(--fs-tr, 21px)/1.6 var(--font-read);
+  color: var(--ink);
+}
+.kok + .kan {
+  margin-top: 10px;
+}
+.kan {
+  font: 400 var(--fs-me, 17px)/1.65 var(--font-read);
+  color: var(--ink);
+}
+.kan .kac,
+.kan .knot {
+  color: var(--mute);
+}
+.kan .knot {
+  margin-top: 10px;
+}
+.kalt {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+.kalt .btn {
+  flex: 1;
+  min-width: 0;
+}
+#p-cat.gece {
+  --card: #14110c;
+  --ink: #d9cdb8;
+  --mute: #a3967f;
+  --line: rgba(217, 205, 184, 0.16);
+  --fill: rgba(217, 205, 184, 0.12);
+  --tint: #d3a95c;
+  background: #000;
+  color: var(--ink);
+}
+#p-cat.gece .nav::before {
+  background: #000;
+}

@@ -299,6 +299,11 @@ export function showNews() {
     const g = mk("div", "group");
     [
       [
+        "📖",
+        "Kur’an okuma",
+        "114 sûrenin okunuşu ve anlamı, arama, kaldığın yerden devam, favoriler ve hatim takibi. İnternetsiz de çalışır.",
+      ],
+      [
         "🗂️",
         "Vakte ve konuya göre",
         "Zikir ekranında sabah, akşam, namaz sonrası, günlük, cuma, huzur ve peygamber duaları.",

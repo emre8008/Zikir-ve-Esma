@@ -13,6 +13,7 @@ import { KONU, VAKIT } from "../../content/collections.ts";
 import { collCard, renderColl } from "./collections.js";
 import { folderSection, renderFavPage } from "./favorites.js";
 import { openItem } from "../zikir/reader.js";
+import { geceUygula, renderKuranSayfa } from "../quran/reader.ts";
 
 /* Library */
 export const nz = (s) =>
@@ -195,10 +196,16 @@ export function closeCat(force) {
   CATSTACK.length = 0;
   assignCATV(null);
   $("p-cat").classList.remove("on");
+  if (!force && TAB === "quran") refresh();
 }
 export function renderCat() {
   const c = CATV,
     h = $("catb");
+  geceUygula();
+  if (c && c.startsWith("q:")) {
+    renderKuranSayfa(c.slice(2));
+    return;
+  }
   if (c === "fav") {
     renderFavPage();
     return;

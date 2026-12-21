@@ -98,6 +98,22 @@ export let S = {
   log: {},
   ses: [],
   custom: [],
+  /* Kur’an: favori âyetler, kalınan yer, hatim ilerlemesi (sûre → âyet), hatim no, biten hatimler, günlük âyet */
+  /** @type {Record<string, number>} */
+  kFav: {},
+  /** @type {{ s: number, a: number, ts: number } | null} */
+  kSon: null,
+  /** @type {Record<string, number>} */
+  kIl: {},
+  kHat: 0,
+  /** @type {string[]} */
+  kBit: [],
+  /** @type {Record<string, number>} */
+  kGun: {},
+  kHed: 0,
+  kSira: "mushaf",
+  kGor: "ikisi",
+  kGece: false,
   setupDone: false,
   setupSeeded: false,
   seeded: [],

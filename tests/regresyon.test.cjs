@@ -112,9 +112,10 @@ T('alt menü 5 sekme; alt ekranlardan geri dönülür',async({sayfa})=>{const p=
   await p.waitForTimeout(400);await p.click('#t-stats [data-ust]');assert.equal(await p.evaluate(()=>TAB),'more');
   await p.evaluate(()=>goTab('count'));await p.waitForTimeout(200);await p.evaluate(()=>{setTimeout(()=>history.back(),0)});await bekle(p,()=>TAB==='lib')});
 
-T('Kur’an ve Namaz sekmeleri hazır olmadığını açıkça söyler',async({sayfa})=>{const p=await sayfa();await p.goto('/');
-  for(const k of['quran','prayer']){await p.click(`#tabbar button[data-k=${k}]`);assert.match(await p.textContent('#'+k),/henüz hazır değil/)}
-  await p.getByRole('button',{name:/Namaz sûre/}).click();assert.equal((await p.textContent('#cback')).trim(),'Namaz')});
+T('Namaz sekmesi hazır olmadığını, Kur’an sekmesi Arapça metnin olmadığını açıkça söyler',async({sayfa})=>{const p=await sayfa();await p.goto('/');
+  await p.click('#tabbar button[data-k=prayer]');assert.match(await p.textContent('#prayer'),/henüz hazır değil/);
+  await p.getByRole('button',{name:/Namaz sûre/}).click();assert.equal((await p.textContent('#cback')).trim(),'Namaz');
+  await p.click('#tabbar button[data-k=quran]');await p.getByText(/Arapça metin henüz eklenmedi/).waitFor()});
 
 T('hızlı sayaç, favoriler ve açık/koyu tema',async({sayfa})=>{const p=await sayfa();await p.goto('/');
   await p.evaluate(()=>{S.fav.b2=1;save();refresh()});assert.equal(await p.locator('#today .mini').count(),1);
@@ -202,4 +203,49 @@ T('vakit ve konu bölümleri: maddeler gerçek, gerekçe maddenin notuyla uyumlu
   assert.equal(await p.textContent('#cnt2'),'Sabah');await p.locator('#catb .row').first().click();await p.waitForTimeout(400);
   assert.deepEqual(await p.evaluate(()=>[S.sel,CTX.length,new Set(CTX).size]),['h4',10,10]);
   assert.equal(await p.evaluate(()=>COLL.peygamber.groups[0][1].every(([id,w])=>w.endsWith(ayetAdi(kaynakOf(id).ayet[0])))),true)});
+
+T('Kur’an metni tam: 114 sûre, 6236 âyet, boş ya da kod kalıntılı âyet yok; sayılar Kûfe sayımıyla aynı',async({sayfa})=>{const p=await sayfa();await p.goto('/');
+  const r=await p.evaluate(async()=>{await kuranYukle();const say=n=>SURELER[n-1].ayet.length;return{s:SURELER.length,a:SURELER.reduce((a,s)=>a+s.ayet.length,0),no:SURELER.every((s,i)=>s.no===i+1),
+    nuzul:new Set(SURELER.map(s=>s.nuzul)).size,bozuk:SURELER.flatMap(s=>s.ayet).filter(v=>v.length!==2||v.some(x=>!x.trim()||/[<>]|&\w+;/.test(x))).length,
+    say:[1,2,9,36,55,112,114].map(say),besmelesiz:SURELER.filter(s=>!s.bas.length).map(s=>s.no),kursi:SURELER[1].ayet[254][0].slice(0,28),pay:ayetMetni(112,1)}});
+  assert.deepEqual([r.s,r.a,r.no,r.nuzul,r.bozuk,r.say,r.besmelesiz],[114,6236,true,114,0,[7,286,129,83,78,4,6],[9]]);assert.equal(r.kursi,'Allâhu lâ ilâhe illâ HU* elH');
+  assert.match(r.pay,/^Kul HUvAllâhu Ehad;\n\nDe ki.*\n\n— İhlâs Sûresi 112:1\nAhmed Hulûsi.*ahmedhulusi\.org$/s);assert.doesNotMatch(r.pay,/\|/)});
+
+T('Kur’an ekranı: sıralama, arama, okuma, kaldığın yer yenilemede korunur',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.click('#tabbar button[data-k=quran]');
+  const ilk=()=>p.locator('#quran .row:has(.sno)').nth(1).locator('.rm > div').first().textContent();
+  await p.getByText('Mushaf sırası').waitFor();assert.equal(await ilk(),'Bakara');await p.getByRole('button',{name:'Nüzûl sırası',exact:true}).click();assert.equal(await ilk(),'’Alak');
+  const ara=async w=>{await p.fill('#quran input[type=search]',w);return p.evaluate(()=>[...document.querySelectorAll('#quran .row .rm > div:first-child')].map(e=>e.textContent))};
+  for(const[w,ad]of[['yasin','Yâsiyn'],['Yâsiyn sûresi','Yâsiyn'],['fil','Fiyl'],['cuma','Cumu’a'],['ali imran','Âl-u İmran'],['36','Yâsiyn']])assert.ok((await ara(w)).includes(ad),w);assert.deepEqual(await ara('2:255'),['Bakara 2:255']);assert.deepEqual(await ara('115'),[]);assert.deepEqual(await ara('2:287'),[]);assert.ok((await ara('halekal’insane')).includes('’Alak 96:2'));
+  await ara('2:255');await p.locator('#quran .row').first().click();await p.waitForTimeout(900);
+  assert.equal(await p.evaluate(()=>{const e=document.querySelector('[data-a="255"]').getBoundingClientRect(),h=document.querySelector('#catb').getBoundingClientRect();return e.top>=h.top&&e.top<h.top+200}),true);
+  assert.deepEqual(await p.evaluate(()=>[S.kSon.s,S.kSon.a]),[2,255]);await p.evaluate(()=>flush());await p.reload();await p.click('#tabbar button[data-k=quran]');
+  await p.getByRole('button',{name:/Kaldığın yerden devam et · Bakara 2:255/}).click();await p.waitForTimeout(900);assert.equal(await p.textContent('#catb h1'),'Bakara Sûresi');
+  await p.evaluate(()=>{sureAc(114)});assert.equal(await p.locator('#catb .kalt .btn').count(),1);await p.goBack();await p.waitForTimeout(300);assert.equal(await p.evaluate(()=>CATV),null)});
+
+T('hatim: işaretleme bir kez sayılır, geri alınır, hedef ve favori yedekte taşınır; bozuk değerler ayıklanır',async({sayfa})=>{const p=await sayfa();await p.goto('/');
+  const r=await p.evaluate(async()=>{await kuranYukle();const g=day(),d=()=>[okunan(2),hatimToplam(),S.kGun[g]||0];const o=[];okundu(2,10);okundu(2,10);okundu(2,5);o.push(d());const geri=okundu(2,999);o.push(d());geri();o.push(d());
+    S.kFav['2:255']=1;S.kHed=20;const j=exportJSON();S.kFav={};S.kIl={};S.kHed=0;importData(j,'replace');o.push([S.kIl[2],S.kFav['2:255'],S.kHed]);
+    for(const s of SURELER)okundu(s.no,s.ayet.length);o.push([hatimToplam(),bitenSure(),yuzde()]);yeniHatim();o.push([hatimToplam(),S.kBit.length,S.kHat]);
+    const t=sanitize({kFav:{'2:255':1,'x':1,'__proto__':1},kIl:{0:5,115:3,2:9999,3:'a',4:7},kSon:{s:200,a:1},kGun:{bugun:3},kBit:['x','2026-01-01'],kSira:'zz'});
+    const m=mergeState({kHat:2,kIl:{1:3},ts:1},{kHat:1,kIl:{1:7,2:9},ts:9}),n=mergeState({kHat:1,kIl:{1:3,5:2},ts:1},{kHat:1,kIl:{1:7},ts:9});
+    return{o,t,m:m.kIl,n:n.kIl}});
+  assert.deepEqual(r.o,[[10,10,10],[286,286,286],[10,10,10],[10,1,20],[6236,114,100],[0,1,1]]);
+  assert.deepEqual(r.t,{kFav:{'2:255':1},kIl:{2:286,4:7},kSon:null,kGun:{},kBit:['2026-01-01']});assert.deepEqual([r.m,r.n],[{1:3},{1:7,5:2}])});
+
+T('Kur’an okuma düğmeleri, gece görünümü ve görünen metin seçimi',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.evaluate(async()=>{await kuranYukle();goTab('quran');sureAc(96)});await p.waitForTimeout(500);
+  await p.getByRole('button',{name:'3. âyet, seçenekler',exact:true}).click();await p.getByRole('button',{name:'Buraya kadar okudum'}).click();assert.equal(await p.locator('.ayet.okundu').count(),3);
+  await p.getByRole('button',{name:'Geri al'}).click();assert.equal(await p.locator('.ayet.okundu').count(),0);
+  await p.getByRole('button',{name:'5. âyet, seçenekler',exact:true}).click();await p.getByRole('button',{name:'Favorilere ekle'}).click();assert.match(await p.textContent('[data-a="5"] .ano'),/★/);
+  await p.getByRole('button',{name:'Okuma ayarları'}).click();await p.getByRole('button',{name:'Okunuş',exact:true}).click();assert.deepEqual([await p.locator('.ayet .kan').count(),await p.locator('.kok').count()],[0,19]);
+  await p.getByRole('switch',{name:/Gece okuma/}).first().click();assert.equal(await p.evaluate(()=>document.querySelector('#p-cat').classList.contains('gece')),true);await p.getByRole('button',{name:'Kapat'}).click();
+  await p.getByRole('button',{name:'Sûreyi okudum'}).click();assert.equal(await p.evaluate(()=>S.kIl[96]),19);
+  await p.evaluate(()=>openCat('q:fav'));assert.equal(await p.evaluate(()=>document.querySelector('#p-cat').classList.contains('gece')),false);await p.locator('#catb .row').first().waitFor();assert.match(await p.textContent('#catb'),/Alak 96:5/)});
+
+T('Kur’an metni çevrimdışı açılır; yüklenemezse söyler ve yeniden dener',async({c,sayfa,st})=>{const p=await sayfa();await hazirSW(p);await c.setOffline(true);await p.goto('/');await p.click('#tabbar button[data-k=quran]');await p.getByText('Mushaf sırası').waitFor();
+  await c.setOffline(false);await p.evaluate(async()=>{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();for(const k of await caches.keys())await caches.delete(k)});
+  await p.goto('/onceki');await p.goto('/');st.hata=true;await p.click('#tabbar button[data-k=quran]');await p.getByText(/Metin yüklenemedi/).waitFor();st.hata=false;await p.getByRole('button',{name:'Yeniden dene'}).click();await p.getByText('Mushaf sırası').waitFor()});
+
+T('uzun âyetler dar ekran ve büyük yazıda taşmaz',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.evaluate(async()=>{await kuranYukle();S.uiz=130;S.fsTr=3;S.fsMe=3;save();applyAll();goTab('quran')});
+  const tasma=()=>p.evaluate(()=>['#quran','#catb'].map(q=>{const e=document.querySelector(q);return e.scrollWidth>e.clientWidth}));
+  for(const n of[2,20,73,114]){await p.evaluate(n=>sureAc(n),n);await p.waitForTimeout(500);assert.deepEqual(await tasma(),[false,false],'sûre '+n)}},{ctx:{viewport:{width:320,height:568}}});
 });
