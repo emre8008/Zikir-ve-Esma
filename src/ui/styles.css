@@ -3509,3 +3509,9 @@ h1.lg,
 .gundetay .rsub {
   white-space: normal;
 }
+.kaynak p {
+  margin: var(--s8) 0 0;
+  font-size: var(--f15);
+  line-height: 1.5;
+  color: var(--ink);
+}

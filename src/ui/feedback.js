@@ -298,6 +298,11 @@ export function showNews() {
   sheet("Zikirmatik " + VER + " · Yenilikler", (a) => {
     const g = mk("div", "group");
     [
+      [
+        "📚",
+        "Kaynak bilgisi",
+        "Her zikrin altında kaynağı ve âyet numarası; doğrulanmamış rivayetler açıkça belirtilir.",
+      ],
       ["🕰️", "Saatli geçmiş", "İstatistikler’de bir güne dokununca hangi zikri saat kaçta çektiğin görünür."],
       ["📊", "Yeni istatistikler", "Dün, bu yıl, hedef oranı; günlük, haftalık ve aylık grafikler."],
       ["🔢", "Serbest sayaç", "Artık günlük hedefe, seriye ve istatistiklere eklenir."],

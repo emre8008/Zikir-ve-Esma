@@ -1,3 +1,4 @@
+import { kaynakKutusu } from "../library/source.ts";
 import { anlik, geriKoy } from "../../core/history.ts";
 import { CATS, NOTE } from "../../content/library.js";
 import { $, S, save } from "../../core/state.js";
@@ -91,6 +92,8 @@ export function renderReader(reset) {
       p.append(m);
     }
   } else ex.forEach((e) => p.append(e));
+  const kay = kaynakKutusu(x.id);
+  if (kay) p.append(kay);
   const b = $("rbody");
   b.innerHTML = "";
   b.append(p);

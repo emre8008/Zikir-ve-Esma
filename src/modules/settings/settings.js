@@ -1,3 +1,4 @@
+import { kaynakOzeti } from "../library/source.ts";
 import { adOf } from "../../core/counts.js";
 import { gunSayfasi } from "../stats/day-detail.ts";
 import { I } from "../../content/library.js";
@@ -938,6 +939,7 @@ export const SUBS = {
     "Sürüm geçmişi",
     (h) => {
       const L = [
+          ["4.1.0-a3", "Her maddede kaynak bilgisi ve âyet numarası; doğrulanmamış rivayetlerin işaretlenmesi"],
           [
             "4.1.0-a2",
             "Saatli zikir geçmişi, dün/yıl toplamları, hedef oranı, haftalık ve aylık grafikler, serbest sayacın istatistiğe eklenmesi, günlük program, yedeği dosyadan geri yükleme; yeni alt menü (Ana Sayfa, Zikir, Kur’an, Namaz, Daha Fazla), sadeleşen ana sayfa, hızlı açık/koyu tema seçimi, grafikler İstatistik’te; veri kaybı, gün dönümü ve geri tuşu düzeltmeleri",
@@ -1017,6 +1019,7 @@ export const SUBS = {
           srow("Halife", null, "İnsan, yeryüzünde halife olarak yaratıldı."),
           srow("Ölmeden önce ölmek", null, "Ölmeden önce ölmemiz gerektiğini unutmayalım."),
         ),
+        grp(srow("Kaynak durumu", null, kaynakOzeti())),
         grp(extLink("Ahmed Hulûsi’nin sitesi", "ahmedhulusi.org", "https://www.ahmedhulusi.org")),
         foot(
           "Kaynak: Ahmed Hulûsi, “Dua ve Zikir”. Toplam " +

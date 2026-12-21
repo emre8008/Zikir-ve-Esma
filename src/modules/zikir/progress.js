@@ -1,3 +1,4 @@
+import { kaynakSatiri } from "../library/source.ts";
 import { arsivle } from "../../core/history.ts";
 import { S, day, dk, flush, save, syncFromStorage } from "../../core/state.js";
 import { cloudSave } from "../../services/cloud.js";
@@ -42,7 +43,7 @@ export function noteSheet(id) {
 }
 export function shareItem(id) {
   const x = get(id),
-    t = first(x.t) + "\n\n" + x.m + "\n\n— Zikirmatik";
+    t = first(x.t) + "\n\n" + x.m + "\n\n— " + kaynakSatiri(id) + "Zikirmatik";
   closeSheet();
   if (navigator.share) navigator.share({ text: t }).catch(() => {});
   else if (navigator.clipboard)

@@ -12,6 +12,7 @@ Son bakış: 2026-12-21. "Arama özeti" = asıl sayfa bu ortamdan açılamadı; 
 | Diyanet Hadislerle İslam | Hadis | Kullanım izni/API bulunamadı; Diyanet'e sorulmalı | Bulunamadı |
 
 ## Uygulamadaki mevcut içerik
-251 madde, "Ahmed Hulûsi, Dua ve Zikir" kaynaklı olarak işaretli. Madde bazında sayfa/bağlantı yok, Arapça metin yok; kitapla karşılaştırılmadı.
+251 madde, "Ahmed Hulûsi, Dua ve Zikir" kaynaklı olarak işaretli. Madde bazında kitap sayfası yok, Arapça metin yok; metinler kitapla karşılaştırılmadı.
+Madde kayıtları: `src/content/sources.json`. Âyet numaraları 2026-12-21'de [quran-json](https://www.npmjs.com/package/quran-json) 3.1.2 (CC BY 4.0) okunuş verisiyle karşılaştırıldı: 77 aralık uyuştu. Bu, ünsüz benzerliğine dayalı otomatik bir denetimdir; harekeleri ve anlamı doğrulamaz. Veri uygulamaya eklenmedi.
 ## Kayıt alanları (yeni içerik)
 kaynak adı, bağlantı, alındığı tarih, tür, telif/kullanım durumu, doğrulayan

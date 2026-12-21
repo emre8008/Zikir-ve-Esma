@@ -40,7 +40,7 @@ export const TABS = [
 export const PARENT = { count: "lib", stats: "more", set: "more" };
 export const isPage = (k) => Object.hasOwn(PARENT, k) || TABS.some((t) => t[0] === k);
 export const tabTitle = (k) => (TABS.find((t) => t[0] === k) || ["", ""])[1];
-export const VER = "4.1.0-a2";
+export const VER = "4.1.0-a3";
 export let WEL = false,
   HID = 0;
 export let RES = true;

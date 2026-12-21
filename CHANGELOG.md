@@ -1,4 +1,7 @@
 # Değişiklik Günlüğü
+## 4.1.0-a3 (yayınlanmadı)
+- Yeni: her maddede kaynak bilgisi ve varsa âyet numarası; doğrulanmamış rivayetler belirtilir
+- Yeni: paylaşılan metne kaynak satırı
 ## 4.1.0-a2 (yayınlanmadı)
 - Yeni: saatli zikir geçmişi, gün ayrıntısı; dün, bu yıl ve hedef oranı; haftalık ve aylık grafik
 - Yeni: klasörden günlük program; yedeği dosyadan geri yükleme
