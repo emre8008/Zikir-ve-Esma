@@ -1,4 +1,9 @@
 # Değişiklik Günlüğü
+## 4.1.0-a7 (yayınlanmadı)
+- Yeni: Namaz ekranı: altı vakit (yaklaşık hesap), kalan süre, 7 günlük liste, kıble açısı ve canlı pusula
+- Yer: 81 il ve 903 ilçe ya da bir kezlik konum; yalnızca cihazda saklanır
+- İlk çalışma zamanı bağımlılığı: `adhan` 4.4.6 (MIT)
+
 ## 4.1.0-a6 (yayınlanmadı)
 - Yeni: Hadisler ekranı (Daha Fazla): 98 sahih hadis, Türkçe ve Arapça metin, eser ve numara, konular, arama, favori, kopyalama/paylaşma
 - Yeni: rivayet içeren 25 maddede hadis eseri ve numarası; bulunamayan, tartışmalı ya da hadis olmayan nakiller açıkça yazılır

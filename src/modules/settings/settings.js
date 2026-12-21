@@ -736,7 +736,11 @@ export const SUBS = {
           ],
           [
             "Neler toplanmaz?",
-            "Reklam, analitik, takip ve konum yoktur. Uygulama internetten veri çekmez; hesap kaydı dışında hiçbir yere veri göndermez.",
+            "Reklam, analitik ve takip yoktur. Uygulama internetten veri çekmez; hesap kaydı dışında hiçbir yere veri göndermez.",
+          ],
+          [
+            "Konum",
+            "Yalnızca Namaz ekranında düğmeye bastığınızda bir kez istenir. Seçtiğiniz şehir ya da yaklaşık konum (1 km) bu cihazda saklanır; yedeğe ve hesap kaydına girmez.",
           ],
           ["Görseller", "Yüklediğiniz sembol görseli yalnızca sizde saklanır."],
           ["Silme", "Ayarlar > Veriler > Tüm verileri sil: cihazdaki tüm kayıtlar ve varsa hesap kaydı silinir."],
@@ -939,6 +943,7 @@ export const SUBS = {
     "Sürüm geçmişi",
     (h) => {
       const L = [
+          ["4.1.0-a7", "Namaz vakitleri (yaklaşık hesap), sıradaki vakte kalan süre, 7 günlük liste ve kıble yönü"],
           [
             "4.1.0-a6",
             "Hadisler: eser ve numarasıyla 98 sahih hadis; arama, konular, favoriler ve paylaşma. Zikirlerdeki rivayetlere hadis kaynağı bilgisi",

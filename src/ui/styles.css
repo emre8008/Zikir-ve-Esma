@@ -3686,3 +3686,87 @@ h1.lg,
   margin: 0 0 14px;
   overflow-wrap: anywhere;
 }
+
+/* ===== Aşama 7: Vakitler ve kıble ===== */
+.vsec,
+.vyer {
+  width: 100%;
+  margin: 0 0 12px;
+  white-space: normal;
+}
+.vkart,
+.kible {
+  text-align: center;
+}
+.vkart {
+  margin-bottom: 14px;
+}
+.vkal {
+  font-size: 34px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.vrow b {
+  font-variant-numeric: tabular-nums;
+}
+.vrow.on {
+  background: var(--fill);
+  font-weight: 600;
+}
+.vhafta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--f13, 13px);
+  font-variant-numeric: tabular-nums;
+}
+.vhafta th,
+.vhafta td {
+  padding: 8px 3px;
+  text-align: center;
+  color: var(--ink);
+  border-bottom: 0.5px solid var(--line);
+}
+.vhafta th {
+  color: var(--mute);
+  font-weight: 600;
+}
+.yliste {
+  margin-top: 12px;
+}
+.kdaire {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  margin: 14px auto;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+}
+.kdaire.tam {
+  border-color: var(--tint);
+  box-shadow: 0 0 0 4px var(--fill);
+}
+.kkuzey {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  right: 0;
+  color: var(--mute);
+  font-weight: 600;
+}
+.kok2 {
+  position: absolute;
+  inset: 22px;
+  color: var(--tint);
+}
+.vara {
+  height: 14px;
+}
+/* Büyük yazıda tablo yana kayar */
+.vkay {
+  overflow-x: auto;
+}
+.kible .rsub {
+  white-space: normal;
+  margin-bottom: 10px;
+}

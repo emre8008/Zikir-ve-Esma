@@ -31,3 +31,9 @@ HadeethEnc Türkçe 1.71.0 içinden, metni değiştirilmeden 98 sahih hadis; aç
 Türkçe CSV'de eser adı ve sıhhat derecesi var, hadis numarası yok. Sitede bakılan 40 hadisin 21'inde numara vardı; karşılaştırılabilen 20'sinden 17'si Arapça metinle uyuştu, bu yüzden site numarası denetimsiz alınmamalı. Arapça metin eşleştirmesiyle (üçlü kelime, en az %80) 1536 hadise Kütüb-i Sitte/Muvatta'da aday bulundu; aday numaralar tek tek doğrulanmadı.
 ## Kayıt alanları (yeni içerik)
 kaynak adı, bağlantı, alındığı tarih, tür, telif/kullanım durumu, doğrulayan
+
+### Vakitler, yerler ve kıble (2026-12-21)
+- Hesap: `adhan` 4.4.6 (MIT), `Turkey` yöntemi; Diyanet yönteminin yaklaşığı.
+- Karşılaştırma: namazvakitleri.diyanet.gov.tr, 7 il (İstanbul, Ankara, İzmir, Antalya, Diyarbakır, Erzurum, Trabzon), 22.12.2026–31.12.2027, 15.750 vakit: en büyük fark 2 dakika. Takvim verisi uygulamaya konmadı; testte 12 günlük örnek var. Araç: `tools/vakit-denetimi.mjs`. İlçeler ve yurt dışı karşılaştırılmadı.
+- Yer koordinatları: GeoNames (CC BY 4.0), npm `cities.json` 1.1.67; `tools/yer-hazirla.cjs`. 39 ilçede, adı eşleşen yerleşim olmadığı için ilçedeki yerleşimlerin ortancası kullanıldı.
+- Kıble: `adhan` (gerçek kuzey). Diyanet sayfasındaki açı pusula (manyetik) açısıdır; WMM2025 sapmasıyla (npm `geomagnetism` 0.2.0, yalnızca katsayı hesabında) fark 4 ilde en çok 1,6°. Canlı pusula sapmaya göre düzeltilir (yalnızca Türkiye).

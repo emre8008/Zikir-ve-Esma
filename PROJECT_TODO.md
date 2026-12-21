@@ -27,4 +27,8 @@
 - [ ] Cüz görünümü (doğrulanmış cüz sınırları gerekir)
 ## Kullanıcıda
 - [ ] GitHub App erişimi; Tanzil "Uthmani" metin dosyası
+- [x] Aşama 7: vakit (yaklaşık hesap), yer seçimi, kıble
+- [ ] Pusulayı gerçek iPhone ve Android'de denemek
+- [ ] Manyetik sapma katsayıları (`times.ts` sapma) 2029 sonunda yenilenmeli
+- [ ] Yer listesinde olmayan 18 ilçe (kaynakta koordinat yok; il merkezi ya da konum kullanılır)
 - [ ] Diyanet API başvurusu

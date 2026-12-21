@@ -5,6 +5,7 @@ Alt menüde düğmesi olmayan ekranlar `src/ui/dom.js` > `PARENT` ile sekmesine 
 `npm test` ayrı bir derleme (`dist-test`) yapar; modül adlarını testlere yalnızca bu derleme açar.
 Durum tek `S` nesnesi; localStorage: `zm2`, `zm2_mirror`, `zm2_prev`, `zm2_bak`. Günlük ayrıntı ~180 gün.
 Geçmiş: `src/core/history.ts`. Bugünün saatli kayıtları `S.ses`; eski günler IndexedDB `zikirmatik` (`kayitlar`, `gunler`). Veri, yazma kesinleşmeden durum nesnesinden silinmez; veritabanı açılamazsa durumda kalır.
+Vakit: `src/services/times.ts` (hesap, saat dilimi), `src/services/place.ts` (yer). Yer `zm2_yer` anahtarındadır; `S` içinde değildir, yedeğe ve hesap eşitlemesine girmez.
 ## Hedef (onaylandı)
 - TypeScript + Vite; arayüz çatısı yok, mevcut DOM yardımcıları kademeli taşınır.
 - Ayarlar localStorage'da; büyüyen kayıtlar IndexedDB'de. `zm2` okunup taşınır, eski kayıt silinmez.

@@ -19,8 +19,8 @@ Aşama 5 (Kur'an): okunuş ve anlamla çalışır durumda (kullanıcı 2026-12-2
 - Saatli kayıtlar 4.1.0-a2 öncesi günler için yoktur; ekranda böyle yazılır.
 - Hicri tarih ana sayfada yok; takvim yöntemi Aşama 9'da belirlenecek.
 ## Son başarılı testler
-2026-12-21: 36/36 (Chromium), tip denetimi temiz.
+2026-12-21: 41/41 (Chromium), tip denetimi temiz.
 ## Bir sonraki somut işlem
-251 madde kitapla karşılaştırıldı (sonuç SOURCES'ta), x8 ve 4 okunuş düzeltildi. Aşama 6, 1. adım (36 rivayetin kaynağı) bitti ve commit edildi (1301de4). 2. adımda HadeethEnc bulundu ve incelendi; 3. adımda Hadisler ekranı (98 hadis) yapıldı ve commit edildi. Yayından önce HadeethEnc'ten seçki izni sorulmalı. Sonra Aşama 7 (kullanıcı onayıyla).
+251 madde kitapla karşılaştırıldı (sonuç SOURCES'ta), x8 ve 4 okunuş düzeltildi. Aşama 6, 1. adım (36 rivayetin kaynağı) bitti ve commit edildi (1301de4). 2. adımda HadeethEnc bulundu ve incelendi; 3. adımda Hadisler ekranı (98 hadis) yapıldı ve commit edildi. Yayından önce HadeethEnc'ten seçki izni sorulmalı. Aşama 7 (vakit, yer, kıble) yapıldı ve commit edildi. Sonra Aşama 8: bildirimler (K6 kararı ve kullanıcı onayı gerekir).
 ## Kullanıcıdan beklenen onaylar
 Arapça metin dosyası; GitHub erişimi.

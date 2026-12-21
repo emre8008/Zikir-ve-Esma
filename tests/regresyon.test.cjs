@@ -112,8 +112,8 @@ T('alt menü 5 sekme; alt ekranlardan geri dönülür',async({sayfa})=>{const p=
   await p.waitForTimeout(400);await p.click('#t-stats [data-ust]');assert.equal(await p.evaluate(()=>TAB),'more');
   await p.evaluate(()=>goTab('count'));await p.waitForTimeout(200);await p.evaluate(()=>{setTimeout(()=>history.back(),0)});await bekle(p,()=>TAB==='lib')});
 
-T('Namaz sekmesi hazır olmadığını, Kur’an sekmesi Arapça metnin olmadığını açıkça söyler',async({sayfa})=>{const p=await sayfa();await p.goto('/');
-  await p.click('#tabbar button[data-k=prayer]');assert.match(await p.textContent('#prayer'),/henüz hazır değil/);
+T('Namaz sekmesi yer seçilmeden vakit göstermez, Kur’an sekmesi Arapça metnin olmadığını açıkça söyler',async({sayfa})=>{const p=await sayfa();await p.goto('/');
+  await p.click('#tabbar button[data-k=prayer]');assert.match(await p.textContent('#prayer'),/şehrini seç/);assert.doesNotMatch(await p.textContent('#prayer'),/\d\d:\d\d/);
   await p.getByRole('button',{name:/Namaz sûre/}).click();assert.equal((await p.textContent('#cback')).trim(),'Namaz');
   await p.click('#tabbar button[data-k=quran]');await p.getByText(/Arapça metin henüz eklenmedi/).waitFor()});
 
@@ -256,6 +256,33 @@ T('hadisler: veri tam, arama, konu, favori, paylaşma metni; favori yedekte taş
 
 T('hadis ekranı dar ekran ve büyük yazıda taşmaz',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.evaluate(()=>{S.uiz=130;S.fsMe=3;save();applyAll();goTab('more');openCat('hadis')});await p.waitForTimeout(500);
   assert.equal(await p.evaluate(()=>{const e=document.querySelector('#catb');return e.scrollWidth>e.clientWidth}),false)},{ctx:{viewport:{width:320,height:568}}});
+
+T('namaz: şehir seçimi, altı vakit, kalan süre, 7 gün; yer yedeğe girmez, silinince gider',async({sayfa})=>{const p=await sayfa();await p.clock.install({time:new Date('2026-12-22T09:00:00Z')});await p.goto('/');await p.click('#tabbar button[data-k=prayer]');
+  assert.equal(await p.locator('.vkart').count(),0);await p.getByRole('button',{name:'Şehir seç',exact:true}).click();assert.equal(await p.locator('.yliste .row').count(),81);
+  await p.getByLabel('Şehir veya ilçe ara').fill('istanbul');await p.locator('.yliste .row').first().click();
+  assert.deepEqual(await p.locator('.vrow b').allTextContents(),['06:47','08:19','13:08','15:26','17:46','19:13']);assert.equal(await p.locator('.vrow.on .rm').textContent(),'Güneş');
+  assert.equal(await p.locator('.vkart .vad').textContent(),'Öğle vaktine');assert.equal(await p.locator('.vkart .vkal').textContent(),'1 sa 8 dk');await p.getByText(/resmî Diyanet takvimi değildir/).waitFor();
+  await p.clock.runFor(70*60*1000);assert.equal(await p.locator('.vkart .vad').textContent(),'İkindi vaktine');
+  await p.getByRole('button',{name:/7 günlük vakitler/}).click();assert.equal(await p.locator('.vhafta tr').count(),8);await p.getByRole('button',{name:'Kapat'}).click();
+  assert.equal(await p.evaluate(()=>/İstanbul|41\.014/.test(exportJSON())),false);await p.reload();await p.click('#tabbar button[data-k=prayer]');assert.equal(await p.locator('.vrow').count(),6);
+  await p.evaluate(()=>localStorage.setItem('zm2_yer','{"ad":"x","lat":"1","lng":900}'));assert.equal(await p.evaluate(()=>yerOku()),null)});
+
+T('vakit ve kıble hesabı: gece yarısı, saat dilimi, kutup, 366 gün, yer verisi',async({sayfa})=>{const p=await sayfa();await p.goto('/');const r=await p.evaluate(()=>{const y={ad:'İ',lat:41.014,lng:28.95,dilim:'Europe/Istanbul'},t=a=>siradaki(y,new Date(a));let bozuk=0;for(let i=0;i<366;i++)if(!vakitler(y,new Date('2026-01-01T09:00:00Z'),i))bozuk++;
+  return{bozuk,gece:[t('2026-12-22T20:59:00Z').sonraki.an.toISOString(),t('2026-12-22T20:59:00Z').simdiki,t('2026-12-22T21:30:00Z').simdiki],kutup:vakitler({ad:'',lat:69.6,lng:18.9,dilim:'Europe/Oslo'},new Date('2026-12-22T09:00:00Z')),kible:Math.round(kible(y)),resmi:[['İstanbul',147],['Ankara',155],['Diyarbakır',176],['Trabzon',174]].every(([a,d])=>{const q=yerSec(YERLER.find(k=>k[0]===a&&!k[1]));return Math.abs(kible(q)-sapma(q)-d)<2}),disari:sapma({ad:'',lat:52,lng:13,dilim:'Europe/Berlin'}),kal:[kalan(1),kalan(3600000),kalan(3660000)],il:YERLER.filter(k=>!k[1]).length,n:YERLER.length,sinir:YERLER.every(k=>k[2]>35.8&&k[2]<42.2&&k[3]>25.6&&k[3]<44.9),bak:[bakis({webkitCompassHeading:90}),bakis({absolute:true,alpha:90}),bakis({alpha:90})]}});
+  assert.deepEqual(r,{bozuk:0,gece:['2026-12-23T03:47:00.000Z',5,-1],kutup:null,kible:152,resmi:true,disari:null,kal:['1 dk','1 sa','1 sa 1 dk'],il:81,n:984,sinir:true,bak:[90,270,null]})},{ctx:{timezoneId:'America/Los_Angeles'}});
+
+T('vakitler resmî takvim örneklerinden en çok 2 dakika sapar',async({sayfa})=>{const p=await sayfa();await p.goto('/');const O=[["İstanbul","2027-03-21","05:35 07:00 13:17 16:41 19:23 20:43"],["İstanbul","2027-06-21","03:24 05:25 13:11 17:11 20:47 22:38"],["İstanbul","2027-09-23","05:20 06:45 13:02 16:26 19:08 20:28"],["İstanbul","2026-12-22","06:47 08:19 13:07 15:26 17:46 19:13"],["Diyarbakır","2027-03-21","04:54 06:15 12:32 15:57 18:38 19:54"],["Diyarbakır","2027-06-21","03:01 04:50 12:26 16:19 19:52 21:32"],["Diyarbakır","2027-09-23","04:39 06:00 12:17 15:42 18:23 19:39"],["Diyarbakır","2026-12-22","05:57 07:25 12:22 14:50 17:10 18:33"],["Trabzon","2027-03-21","04:52 06:17 12:34 15:58 18:40 20:00"],["Trabzon","2027-06-21","02:41 04:42 12:28 16:28 20:04 21:55"],["Trabzon","2027-09-23","04:37 06:02 12:19 15:43 18:26 19:45"],["Trabzon","2026-12-22","06:04 07:36 12:25 14:43 17:03 18:30"]];
+  const f=await p.evaluate(O=>{const dk=s=>+s.slice(0,2)*60+ +s.slice(3);return Math.max(...O.flatMap(([ad,g,L])=>vakitler(yerSec(YERLER.find(k=>k[0]===ad&&!k[1])),new Date(g+'T09:00:00Z')).map((v,i)=>Math.abs(dk(saat(v.an,'Europe/Istanbul'))-dk(L.split(' ')[i])))))},O);assert.ok(f<=2,'fark '+f)});
+
+T('konum: yalnızca düğmeyle istenir, yaklaşık saklanır; izin yoksa açıklar; pusula yoksa kapanır',async({sayfa})=>{const p=await sayfa();await p.addInitScript(()=>{const g=navigator.geolocation;window.__k=0;g.watchPosition=()=>{throw new Error('takip')};g.getCurrentPosition=(ok,hata)=>{window.__k++;window.__red?hata({code:1}):ok({coords:{latitude:39.92077,longitude:32.85411}})}});
+  await p.goto('/');await p.click('#tabbar button[data-k=prayer]');assert.equal(await p.evaluate(()=>__k),0);await p.evaluate(()=>{window.__red=1});await p.getByRole('button',{name:'Konumumu bir kez kullan'}).click();await p.getByText(/Konum izni verilmedi/).waitFor();
+  await p.evaluate(()=>{window.__red=0});await p.getByRole('button',{name:'Konumumu bir kez kullan'}).click();await p.locator('.vkart').waitFor();const y=await p.evaluate(()=>JSON.parse(localStorage.zm2_yer));assert.deepEqual([y.lat,y.lng],[39.92,32.85]);assert.match(y.ad,/Ankara/);assert.equal(await p.evaluate(()=>__k),2);
+  const pus=()=>p.getByRole('button',{name:'Canlı pusulayı aç'}).click(),izin=v=>p.evaluate(v=>{DeviceOrientationEvent.requestPermission=async()=>v},v);await izin('denied');await pus();await p.getByText(/Pusula izni verilmedi/).waitFor();
+  await izin('granted');await pus();await p.getByText('Pusula bekleniyor…').waitFor();await p.evaluate(()=>dispatchEvent(new DeviceOrientationEvent('deviceorientationabsolute',{absolute:true,alpha:206,beta:0,gamma:0})));assert.deepEqual(await p.evaluate(()=>{const d=document.querySelector('.kdaire');return[/^rotate\(-160\.\d+deg\)$/.test(d.style.transform),d.classList.contains('tam')]}),[true,true]);
+  await p.getByRole('button',{name:'Pusulayı kapat'}).click();await pus();await p.getByText(/Pusula verisi gelmedi/).waitFor({timeout:8000})});
+
+T('namaz ekranı dar ekran ve büyük yazıda taşmaz',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.evaluate(()=>{yerYaz(yerSec(YERLER.find(k=>k[0]==='Kahramanmaraş')));S.uiz=130;S.fsMe=3;save();applyAll();goTab('prayer')});await p.waitForTimeout(400);
+  const tas=s=>p.evaluate(s=>{const e=document.querySelector(s);return e.scrollWidth>e.clientWidth},s);assert.equal(await tas('#prayer'),false);await p.getByRole('button',{name:/7 günlük/}).click();await p.waitForTimeout(400);assert.equal(await p.evaluate(()=>{const t=document.querySelector('.vhafta');const k=t.parentElement;return k.getBoundingClientRect().right>innerWidth||(k.scrollWidth>k.clientWidth&&getComputedStyle(k).overflowX!=='auto')}),false)},{ctx:{viewport:{width:320,height:568}}});
 
 T('uzun âyetler dar ekran ve büyük yazıda taşmaz',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.evaluate(async()=>{await kuranYukle();S.uiz=130;S.fsTr=3;S.fsMe=3;save();applyAll();goTab('quran')});
   const tasma=()=>p.evaluate(()=>['#quran','#catb'].map(q=>{const e=document.querySelector(q);return e.scrollWidth>e.clientWidth}));
