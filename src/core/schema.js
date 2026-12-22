@@ -39,6 +39,7 @@ export const RANGE = {
   blur: [0, 100],
   shine: [0, 100],
   vol: [0, 100],
+  neyV: [0, 100],
   rad: [0, 2],
   fs: [0, 3],
   goal: [50, 100000],

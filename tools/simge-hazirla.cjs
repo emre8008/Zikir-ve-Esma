@@ -5,7 +5,7 @@ const { chromium } = require("playwright"),
 const PUB = path.join(__dirname, "../public"),
   svg = fs.readFileSync(PUB + "/icon.svg", "utf8"),
   dolu = svg.replace(' rx="22"', ""), // iPhone ve Android köşeyi kendi yuvarlar
-  maske = dolu.replace("translate(9 9.500) scale(.82)", "translate(18 18.500) scale(.64)"); // Android'in güvenli alanı
+  maske = dolu.replace("translate(3 -0.500) scale(.94)", "translate(14 11) scale(.72)"); // Android'in güvenli alanı
 (async () => {
   const b = await chromium.launch();
   for (const [ad, n, s] of [

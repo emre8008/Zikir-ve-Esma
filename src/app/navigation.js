@@ -1,3 +1,4 @@
+import { neyGuncelle } from "../services/ney.ts";
 import { kullan } from "../core/usage.ts";
 import { $, S } from "../core/state.js";
 import { CATV, ICONS, TAB, PARENT, TABS, assignTAB, isPage, mk } from "../ui/dom.js";
@@ -61,6 +62,7 @@ export function goTab(k) {
   refresh();
 }
 export function refresh() {
+  void neyGuncelle();
   ({
     today: renderToday,
     self: renderSelf,

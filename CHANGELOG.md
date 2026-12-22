@@ -1,4 +1,8 @@
 # Değişiklik Günlüğü
+## 5.0.0-b2 (yayınlanmadı)
+- Simge: gonca gül biçiminde, ince çizgili kırmızı kalp ve altın dal; koyu temalarda açık tonlar
+- Arka planda hafif ney sesi (uygulamada üretilir, kayıt değildir); Ana Sayfa’dan ve ayarlardan kapanır, Kur’an okurken ve uygulama arka plandayken susar
+
 ## 5.0.0-b1 (yayınlanmadı)
 - Uygulamanın adı ve kimliği Kalp oldu: kalp simgesi, zümrüt ve altın renkler; Kâbe görseli kaldırıldı
 - Yeni menü: Ana Sayfa, Kendini Tanı, Düşün, Zikir, Profil. Kur'an ve Namaz, Zikir ekranının üstünde ve Profil'de

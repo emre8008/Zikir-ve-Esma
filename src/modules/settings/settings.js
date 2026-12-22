@@ -1,3 +1,4 @@
+import { neyGuncelle } from "../../services/ney.ts";
 import { openCat } from "../library/library.js";
 import { yaziSayilari } from "../self/journal.ts";
 import { progInfo } from "../zikir/progress.js";
@@ -366,6 +367,12 @@ export const SUBS = {
     "Ses, titreşim ve efekt",
     (h) => {
       h.append(
+        secT("Ney"),
+        grp(
+          srow("Arka planda ney", swc("ney", neyGuncelle), "İlk dokunuşta başlar; Kur’an okurken susar"),
+          slr("Ney sesi", "neyV", 5, 100, neyGuncelle, (v) => "%" + v),
+        ),
+        foot("Ezgi ve ses uygulamada üretilir; kayıt değildir, internet kullanmaz."),
         secT("Sesler"),
         grp(
           lnk("Tık sesi", TICKS[S.sTick][0], () => picker("sTick", "Tık sesi", TICKS)),
@@ -1087,6 +1094,7 @@ export const SUBS = {
     "Sürüm geçmişi",
     (h) => {
       const L = [
+          ["5.0.0-b2", "Simge: gonca gül biçiminde ince kırmızı kalp; arka planda hafif ney"],
           ["5.0.0-b1", "Kalp: Kendini Tanı, Düşün, günlük ve değerlendirmeler, zikir seansları, yeni logo ve menü"],
           ["4.1.0-b8", "Hızlı erişim, Kur’an okuma defteri ve birden çok yer imi"],
           ["4.1.0-b7", "İlk açılışta şehir seçimi; alt menü daha okunaklı"],

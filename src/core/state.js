@@ -69,6 +69,8 @@ export let S = {
   seen: "",
   bes: true,
   vol: 75,
+  ney: true,
+  neyV: 35,
   pal: "zumrut",
   cust: { h: 170, s: 62, l: 30 },
   accent: "",

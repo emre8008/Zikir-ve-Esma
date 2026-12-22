@@ -7,7 +7,7 @@ const http=require('http'),fs=require('fs'),path=require('path');
 const TARAYICI=process.env.TARAYICI||'chromium',motor=require('playwright')[TARAYICI];
 const ROOT=path.resolve(process.env.UYGULAMA||path.join(__dirname,'../dist-test'));
 const MIME={'.html':'text/html','.js':'text/javascript','.json':'application/json','.png':'image/png','.css':'text/css','.svg':'image/svg+xml'};
-const SEED={zm2:JSON.stringify({setupDone:true,welcome:false,themeV:2,ts:1})};
+const SEED={zm2:JSON.stringify({setupDone:true,welcome:false,themeV:2,ney:false,ts:1})};
 let browser;
 before(async()=>{browser=await motor.launch()});
 after(async()=>{await browser.close()});
@@ -554,6 +554,7 @@ T('kimlik: ad, kalp simgeleri ve yeni hatırlatmalar; eski kayıt anahtarı ve k
 
 T('yayın derlemesi (test derlemesi değil): bütün menüler, konular ve eylemler hatasız açılır',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.locator('#tabbar button').first().waitFor();assert.equal(await p.evaluate(()=>typeof S),'undefined');
   for(const[k,d]of[['self',25],['think',10],['lib',5],['more',10],['today',2]]){await p.click(`#tabbar button[data-k=${k}]`);assert.ok(await p.locator(`#${k} button`).count()>=d,k)}
+  for(const y of['false','true']){await p.locator('.neyd').click();assert.equal(await p.locator('.neyd').getAttribute('aria-pressed'),y==='true'?'false':'true')}
   await p.click('#tabbar button[data-k=self]');for(const n of[/Günlüğüm/,/Günlük değerlendirme/,/Haftalık değerlendirme/,/Aylık değerlendirme/,/Sabır/]){await p.locator('#self .row').filter({hasText:n}).first().click();await p.locator('#catb h1').waitFor();await p.click('#cback')}
   await p.locator('#self').getByRole('button',{name:'Cevap yaz'}).click();await p.fill('#catb textarea','yayın');await p.getByRole('button',{name:'Kaydet',exact:true}).click();await p.getByRole('button',{name:'Değişikliği kaydet'}).waitFor();
   await p.click('#tabbar button[data-k=think]');await p.locator('#think .row').first().click();await p.locator('#catb h1').waitFor();
@@ -562,5 +563,15 @@ T('yayın derlemesi (test derlemesi değil): bütün menüler, konular ve eyleml
   await p.click('#tabbar button[data-k=lib]');await p.locator('#lib .row').first().click();await p.getByText('Mushaf sırası').waitFor();await p.click('#t-quran [data-ust]');await p.locator('#lib .row').nth(1).click();await p.getByText(/şehrini seç/).first().waitFor();
   await p.click('#tabbar button[data-k=more]');const n=await p.locator('#more .row').count();for(let i=0;i<n;i++){await p.click('#tabbar button[data-k=more]');await p.locator('#more .row').nth(i).click();await p.waitForTimeout(60)}
   await p.click('#tabbar button[data-k=more]');await p.locator('#more .row').filter({hasText:/Ayarlar/}).first().click();const m=await p.locator('#set .row').count();assert.ok(m>8)},{yayin:true});
+
+T('ney: dokunuştan önce susar, sonra çalar; Kur’an’da ve arka planda susar, kapatılır ve kapalı kalır',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.locator('.neyd').waitFor();await p.waitForTimeout(400);assert.equal(await p.evaluate(()=>neyCaliyor()),false);
+  await p.click('#tabbar button[data-k=self]');await bekle(p,()=>neyCaliyor());await ekran(p,'quran');assert.equal(await p.evaluate(()=>neyCaliyor()),false);
+  await p.click('#tabbar button[data-k=lib]');await bekle(p,()=>neyCaliyor());await p.evaluate(()=>openCat('sifa'));assert.equal(await p.evaluate(()=>neyCaliyor()),false);await p.evaluate(()=>closeCat());await bekle(p,()=>neyCaliyor());
+  await p.evaluate(()=>{Object.defineProperty(document,'hidden',{value:true,configurable:true});document.dispatchEvent(new Event('visibilitychange'))});assert.equal(await p.evaluate(()=>neyCaliyor()),false);await p.evaluate(()=>{delete document.hidden;document.dispatchEvent(new Event('visibilitychange'))});await bekle(p,()=>neyCaliyor());
+  await p.click('#tabbar button[data-k=today]');await p.getByRole('button',{name:'Arka planda ney'}).click();assert.equal(await p.evaluate(()=>neyCaliyor()),false);await p.evaluate(()=>flush());await p.reload();await p.click('#tabbar button[data-k=self]');await p.waitForTimeout(500);assert.deepEqual(await p.evaluate(()=>[S.ney,neyCaliyor()]),[false,false])},{seed:{zm2:JSON.stringify({setupDone:true,welcome:false,themeV:2,ts:1})}});
+
+T('ney sesi: patlamaz, sessiz değildir, döngü başı ve sonu sessizdir',async({sayfa})=>{const p=await sayfa();await p.goto('/');
+  const r=await p.evaluate(async()=>{const b=await neyUret(),d=b.getChannelData(0),u=(a,z)=>{let m=0;for(let i=a|0;i<z;i++)m=Math.max(m,Math.abs(d[i]));return m};return[b.duration,u(0,d.length),u(0,240),u(d.length-240,d.length),d.every(Number.isFinite)]});
+  assert.ok(r[0]>60&&r[1]>.1&&r[1]<.95&&r[2]<.01&&r[3]<.01&&r[4],JSON.stringify(r))});
 
 });

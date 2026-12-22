@@ -1,3 +1,4 @@
+import { neyGuncelle } from "../../services/ney.ts";
 import { grp, lnk } from "../../ui/controls.js";
 import { kullan } from "../../core/usage.ts";
 import { programAyari } from "../zikir/daily-plan.ts";
@@ -201,6 +202,7 @@ export function openCat(c, el) {
   p.classList.add("on");
 }
 export function closeCat(force) {
+  queueMicrotask(neyGuncelle);
   if (!force && CATSTACK.length) {
     assignCATV(CATSTACK.pop());
     renderCat();
@@ -213,6 +215,7 @@ export function closeCat(force) {
   if (!force && ["quran", "today", "self", "think"].includes(TAB)) refresh();
 }
 export function renderCat() {
+  void neyGuncelle();
   const c = CATV,
     h = $("catb");
   geceUygula();
