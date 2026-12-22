@@ -2,7 +2,7 @@
 ## Aşama 2 (onaylandı)
 - [x] Modüller, menü, ana sayfa, tema, panel odağı, simge, testler
 - [x] Aşama 12: geçiş denemesi, lisanslar, GitHub Actions dosyaları (GitHub'da henüz çalıştırılmadı)
-- [ ] YAYINDAN ÖNCE: Pages kaynağı "GitHub Actions" yapılmalı (README > Yayınlama)
+- [x] Pages kaynağı "GitHub Actions" yapılmalı (README > Yayınlama)
 ## Aşama 3 (onaylandı)
 - [x] Tarih ve saatli zikir kayıtları; dün ve yıl toplamları; hedef oranı; haftalık grafik
 - [x] Yedeği dosyadan yükleme; serbest sayaç (K7); günlük program
