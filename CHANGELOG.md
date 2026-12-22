@@ -1,5 +1,5 @@
 # Değişiklik Günlüğü
-## 4.1.0-b5 (yayınlanmadı)
+## 4.1.0-b5 (yayınlandı: 2026-12-22)
 - Hatırlatmalar tek tek seçilir: sabah, akşam, günün âyeti, dua, Kur'an, günlük hedef, Cuma; ayrıca kişisel hatırlatmalar
 - Düzeltme: zümrüt temada saat kutuları okunmuyordu
 
