@@ -3884,3 +3884,8 @@ button.dgun {
   color: var(--mute);
   opacity: 1;
 }
+.ssira {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

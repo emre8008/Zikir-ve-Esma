@@ -9,7 +9,7 @@
 ## Aşama 4
 - [x] Her maddeye kaynak kaydı, âyet numarası denetimi, doğrulanmamış rivayet işareti (onaylandı)
 - [x] Mevcut maddelerden bölümler: sabah, akşam, namaz sonrası, günlük, cuma, huzur, peygamber duaları (onaylandı)
-- [ ] Şifa bölümü (kaynaklı içerik gerekir)
+- [x] Şifa âyetleri ekranı (Kur'an'dan). Kitapta ayrı bir "şifa duası" maddesi yok; kaynak bulunmadan eklenmez
 - [x] Metin, anlam ve sayıların kitapla karşılaştırılması; bulunan hata (x8) düzeltildi
 - [x] a1, a6, a7, a11 okunuşları kitaptaki yazıma çevrildi
 - [x] 36 rivayetin kaynak araştırması: 25 maddede eser ve numara bulundu, 7 madde kitapta hadis olarak geçmiyor, 4 maddenin kaynağı bulunamadı (s4, x6, y3, z29)

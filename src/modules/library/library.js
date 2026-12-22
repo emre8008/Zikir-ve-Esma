@@ -16,6 +16,7 @@ import { openItem } from "../zikir/reader.js";
 import { geceUygula, renderKuranSayfa } from "../quran/reader.ts";
 import { renderIbadet } from "../worship/worship.ts";
 import { renderGunler } from "../calendar/days.ts";
+import { renderSifa } from "../quran/healing.ts";
 import { renderHadis } from "../hadith/hadith.ts";
 
 /* Library */
@@ -205,6 +206,11 @@ export function renderCat() {
   const c = CATV,
     h = $("catb");
   geceUygula();
+  if (c === "sifa") {
+    renderSifa();
+    return;
+  }
+  delete h.dataset.g;
   if (c && c.startsWith("q:")) {
     renderKuranSayfa(c.slice(2));
     return;
