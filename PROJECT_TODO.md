@@ -31,6 +31,8 @@
 - [x] Aşama 8: namaz vakitleri takvim hatırlatması (.ics)
 - [x] Aşama 9: hicrî tarih ve dini günler
 - [x] Aşama 10: ibadet takibi, namaz ayarları, kayıpsız yedek testi
+- [x] Aşama 11: güvenlik, performans, erişilebilirlik denetimi
+- [ ] Gerçek ekran okuyucuyla (VoiceOver, TalkBack) deneme
 - [ ] Ana Sayfa'da günün âyeti: Kur'an metni (650 KB sıkıştırılmış) açılışta yüklenmeden yapılmalı
 - [ ] Dini günlere özel dua: kitapta dayanağı olan madde yok; kaynak bulunmadan eklenmez
 - [ ] Dil seçeneği: yalnızca Türkçe

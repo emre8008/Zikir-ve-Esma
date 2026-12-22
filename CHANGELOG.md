@@ -1,4 +1,8 @@
 # Değişiklik Günlüğü
+## 4.1.0-a11 (yayınlanmadı)
+- Güvenlik: içerik güvenlik ilkesi (yalnızca kendi kodu ve dosyaları), `no-referrer`
+- Erişilebilirlik: renk düğmelerine ad, serbest sayaçta klavye, sayaç düğmelerinde görünen yazıyla uyumlu adlar
+
 ## 4.1.0-a10 (yayınlanmadı)
 - Yeni: isteğe bağlı ibadet takibi (kapalı gelir): namaz, Kur'an, zikir, dua, oruç; 7 ve 30 günlük özet
 - Yeni: Ana Sayfa'da sıradaki namaz ve günün hadisi (gizlenebilir), 30 günlük vakitler, dini günleri paylaşma

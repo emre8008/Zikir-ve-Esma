@@ -11,6 +11,10 @@
 | Serbest sayaç, hafta/ay/yıl toplamları, günlük program | Geçti |
 | Dosyadan geri yükleme (bozuk dosya dahil) | Geçti |
 | Her maddede kaynak kaydı; hadis numarası ya da neden bulunmadığı görünür | Geçti |
+| `axe-core` (WCAG 2.2 A/AA), 21 ekran, 3 tema | 1 uyarı: sayaç halkasında parçalı metin; okunan ad doğru |
+| Yazı karşıtlığı, 10 tema (Namaz ekranı ve sekmeler) | En düşük 4,5 |
+| Açılış: 4 kat yavaş işlemci, 1,6 Mbit ağ | İlk çizim ~1,5 sn, 205 KB |
+| `npm audit`; güvenlik ilkesi testte ihlal üretmiyor | Geçti |
 | Yedek: tüm alanları dolu kayıt ve arşiv boş uygulamaya kayıpsız döner | Geçti |
 | İbadet takibi, hesap kaydına gitmediği, Ana Sayfa kartları, dar ekran | Geçti |
 | Dini günler: 2027 listesi, gece adları, tahminî yıl, takvim dosyası, dar ekran | Geçti |

@@ -343,7 +343,8 @@ export function showNews() {
 
 export function initFeedback() {
   HX.style.cssText = "position:fixed;left:-80px;top:-80px;width:44px;height:44px;opacity:.01;pointer-events:none";
-  HX.innerHTML = '<input type="checkbox" switch>';
+  HX.innerHTML = '<input type="checkbox" switch tabindex="-1" aria-hidden="true" aria-label="Titreşim">';
+  HX.setAttribute("aria-hidden", "true");
   document.body.append(HX);
   ["pointerdown", "touchend", "click"].forEach((ev) =>
     document.addEventListener(

@@ -56,6 +56,24 @@ export function palGrid() {
     });
   return w;
 }
+const RENK_AD = {
+  "#f3cd70": "Altın",
+  "#ff8a80": "Mercan",
+  "#7ee0c3": "Nane",
+  "#8ec5ff": "Açık mavi",
+  "#d7b8ff": "Lila",
+  "#ffb86b": "Turuncu",
+  "#f48fb1": "Pembe",
+  "#ffffff": "Beyaz",
+  "#127a68": "Zümrüt",
+  "#2563eb": "Mavi",
+  "#b45309": "Kahverengi",
+  "#be185d": "Gül",
+  "#7c3aed": "Mor",
+  "#0e7490": "Turkuaz",
+  "#15803d": "Yeşil",
+  "#dc2626": "Kırmızı",
+};
 export function accRow() {
   const dk = DARKT.includes(S.theme),
     L = dk
@@ -75,6 +93,8 @@ export function accRow() {
   L.forEach((c) => {
     const b = mk("button", "swt" + (S.accent === c ? " on" : ""));
     b.style.background = c;
+    b.setAttribute("aria-label", RENK_AD[c]);
+    b.setAttribute("aria-pressed", String(S.accent === c));
     b.onclick = () => {
       S.accent = c;
       save();
@@ -984,6 +1004,7 @@ export const SUBS = {
     "Sürüm geçmişi",
     (h) => {
       const L = [
+          ["4.1.0-a11", "Erişilebilirlik (ekran okuyucu, klavye) ve güvenlik iyileştirmeleri"],
           ["4.1.0-a10", "İsteğe bağlı ibadet takibi; Ana Sayfa’da sıradaki namaz ve günün hadisi; 30 günlük vakitler"],
           ["4.1.0-a9", "Hicrî tarih ve Dini günler ekranı: kandiller, Ramazan, bayramlar; takvime ekleme"],
           ["4.1.0-a8", "Namaz vakitleri için 30 günlük takvim hatırlatması: vakit ve kaç dakika önce seçimi"],

@@ -128,7 +128,7 @@ export function paint() {
   };
   const rr = $("rring");
   fill(rr);
-  rr.setAttribute("aria-label", "Say. Şu an " + n + (T ? " / " + T + ", " + rem : ", serbest"));
+  rr.setAttribute("aria-label", [n.toLocaleString(NL()) + " " + of, rem].filter(Boolean).join(" ") + ". Say");
   $("rtg").textContent = T ? "Hedef: " + T.toLocaleString(NL()) : "Hedef: serbest";
   const f = $("fring");
   if (f.firstChild) fill(f);

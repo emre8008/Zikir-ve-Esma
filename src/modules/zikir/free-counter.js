@@ -99,7 +99,9 @@ export function countSheet(id) {
 }
 export function renderCount() {
   applySym();
-  $("cn").textContent = (S.free || 0).toLocaleString(NL());
+  const n = (S.free || 0).toLocaleString(NL());
+  $("cn").textContent = n;
+  $("cbig").setAttribute("aria-label", n + ", say");
 }
 
 export function initFreeCounter() {
@@ -126,6 +128,12 @@ export function initFreeCounter() {
     save();
     renderCount();
     checkAch();
+  });
+  $("cbig").addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (!e.repeat) $("cbig").click();
   });
   $("cminus").onclick = () => {
     rollDay();
