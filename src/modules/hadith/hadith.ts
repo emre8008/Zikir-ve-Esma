@@ -169,7 +169,7 @@ export function gununHadisi(d: Date): Hadis {
 }
 export function gununHadisKarti(): HTMLElement {
   const h = gununHadisi(new Date()),
-    d = mk("article", "card ghadis"),
+    d = mk("article", "card gkart ghadis"),
     b = mk("button", "ano", "Hadislere git");
   b.onclick = () => hadisGoster(h);
   d.append(mk("div", "sec", "Günün hadisi"), mk("p", "kan", h.metin), mk("p", "rsub", `${numara(h)} · ${V.kaynak}`), b);

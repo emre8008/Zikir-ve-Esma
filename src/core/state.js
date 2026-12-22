@@ -116,6 +116,7 @@ export let S = {
   ibSec: { namaz: 1, kuran: 1, zikir: 1 },
   evNamaz: true,
   evHadis: true,
+  evAyet: true,
   /** Vakitten kaç dakika önce uyarılsın */
   vOnce: 10,
   /** @type {{ s: number, a: number, ts: number } | null} */

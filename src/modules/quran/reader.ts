@@ -52,7 +52,7 @@ const git = (a: number): void => {
 };
 
 /** Anlam: yazarın açıklamaları soluk, notu ayrı paragraf */
-function anlam(t: string): HTMLElement {
+export function anlam(t: string): HTMLElement {
   const d = mk("div", "kan");
   t.split("\n").forEach((p, i) => {
     const e = mk("p", i ? "knot" : "");

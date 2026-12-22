@@ -1,5 +1,8 @@
 import { yerOku, yerYaz } from "../../services/place.ts";
 import { yerSheet } from "../prayer/prayer.ts";
+import { enAktifGunler, gunOnce } from "../stats/summary.ts";
+import { bugunAyet, hatimToplam, yuzde } from "../quran/progress.ts";
+import { TOPLAM } from "../quran/text.ts";
 import { HADIS_SURUM } from "../hadith/hadith.ts";
 import { takipAyari } from "../worship/worship.ts";
 import { kaynakOzeti } from "../library/source.ts";
@@ -687,7 +690,11 @@ export const SUBS = {
         ),
         foot("Yer yalnızca bu cihazda saklanır; yedeğe girmez."),
         secT("Ana Sayfa"),
-        grp(srow("Sıradaki namaz", swc("evNamaz")), srow("Günün hadisi", swc("evHadis"))),
+        grp(
+          srow("Sıradaki namaz", swc("evNamaz")),
+          srow("Günün âyeti", swc("evAyet")),
+          srow("Günün hadisi", swc("evHadis")),
+        ),
         secT("Takip"),
         ...takipAyari(renderSub),
       );
@@ -846,6 +853,35 @@ export const SUBS = {
         grid.append(c);
       });
       h.append(grid, foot("Hedef oranı, son 30 günün şu anki günlük hedefinle (" + S.goal + ") karşılaştırmasıdır."));
+      const aktif = enAktifGunler();
+      if (aktif)
+        h.append(
+          secT("En aktif günler"),
+          grp(...aktif.map((x) => srow(x.ad, mk("span", "pill", "ort. " + x.ort.toLocaleString(NL()))))),
+          foot("Son 12 haftadaki günlük zikir ortalaması."),
+        );
+      const son30 = dk(gunOnce(29));
+      h.append(
+        secT("Kur’an okuma"),
+        grp(
+          srow(
+            "Hatim ilerlemesi",
+            mk("span", "pill", "%" + yuzde()),
+            hatimToplam().toLocaleString(NL()) + " / " + TOPLAM.toLocaleString(NL()) + " âyet",
+          ),
+          srow("Bugün", mk("span", "pill", bugunAyet().toLocaleString(NL()) + " âyet")),
+          srow(
+            "Son 30 gün",
+            mk(
+              "span",
+              "pill",
+              Object.keys(S.kGun)
+                .reduce((a, g) => a + (g >= son30 ? S.kGun[g] : 0), 0)
+                .toLocaleString(NL()) + " âyet",
+            ),
+          ),
+        ),
+      );
       const top = Object.entries(S.all)
         .filter(([id, n]) => n > 0 && adOf(id))
         .sort((a, b) => b[1] - a[1])
@@ -1005,6 +1041,7 @@ export const SUBS = {
     "Sürüm geçmişi",
     (h) => {
       const L = [
+          ["4.1.0-b2", "Günün âyeti; istatistiklerde en aktif günler ve Kur’an okuma"],
           ["4.1.0-b1", "Yayın adayı: Hakkında ekranında bütün kaynaklar ve lisanslar"],
           ["4.1.0-a11", "Erişilebilirlik (ekran okuyucu, klavye) ve güvenlik iyileştirmeleri"],
           ["4.1.0-a10", "İsteğe bağlı ibadet takibi; Ana Sayfa’da sıradaki namaz ve günün hadisi; 30 günlük vakitler"],

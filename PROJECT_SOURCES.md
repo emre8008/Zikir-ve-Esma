@@ -17,6 +17,7 @@ Tanzil metin şartları, `@muslims-community/quran` 1.1.0 paketinin lisans notun
 
 ## Uygulamadaki mevcut içerik
 ### Kur'an (`src/content/kuran.json`)
+`gunun-ayeti.json`: bu dosyadan harfi harfine alınan 37 âyet. Seçim bu projenindir, kitabın değil; metnin aynılığını test denetler.
 114 sûre, 6236 âyet: Latin harfli okunuş ve anlam. Arapça yazı YOK (site ve e-kitapta bulunamadı). `tools/kuran-hazirla.cjs` ile üretildi. Denetimler: âyet sayıları Kûfe sayımıyla aynı; site ile e-kitap 6171 âyette harf harf aynı, 65'inde küçük fark var; âyet numaraları quran-json okunuşuyla karşılaştırıldı (tek işaret 82:18, 82:17 ile neredeyse aynı metin olduğu için). Kalan küçük dizgi farkları siteye göre bırakıldı. Bu denetim, okunuşun kelime kelime doğruluğunu kanıtlamaz.
 ### Dua ve zikir
 251 madde, "Ahmed Hulûsi, Dua ve Zikir" kaynaklı olarak işaretli. Madde bazında kitap sayfası yok, Arapça metin yok.

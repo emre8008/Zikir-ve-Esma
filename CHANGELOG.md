@@ -1,4 +1,8 @@
 # Değişiklik Günlüğü
+## 4.1.0-b2 (yayın adayı, yayınlanmadı)
+- Ana Sayfa: günün âyeti (kitaptan 37 âyetlik seçki; Ayarlar'dan gizlenebilir)
+- İstatistikler: en aktif günler, Kur'an okuma ilerlemesi
+
 ## 4.1.0-b1 (yayın adayı, yayınlanmadı)
 - Hakkında: bütün kaynaklar ve lisanslar
 - GitHub Actions: denetim (her push) ve elle başlatılan yayın

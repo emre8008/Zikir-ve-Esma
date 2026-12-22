@@ -27,14 +27,14 @@
 - [ ] Arapça metin (lisanslı kaynak dosyası gerekir)
 - [ ] Cüz görünümü (doğrulanmış cüz sınırları gerekir)
 ## Kullanıcıda
-- [ ] GitHub App erişimi; Tanzil "Uthmani" metin dosyası
+- [ ] Tanzil "Uthmani" metin dosyası
 - [x] Aşama 7: vakit (yaklaşık hesap), yer seçimi, kıble
 - [x] Aşama 8: namaz vakitleri takvim hatırlatması (.ics)
 - [x] Aşama 9: hicrî tarih ve dini günler
 - [x] Aşama 10: ibadet takibi, namaz ayarları, kayıpsız yedek testi
 - [x] Aşama 11: güvenlik, performans, erişilebilirlik denetimi
 - [ ] Gerçek ekran okuyucuyla (VoiceOver, TalkBack) deneme
-- [ ] Ana Sayfa'da günün âyeti: Kur'an metni (650 KB sıkıştırılmış) açılışta yüklenmeden yapılmalı
+- [x] Ana Sayfa'da günün âyeti (`tools/gunun-ayeti-hazirla.cjs`); istatistikte en aktif günler ve Kur'an okuma
 - [ ] Dini günlere özel dua: kitapta dayanağı olan madde yok; kaynak bulunmadan eklenmez
 - [ ] Dil seçeneği: yalnızca Türkçe
 - [ ] Her yıl Diyanet listesi yayımlanınca dini günleri karşılaştırıp `hijri.ts` > `DOGRULANAN_YIL` artırılmalı

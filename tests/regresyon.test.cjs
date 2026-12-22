@@ -236,7 +236,7 @@ T('Kur’an okuma düğmeleri, gece görünümü ve görünen metin seçimi',asy
   await p.getByRole('button',{name:'3. âyet, seçenekler',exact:true}).click();await p.getByRole('button',{name:'Buraya kadar okudum'}).click();assert.equal(await p.locator('.ayet.okundu').count(),3);
   await p.getByRole('button',{name:'Geri al'}).click();assert.equal(await p.locator('.ayet.okundu').count(),0);
   await p.getByRole('button',{name:'5. âyet, seçenekler',exact:true}).click();await p.getByRole('button',{name:'Favorilere ekle'}).click();assert.match(await p.textContent('[data-a="5"] .ano'),/★/);
-  await p.getByRole('button',{name:'Okuma ayarları'}).click();await p.getByRole('button',{name:'Okunuş',exact:true}).click();assert.deepEqual([await p.locator('.ayet .kan').count(),await p.locator('.kok').count()],[0,19]);
+  await p.getByRole('button',{name:'Okuma ayarları'}).click();await p.getByRole('button',{name:'Okunuş',exact:true}).click();assert.deepEqual([await p.locator('.ayet .kan').count(),await p.locator('#catb .kok').count()],[0,19]);
   await p.getByRole('switch',{name:/Gece okuma/}).first().click();assert.equal(await p.evaluate(()=>document.querySelector('#p-cat').classList.contains('gece')),true);await p.getByRole('button',{name:'Kapat'}).click();
   await p.getByRole('button',{name:'Sûreyi okudum'}).click();assert.equal(await p.evaluate(()=>S.kIl[96]),19);
   await p.evaluate(()=>openCat('q:fav'));assert.equal(await p.evaluate(()=>document.querySelector('#p-cat').classList.contains('gece')),false);await p.locator('#catb .row').first().waitFor();assert.match(await p.textContent('#catb'),/Alak 96:5/)});
@@ -330,6 +330,16 @@ T('güvenlik ilkesi etkin: satır içi kod ve dış bağlantı engellenir, uygul
   const r=await p.evaluate(async()=>{const s=document.createElement('script');s.textContent='window.__kotu=1';document.body.append(s);let dis='';try{await fetch('https://example.com/')}catch(e){dis='engel'}await new Promise(r=>setTimeout(r,200));return[window.__kotu,dis,__i.length>=2]});assert.deepEqual(r,[undefined,'engel',true])});
 
 T('serbest sayaç klavyeyle sayar ve adı güncellenir',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.evaluate(()=>goTab('count'));await p.focus('#cbig');await p.keyboard.press('Enter');await p.waitForTimeout(400);await p.keyboard.press(' ');assert.equal(await p.evaluate(()=>S.free),2);assert.equal(await p.getAttribute('#cbig','aria-label'),'2, say')});
+
+T('günün âyeti: metin kaynakla aynı, büyük Kur’an dosyası açılışta inmez, sûrede açılır',async({sayfa})=>{const p=await sayfa(),ist=[];p.on('request',r=>{if(/kuran-.*json/.test(r.url())&&!r.serviceWorker())ist.push(r.url())});await p.goto('/');await p.locator('.gayet').waitFor();assert.equal(ist.length,0);
+  await p.evaluate(()=>kuranYukle());assert.deepEqual(await p.evaluate(()=>GUN_AYETLERI.filter(([s,a,ad,o,m])=>{const y=sure(s);return y.ad!==ad||y.ayet[a-1][0]!==o||y.ayet[a-1][1]!==m})),[]);
+  const g=await p.evaluate(()=>gununAyeti(new Date()));assert.ok((await p.textContent('.gayet')).includes(g[2]+' '+g[0]+':'+g[1]+' · Ahmed Hulûsi'));await p.getByRole('button',{name:'Sûrede aç'}).click();await p.locator('#catb [data-a="'+g[1]+'"]').waitFor();
+  await p.evaluate(()=>{closeCat();S.evAyet=false;renderToday()});assert.equal(await p.locator('.gayet').count(),0)});
+
+T('istatistik: en aktif günler yeterli kayıtla görünür, Kur’an okuma doğru toplanır',async({sayfa})=>{const p=await sayfa();await p.clock.install({time:new Date('2026-12-22T09:00:00Z')});await p.goto('/');
+  assert.equal(await p.evaluate(()=>{S.hist={'2026-12-18':50};return enAktifGunler()}),null);
+  assert.deepEqual(await p.evaluate(()=>{S.hist={'2026-12-04':100,'2026-12-11':200,'2026-12-18':300,'2026-12-14':30};return enAktifGunler()}),[{ad:'Cuma',ort:200},{ad:'Pazartesi',ort:10}]);
+  await p.evaluate(()=>{S.kIl={1:7,2:50};S.kGun={'2026-12-22':7,'2026-12-01':50,'2026-10-01':99};goTab('set');openSub('stats')});const t=await p.textContent('#p-sub, #subb').catch(()=>p.textContent('body'));assert.match(t,/57 \/ 6\.236 âyet/);assert.match(t,/Son 30 gün57 âyet/)});
 
 T('konum: yalnızca düğmeyle istenir, yaklaşık saklanır; izin yoksa açıklar; pusula yoksa kapanır',async({sayfa})=>{const p=await sayfa();await p.addInitScript(()=>{const g=navigator.geolocation;window.__k=0;g.watchPosition=()=>{throw new Error('takip')};g.getCurrentPosition=(ok,hata)=>{window.__k++;window.__red?hata({code:1}):ok({coords:{latitude:39.92077,longitude:32.85411}})}});
   await p.goto('/');await p.click('#tabbar button[data-k=prayer]');assert.equal(await p.evaluate(()=>__k),0);await p.evaluate(()=>{window.__red=1});await p.getByRole('button',{name:'Konumumu bir kez kullan'}).click();await p.getByText(/Konum izni verilmedi/).waitFor();
