@@ -1,5 +1,5 @@
 # Değişiklik Günlüğü
-## 4.1.0-b6 (yayınlanmadı)
+## 4.1.0-b6 (yayınlandı: 2026-12-22)
 - Şifa âyetleri ekranı: "şifa" geçen bütün âyetler ve iki peygamber niyazı; sayı ve fazilet eklenmedi
 - Hesaplar için veritabanı ve erişim kuralları (`sunucu/kurulum.sql`); uygulamaya henüz bağlı değil
 
