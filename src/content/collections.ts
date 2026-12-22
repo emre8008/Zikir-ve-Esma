@@ -132,7 +132,7 @@ export const VAKIT: Record<string, Bolum> = {
   },
   cuma: {
     name: "Cuma",
-    icon: "🕋",
+    icon: "✨",
     color: "#22c55e",
     desc: "Notunda cuma günü ya da gecesi geçen maddeler.",
     foot: AKTARIM,

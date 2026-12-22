@@ -308,10 +308,19 @@ export function popEl(e) {
   e.classList.add("pop");
 }
 export function showNews() {
-  sheet("Zikirmatik " + VER + " · Yenilikler", (a) => {
+  sheet("Kalp " + VER + " · Yenilikler", (a) => {
     const g = mk("div", "group");
     [
-      ["🤲", "İbadet takibi", "İsteğe bağlı: namaz, Kur’an, zikir, dua ve oruç. Daha Fazla’dan açabilirsin."],
+      ["🪞", "Kendini Tanı", "26 konu: açıklama, örnek, kendine sorular ve küçük bir adım."],
+      ["💭", "Düşün", "Düşünce yazıları ile kaynağı belli sözler."],
+      [
+        "📔",
+        "Günlüğüm",
+        "Günün sorusu, hedefler, şükür, mektup; haftalık ve aylık değerlendirme. Yalnızca cihazında kalır.",
+      ],
+      ["▶️", "Zikir seansları", "Farklı zikirleri sıraya diz, bıraktığın yerden sürdür."],
+      ["🧭", "Yeni menü", "Kur’an ve Namaz artık Zikir ekranının üstünde ve Profil’de."],
+      ["🤲", "İbadet takibi", "İsteğe bağlı: namaz, Kur’an, zikir, dua ve oruç. Profil’den açabilirsin."],
       ["🌙", "Dini günler", "Hicrî tarih, kandiller, Ramazan ve bayramlar; kaç gün kaldığıyla."],
       ["⏰", "Hatırlatmalar", "Ayarlar › Hatırlatma: günün âyeti, dua, Kur’an, Cuma ve kendi eklediklerin."],
       ["🔔", "Vakit hatırlatması", "Namaz ekranından 30 günlük vakitleri telefonunun takvimine ekleyebilirsin."],
@@ -336,7 +345,6 @@ export function showNews() {
       ["🔢", "Serbest sayaç", "Artık günlük hedefe, seriye ve istatistiklere eklenir."],
       ["🗓️", "Günlük program", "Bir klasörü seçtiğin günlerde ana sayfada göster."],
       ["💾", "Dosyadan geri yükleme", "Ayarlar › Veriler’den yedek dosyanı seçebilirsin."],
-      ["🧭", "Yeni menü ve sade ana sayfa", "İstatistik ve Ayarlar artık Daha Fazla’da."],
     ].forEach(([i, t, d]) => {
       const r = mk("div", "row"),
         ic = mk("div", "ico", i);

@@ -30,7 +30,16 @@ export let S = {
    * @type {Record<string, number>} */
   hat: { sabah: 1, aksam: 1 },
   /** @type {Record<string, string>} */
-  hatS: { ayet: "09:00", dua: "13:00", kuran: "20:00", hedef: "21:30", cuma: "10:00" },
+  hatS: {
+    soru: "20:30",
+    deger: "22:00",
+    hafta: "19:00",
+    ayet: "09:00",
+    dua: "13:00",
+    kuran: "20:00",
+    hedef: "21:30",
+    cuma: "10:00",
+  },
   /** Kişisel hatırlatmalar
    * @type {{ id: string, ad: string, s: string, g: number }[]} */
   hatO: [],
@@ -44,7 +53,7 @@ export let S = {
   fs: 1,
   fav: {},
   hist: {},
-  theme: "emerald",
+  theme: "cream",
   themeV: 2,
   vib: true,
   wake: false,
@@ -126,6 +135,18 @@ export let S = {
   evHadis: true,
   evAyet: true,
   evHiz: true,
+  evSoru: true,
+  evDus: true,
+  evKisi: true,
+  evZikir: true,
+  evRutin: true,
+  /** Favori düşünceler ve en son açılan Kendini Tanı konusu
+   * @type {Record<string, number>} */
+  dFav: {},
+  dSon: "",
+  /** Son başlatılan zikir seansı (klasör) ve kalınan zikir
+   * @type {{ f: string, i: string, g: string } | null} */
+  seans: null,
   /** Hızlı erişim: kişinin seçtikleri (boşsa otomatik) ve ekran açılış sayıları (src/core/usage.ts)
    * @type {string[]} */
   hizS: [],

@@ -44,5 +44,7 @@ export function scrollWatch(sc) {
 
 export function initSheet() {
   $("scrim").onclick = closeSheet;
-  ["today", "lib", "quran", "prayer", "more", "stats", "set", "catb", "subb"].forEach((i) => scrollWatch($(i)));
+  ["today", "self", "think", "lib", "quran", "prayer", "more", "stats", "set", "catb", "subb"].forEach((i) =>
+    scrollWatch($(i)),
+  );
 }

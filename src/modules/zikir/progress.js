@@ -43,7 +43,7 @@ export function noteSheet(id) {
 }
 export function shareItem(id) {
   const x = get(id),
-    t = first(x.t) + "\n\n" + x.m + "\n\n— " + kaynakSatiri(id) + "Zikirmatik";
+    t = first(x.t) + "\n\n" + x.m + "\n\n— " + kaynakSatiri(id) + "Kalp";
   closeSheet();
   if (navigator.share) navigator.share({ text: t }).catch(() => {});
   else if (navigator.clipboard)
@@ -215,7 +215,8 @@ export function initProgress() {
         save();
         refresh();
       }
-      if (HID && Date.now() - HID > 180000) showWelcome();
+      // Kısa aradan dönünce ve bir şey yazarken açılış ekranı araya girmesin
+      if (HID && Date.now() - HID > 1800000 && !document.querySelector("#p-cat.on .dform")) showWelcome();
       assignRES(true);
       autoModeTick();
       if (TAB === "today") renderToday();

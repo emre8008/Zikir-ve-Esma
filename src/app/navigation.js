@@ -8,6 +8,8 @@ import { renderCount } from "../modules/zikir/free-counter.js";
 import { renderStatsTab } from "../modules/library/favorites.js";
 import { renderMore } from "../modules/more/more.ts";
 import { renderPrayer } from "../modules/prayer/prayer.ts";
+import { renderSelf } from "../modules/self/topics.ts";
+import { renderThink } from "../modules/self/think.ts";
 import { renderQuran } from "../modules/quran/quran.ts";
 import { SUB, closeSub, renderSet, renderSub } from "../modules/settings/settings.js";
 
@@ -22,7 +24,7 @@ export function buildBar() {
       e.innerHTML = '<svg viewBox="0 0 24 24">' + ICONS[k] + "</svg>" + t;
       e.onclick = () => {
         ui("tab");
-        if (k === TAB) closeCat(true);
+        closeCat(true);
         goTab(k);
       };
       b.append(e);
@@ -61,6 +63,8 @@ export function goTab(k) {
 export function refresh() {
   ({
     today: renderToday,
+    self: renderSelf,
+    think: renderThink,
     lib: renderLib,
     quran: renderQuran,
     prayer: renderPrayer,

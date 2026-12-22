@@ -7,7 +7,7 @@ export const dilim = (h = new Date().getHours()): Dilim =>
 const COK = 40;
 
 export function kullan(ekran: string): void {
-  const k = /^q:\d/.test(ekran) ? "kuran" : ekran,
+  const k = /^q:\d/.test(ekran) ? "kuran" : ekran.startsWith("d:") ? ekran.split(":").slice(0, 2).join(":") : ekran,
     d = dilim(),
     n = S.hizN as Record<string, number>,
     ad = d + "|" + k;

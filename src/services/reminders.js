@@ -35,7 +35,7 @@ export function askNotif(why) {
         "p",
         "foot",
         why ||
-          "Zikirmatik bildirimi yalnızca günlük hedefini tamamladığında ve uygulama arka plandayken gösterir. İstediğin zaman kapatabilirsin.",
+          "Kalp bildirimi yalnızca günlük hedefini tamamladığında ve uygulama arka plandayken gösterir. İstediğin zaman kapatabilirsin.",
       ),
     );
     if (st === "unsupported")
@@ -49,7 +49,7 @@ export function askNotif(why) {
     else if (st === "granted") {
       const b = mk("button", "full", "Test bildirimi gönder");
       b.onclick = () => {
-        showNotif("Zikirmatik", "Bildirimler açık ✓");
+        showNotif("Kalp", "Bildirimler açık ✓");
         closeSheet();
       };
       a.append(b);
@@ -58,7 +58,7 @@ export function askNotif(why) {
         mk(
           "p",
           "foot",
-          "İzin daha önce reddedilmiş. Tarayıcı ya da iPhone ayarlarından Zikirmatik için bildirimi açabilirsin.",
+          "İzin daha önce reddedilmiş. Tarayıcı ya da iPhone ayarlarından Kalp için bildirimi açabilirsin.",
         ),
       );
     else {

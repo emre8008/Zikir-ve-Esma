@@ -1,4 +1,4 @@
-Zikirmatik uygulamasında kullanılan açık kaynak yazılım ve veriler
+Kalp uygulamasında kullanılan açık kaynak yazılım ve veriler
 
 1) adhan (namaz vakti ve kıble hesabı)
 

@@ -21,11 +21,11 @@ export const ENUM = {
   gstyle: ["clear", "tint"],
   lh: ["1.35", "1.55", "1.8"],
   fxEnd: ["glow", "confetti", "off"],
-  start: ["today", "lib", "quran", "prayer", "more", "count", "stats", "fav", "last"],
+  start: ["today", "self", "think", "lib", "quran", "prayer", "more", "count", "stats", "fav", "last"],
   sym: ["none", "hu", "custom"],
   font: ["serif", "sans", "georgia"],
   tab: ["today", "lib", "count", "stats", "fav", "set"],
-  lastTab: ["today", "lib", "quran", "prayer", "more", "count", "stats", "fav", "set"],
+  lastTab: ["today", "self", "think", "lib", "quran", "prayer", "more", "count", "stats", "fav", "set"],
   libview: ["grid", "list"],
   kSira: ["mushaf", "nuzul"],
   kGor: ["ikisi", "okunus", "anlam"],
@@ -171,6 +171,7 @@ export function sanitize(o) {
       case "fav":
       case "af":
       case "hFav":
+      case "dFav":
       case "vHat":
       case "hat":
       case "ibSec":
@@ -185,6 +186,12 @@ export function sanitize(o) {
             .filter((x) => AYET_RE.test(x) && v[x])
             .map((x) => [x, 1]),
         );
+        break;
+      case "seans":
+        out[k] =
+          isObj(v) && ID_RE.test(v.f || "") && ID_RE.test(v.i || "") && DATE_RE.test(v.g || "")
+            ? { f: v.f, i: v.i, g: v.g }
+            : null;
         break;
       case "hizS":
         out[k] = [...new Set(Array.isArray(v) ? v : [])]
@@ -381,6 +388,7 @@ export function mergeState(L, R, rNew) {
   M.fav = Object.assign({}, A.fav, B.fav);
   M.notes = Object.assign({}, A.notes, B.notes);
   M.kFav = Object.assign({}, A.kFav, B.kFav);
+  M.dFav = Object.assign({}, A.dFav, B.dFav);
   M.hFav = Object.assign({}, A.hFav, B.hFav);
   // Aynı âyetin notu ya da aynı yer imi iki yerde değiştiyse son yazılan kalır
   M.kNot = Object.assign({}, A.kNot);

@@ -1,3 +1,4 @@
+import { seansYeri } from "./session.ts";
 import { kaynakKutusu } from "../library/source.ts";
 import { anlik, geriKoy } from "../../core/history.ts";
 import { CATS, NOTE } from "../../content/library.js";
@@ -58,6 +59,7 @@ export function renderReader(reset) {
   S.last = { id: S.sel, ts: Date.now() };
   const x = cur(),
     i = CTX.indexOf(x.id);
+  if (RT === "seans") seansYeri(x.id);
   $("rpos").textContent = CATS[x.c] + (CTX.length > 1 ? " · " + (i + 1) + "/" + CTX.length : "");
   const p = mk("div", "paper");
   if (S.bes && !hasBes(x)) p.append(besEl());

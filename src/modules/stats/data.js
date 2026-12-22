@@ -1,4 +1,5 @@
 import { arsivle, arsivOku, arsivYaz, temizArsiv } from "../../core/history.ts";
+import { defter, defterBirlestir, defterYaz, temizDefter } from "../../core/journal.ts";
 import { aralik, gunOnce, hedefOrani } from "./summary.ts";
 import { DEF_S, S, assignS, day, dk, flush, persist, save } from "../../core/state.js";
 import { cloudQueue } from "../../services/cloud.js";
@@ -53,6 +54,7 @@ export function exportJSON(arsiv) {
     version: VER,
     exportedAt: new Date().toISOString(),
     data: sanitize(S),
+    defter: defter(),
     ...(arsiv ? { arsiv } : {}),
   });
 }
@@ -95,7 +97,8 @@ export function importData(text, mode) {
     const c = String(text || "").trim();
     if (c.length > 4e7) throw new Error("büyük");
     let data,
-      arsiv = null;
+      arsiv = null,
+      yazi = null;
     if (c.startsWith("ZKR1:")) {
       const z = JSON.parse(decodeURIComponent(escape(atob(c.slice(5).replace(/\s+/g, "")))));
       data = Object.assign({}, pickKeys(z.s, SNAPK), { modes: z.modes, bootMode: z.boot || "" });
@@ -104,8 +107,15 @@ export function importData(text, mode) {
       if (isObj(o) && o.app === "zikirmatik" && isObj(o.data)) {
         data = o.data;
         arsiv = temizArsiv(o.arsiv);
+        // Eski yedeklerde yazı yoktur; o zaman “Yerine koy” da buradaki yazılara dokunmaz
+        if (Array.isArray(o.defter)) yazi = temizDefter(o.defter);
       } else if (isObj(o) && (o.hist || o.today || o.all)) data = o;
       else throw new Error("format");
+    }
+    // Yazılar sığmazsa hiçbir şey değişmesin diye önce onlar yazılır
+    if (yazi && !defterYaz(mode === "replace" ? yazi : defterBirlestir(defter(), yazi))) {
+      toast("Yedekteki yazılar için yer yok; hiçbir şey değiştirilmedi");
+      return false;
     }
     const R = sanitize(data);
     R.ts = Date.now();
@@ -149,7 +159,7 @@ export async function exportSheet() {
   sheet("Dışa aktar", (a) => {
     const json = exportJSON(ars);
     const b1 = mk("button", "full", "Yedek dosyası indir (JSON)");
-    b1.onclick = () => downloadText("zikirmatik-yedek-" + day() + ".json", json, "application/json");
+    b1.onclick = () => downloadText("kalp-yedek-" + day() + ".json", json, "application/json");
     const b2 = mk("button", "full", "Yedeği metin olarak kopyala");
     b2.onclick = async () => {
       try {
@@ -168,10 +178,16 @@ export async function exportSheet() {
     t.value = json;
     t.setAttribute("aria-label", "Yedek metni");
     const b3 = mk("button", "full", "Geçmişi CSV indir");
-    b3.onclick = () => downloadText("zikirmatik-gecmis-" + day() + ".csv", "\ufeff" + exportCSV(ars), "text/csv");
+    b3.onclick = () => downloadText("kalp-gecmis-" + day() + ".csv", "\ufeff" + exportCSV(ars), "text/csv");
     a.append(b1, b2, t, b3);
     if (!ars) a.append(mk("p", "foot", "Eski günlerin ayrıntısı okunamadı; yedek yalnızca güncel verileri içeriyor."));
-    a.append(mk("p", "foot", "İndirme çalışmazsa yedeği kopyalayıp bir notlar uygulamasına yapıştırın."));
+    a.append(
+      mk(
+        "p",
+        "foot",
+        "Yedekte günlük yazıların da vardır; dosyayı yalnızca kendin için sakla. İndirme çalışmazsa yedeği kopyalayıp bir notlar uygulamasına yapıştır.",
+      ),
+    );
   });
 }
 /* Yedeğin içinde ne olduğunu yüklemeden önce gösterir; okunamıyorsa null */
@@ -185,6 +201,7 @@ export function yedekOzeti(text) {
       tarih: o.exportedAt ? new Date(o.exportedAt).toLocaleDateString("tr-TR", { dateStyle: "long" }) : "tarih yok",
       zikir: Object.values(R.all || {}).reduce((x, y) => x + y, 0),
       gun: Object.keys(R.hist || {}).length,
+      yazi: Array.isArray(o.defter) ? temizDefter(o.defter).length : null,
     };
   } catch (e) {
     return null;
@@ -212,11 +229,18 @@ export function importDataSheet() {
       const o = yedekOzeti(metin),
         kod = metin.startsWith("ZKR1:");
       bilgi.textContent = o
-        ? "Yedek: " + o.tarih + " · " + o.zikir.toLocaleString("tr") + " zikir · " + o.gun + " gün"
+        ? "Yedek: " +
+          o.tarih +
+          " · " +
+          o.zikir.toLocaleString("tr") +
+          " zikir · " +
+          o.gun +
+          " gün · " +
+          (o.yazi === null ? "yazı içermiyor" : o.yazi + " yazı")
         : kod
           ? "Ayar kodu: yalnızca görünüm ve modlar"
           : metin
-            ? "Bu bir Zikirmatik yedeği değil."
+            ? "Bu bir Kalp yedeği değil."
             : "Dosya seçin ya da yedek metnini yapıştırın.";
       m.disabled = r.disabled = !o && !kod;
       r.hidden = kod;
@@ -246,6 +270,18 @@ export function importDataSheet() {
     };
     r.onclick = () =>
       sheet("Mevcut veriler silinip yedek yüklensin mi?", (b) => {
+        const o = yedekOzeti(metin),
+          n0 = defter().length;
+        if (n0)
+          b.append(
+            mk(
+              "p",
+              "foot",
+              o && o.yazi === null
+                ? "Bu yedek yazı içermiyor; günlüğündeki " + n0 + " yazı olduğu gibi kalır."
+                : "Günlüğündeki " + n0 + " yazı da silinir, yerine yedekteki " + (o ? o.yazi : 0) + " yazı gelir.",
+            ),
+          );
         const y = mk("button", "full bad", "Evet, yerine koy");
         y.onclick = () => {
           if (importData(metin, "replace")) {

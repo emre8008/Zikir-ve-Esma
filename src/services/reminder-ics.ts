@@ -15,13 +15,16 @@ export const GUNLER = ["Her gün", "Pazartesi", "Salı", "Çarşamba", "Perşemb
 const KOD = ["", "MO", "TU", "WE", "TH", "FR", "SA", "SU"];
 /** Hazır hatırlatıcılar: [kimlik, ad, not, gün] */
 export const HAZIR: [string, string, string, number][] = [
-  ["sabah", "Sabah zikri", "Zikirmatik › Zikir", 0],
-  ["aksam", "Akşam zikri", "Zikirmatik › Zikir", 0],
-  ["ayet", "Günün âyeti", "Zikirmatik › Ana Sayfa", 0],
-  ["dua", "Dua vakti", "Zikirmatik › Daha Fazla › Dua ve zikir kütüphanesi", 0],
-  ["kuran", "Kur’an okuma", "Zikirmatik › Kur’an", 0],
-  ["hedef", "Günlük ibadet hedefi", "Zikirmatik › Ana Sayfa", 0],
-  ["cuma", "Hayırlı cumalar", "Zikirmatik › Ana Sayfa", 5],
+  ["sabah", "Sabah zikri", "Kalp › Zikir", 0],
+  ["aksam", "Akşam zikri", "Kalp › Zikir", 0],
+  ["soru", "Günün sorusu", "Kalp › Ana Sayfa", 0],
+  ["deger", "Günlük değerlendirme", "Kalp › Kendini Tanı", 0],
+  ["hafta", "Haftalık değerlendirme", "Kalp › Kendini Tanı", 7],
+  ["ayet", "Günün âyeti", "Kalp › Ana Sayfa", 0],
+  ["dua", "Dua vakti", "Kalp › Profil › Dua ve zikir kütüphanesi", 0],
+  ["kuran", "Kur’an okuma", "Kalp › Zikir › Kur’an", 0],
+  ["hedef", "Günlük ibadet hedefi", "Kalp › Ana Sayfa", 0],
+  ["cuma", "Hayırlı cumalar", "Kalp › Ana Sayfa", 5],
 ];
 export const EN_COK = 20;
 export const saatOku = (id: string): string =>
@@ -33,7 +36,7 @@ export function saatYaz(id: string, s: string): void {
 }
 export const secilenler = (): Hatirlatici[] => [
   ...HAZIR.filter(([id]) => S.hat[id]).map(([id, ad, not, g]) => ({ id, ad, not, g, s: saatOku(id) })),
-  ...(S.hatO as Ozel[]).map((o) => ({ ...o, not: "Zikirmatik" })),
+  ...(S.hatO as Ozel[]).map((o) => ({ ...o, not: "Kalp" })),
 ];
 const iki = (n: number): string => String(n).padStart(2, "0");
 /** RFC 5545 metin kaçışı */

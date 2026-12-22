@@ -50,7 +50,10 @@ const LISTE = (): Kisayol[] => [
   kat("k:huzur", "🕊️", "Huzur ve sıkıntı"),
   kat("k:peygamber", "🤲", "Peygamber duaları"),
   kat("sifa", "🌿", "Şifa âyetleri"),
-  kat("gunler", "🗓️", "Dini günler"),
+  kat("d:soru", "❓", "Günün sorusu"),
+  kat("d:gunluk", "📔", "Günlüğüm"),
+  kat("d:hafta", "🗓️", "Haftalık değerlendirme"),
+  kat("gunler", "🌙", "Dini günler"),
   { id: "prayer", im: "🧭", ad: "Vakitler ve kıble", ac: () => goTab("prayer") },
   { id: "stats", im: "📊", ad: "İstatistikler", ac: () => goTab("stats") },
   {

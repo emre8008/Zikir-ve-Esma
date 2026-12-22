@@ -6,11 +6,12 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="Zikirmatik" />
+    <meta name="apple-mobile-web-app-title" content="Kalp" />
     <meta name="theme-color" content="#0a4f43" />
-    <title>Zikirmatik</title>
+    <title>Kalp</title>
     <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
-    <link rel="icon" type="image/png" href="icon-180.png" />
+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png" />
     <link rel="manifest" href="manifest.json" />
   </head>
   <body>
@@ -19,6 +20,14 @@
         <section class="tab" id="t-today">
           <div class="nav"><span></span><span class="nt glass">Ana Sayfa</span><span></span></div>
           <div class="scroll" id="today"></div>
+        </section>
+        <section class="tab" id="t-self">
+          <div class="nav"><span></span><span class="nt glass">Kendini Tanı</span><span></span></div>
+          <div class="scroll" id="self"></div>
+        </section>
+        <section class="tab" id="t-think">
+          <div class="nav"><span></span><span class="nt glass">Düşün</span><span></span></div>
+          <div class="scroll" id="think"></div>
         </section>
         <section class="tab" id="t-lib">
           <div class="nav"><span></span><span class="nt glass">Zikir</span><span></span></div>
@@ -60,7 +69,7 @@
                 stroke-linejoin="round"
               >
                 <path d="M15 5l-7 7 7 7" /></svg
-              >Daha Fazla</button
+              >Profil</button
             ><span class="nt glass">İstatistik</span><span></span>
           </div>
           <div class="scroll" id="stats"></div>
@@ -77,21 +86,47 @@
                 stroke-linejoin="round"
               >
                 <path d="M15 5l-7 7 7 7" /></svg
-              >Daha Fazla</button
+              >Profil</button
             ><span class="nt glass">Ayarlar</span><span></span>
           </div>
           <div class="scroll" id="set"></div>
         </section>
         <section class="tab" id="t-quran">
-          <div class="nav"><span></span><span class="nt glass">Kur’an</span><span></span></div>
+          <div class="nav">
+            <button class="nb glass" data-ust>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M15 5l-7 7 7 7" /></svg
+              >Zikir</button
+            ><span class="nt glass">Kur’an</span><span></span>
+          </div>
           <div class="scroll" id="quran"></div>
         </section>
         <section class="tab" id="t-prayer">
-          <div class="nav"><span></span><span class="nt glass">Namaz</span><span></span></div>
+          <div class="nav">
+            <button class="nb glass" data-ust>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M15 5l-7 7 7 7" /></svg
+              >Zikir</button
+            ><span class="nt glass">Namaz</span><span></span>
+          </div>
           <div class="scroll" id="prayer"></div>
         </section>
         <section class="tab" id="t-more">
-          <div class="nav"><span></span><span class="nt glass">Daha Fazla</span><span></span></div>
+          <div class="nav"><span></span><span class="nt glass">Profil</span><span></span></div>
           <div class="scroll" id="more"></div>
         </section>
         <section class="page" id="p-cat">
@@ -109,7 +144,7 @@
               >Kütüphane</button
             ><span class="nt glass" id="cnt2"></span><span></span>
           </div>
-          <div class="scroll" id="catb"></div>
+          <div class="scroll" id="catb" tabindex="0"></div>
         </section>
         <section class="page" id="p-sub">
           <div class="nav">
@@ -126,7 +161,7 @@
               >Ayarlar</button
             ><span class="nt glass" id="snt"></span><span></span>
           </div>
-          <div class="scroll" id="subb"></div>
+          <div class="scroll" id="subb" tabindex="0"></div>
         </section>
       </main>
       <nav id="tabbar" aria-label="Ana menü"></nav>
@@ -181,17 +216,10 @@
       <div id="asheet" tabindex="-1" role="dialog" aria-modal="true" aria-label="Seçenekler"></div>
       <div id="welcome" role="dialog" aria-label="Hoş geldin">
         <div class="wbox">
-          <img id="wlogo" alt="" />
+          <div id="wlogo"></div>
           <div class="wb ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
           <div class="wb bo">Bismillâhirrahmânirrahîm</div>
-          <p class="wth">Ahmed Hulûsi Hocamıza teşekkürlerimizle</p>
-          <div class="wrs">
-            <div class="wr">
-              <b>En büyük özelliğimiz</b><span>Allâh’ın kulu olmak. Bunun dışında bir özelliğimiz yoktur.</span>
-            </div>
-            <div class="wr"><b>Halife</b><span>İnsan, yeryüzünde halife olarak yaratıldı.</span></div>
-            <div class="wr"><b>Ölmeden önce ölmek</b><span>Ölmeden önce ölmemiz gerektiğini unutmayalım.</span></div>
-          </div>
+          <div class="wdus" id="wdus"></div>
           <button class="btn" id="wgo">Devam</button>
           <div class="wbar"><i id="wbar"></i></div>
         </div>

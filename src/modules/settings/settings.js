@@ -1,3 +1,6 @@
+import { openCat } from "../library/library.js";
+import { yaziSayilari } from "../self/journal.ts";
+import { progInfo } from "../zikir/progress.js";
 import { yerOku, yerYaz } from "../../services/place.ts";
 import { yerSheet } from "../prayer/prayer.ts";
 import { enAktifGunler, gunOnce } from "../stats/summary.ts";
@@ -690,15 +693,28 @@ export const SUBS = {
           srow("Vakit yöntemi", mk("span", "rsub", "Türkiye"), "Diyanet yönteminin yaklaşık hesabı"),
         ),
         foot("Yer yalnızca bu cihazda saklanır; yedeğe girmez."),
-        secT("Ana Sayfa"),
-        grp(
-          srow("Sıradaki namaz", swc("evNamaz")),
-          srow("Hızlı erişim", swc("evHiz")),
-          srow("Günün âyeti", swc("evAyet")),
-          ...(HADIS_VAR ? [srow("Günün hadisi", swc("evHadis"))] : []),
-        ),
         secT("Takip"),
         ...takipAyari(renderSub),
+      );
+    },
+  ],
+  ev: [
+    "Ana Sayfa",
+    (h) => {
+      h.append(
+        mk("p", "cap", "Ana Sayfa’da görmek istediklerini seç. Kapattığın bölüm silinmez; menüden yine açılır."),
+        grp(
+          srow("Günün sorusu", swc("evSoru")),
+          srow("Günün düşüncesi", swc("evDus")),
+          srow("Zikir hedefi ve sayaç", swc("evZikir")),
+          srow("Konular, günlük ve haftalık değerlendirme", swc("evKisi")),
+          srow("Sıradaki namaz", swc("evNamaz")),
+          srow("Hızlı erişim", swc("evHiz")),
+          srow("Sabah ve akşam rutini", swc("evRutin"), "“Daha fazla göster” altında"),
+          srow("Günün âyeti", swc("evAyet"), "“Daha fazla göster” altında"),
+          ...(HADIS_VAR ? [srow("Günün hadisi", swc("evHadis"))] : []),
+        ),
+        foot("Başladığın süreçler ve bugünkü programın, varsa her zaman görünür."),
       );
     },
   ],
@@ -723,11 +739,7 @@ export const SUBS = {
       h.append(
         secT("Açılış"),
         grp(
-          srow(
-            "Açılışta teşekkür ve hatırlatma",
-            swc("welcome"),
-            "Her açılışta Ahmed Hulûsi Hocamıza teşekkür ve üç hatırlatma",
-          ),
+          srow("Açılış ekranı", swc("welcome"), "Besmele ve günün düşüncesi ya da sorusu; dokununca geçer"),
           act("Şimdi göster", () => showWelcome(true)),
           act("Tanıtımı yeniden göster", () => {
             closeSub();
@@ -737,6 +749,7 @@ export const SUBS = {
             "Açılış sayfası",
             [
               ["today", "Ana Sayfa"],
+              ["self", "Kendini Tanı"],
               ["lib", "Zikir"],
               ["count", "Sayaç"],
               ["last", "Son"],
@@ -774,7 +787,7 @@ export const SUBS = {
                   mk(
                     "p",
                     "foot",
-                    "Bu cihazdaki tüm kayıtlar, yedek kopyalar ve (varsa) hesap kaydı silinir. Bu işlem geri alınamaz.",
+                    "Bu cihazdaki tüm sayılar, günlük yazıları, yedek kopyalar ve (varsa) hesap kaydı silinir. Bu işlem geri alınamaz.",
                   ),
                 );
                 const b = mk("button", "full bad", "Evet, her şeyi sil");
@@ -816,6 +829,10 @@ export const SUBS = {
           [
             "Okuma defteri ve hızlı erişim",
             "Âyetlere yazdığınız notlar yalnızca bu cihazda ve kendi aldığınız yedekte bulunur; hesap kaydına gönderilmez. Hızlı erişim, açtığınız ekranları bu cihazda sayar.",
+          ],
+          [
+            "Günlük ve değerlendirmeler",
+            "Yazdıklarınız yalnızca bu cihazda ve kendi aldığınız yedekte bulunur; hesap kaydına gönderilmez, kimse okuyamaz. Şifrelenmez: telefonunuzu açabilen biri uygulamadan görebilir.",
           ],
           ["Görseller", "Yüklediğiniz sembol görseli yalnızca sizde saklanır."],
           ["Silme", "Ayarlar > Veriler > Tüm verileri sil: cihazdaki tüm kayıtlar ve varsa hesap kaydı silinir."],
@@ -887,6 +904,21 @@ export const SUBS = {
             ),
           ),
         ),
+      );
+      const yz = yaziSayilari(),
+        biten = S.progs.filter((p) => progInfo(p).complete).length;
+      h.append(
+        secT("Yazılarım ve programlarım"),
+        grp(
+          srow("Toplam yazı", mk("span", "pill", yz.top)),
+          srow("Son 30 gün", mk("span", "pill", yz.ay + " yazı"), yz.gun + " ayrı günde"),
+          srow("Cevaplanan günün sorusu", mk("span", "pill", yz.soru)),
+          srow("Değerlendirme", mk("span", "pill", yz.deger), "Konu, günlük, haftalık ve aylık"),
+          srow("Tamamlanan hedef ve sözler", mk("span", "pill", yz.biten)),
+          srow("Tamamlanan zikir programı", mk("span", "pill", biten)),
+          lnk("📔 Günlüğüm", "Bütün yazılar", () => openCat("d:gunluk")),
+        ),
+        foot("Bunlar yalnızca sayımdır; gelişimin puanı yoktur."),
       );
       const top = Object.entries(S.all)
         .filter(([id, n]) => n > 0 && adOf(id))
@@ -1011,10 +1043,18 @@ export const SUBS = {
     "Nasıl kullanılır?",
     (h) => {
       const T = [
+          ["❓", "Günün sorusu", "Ana Sayfa’da her gün yeni bir soru. Yazmak isteğe bağlı."],
+          ["🪞", "Kendini Tanı", "26 konu: oku, bir soruya dokun, kendi değerlendirmeni yaz."],
+          [
+            "📔",
+            "Günlüğüm",
+            "Hedef, şükür, ders, söz ve gelecekteki kendine mektup. Kaydetmeden çıkarsan yazın taslakta kalır.",
+          ],
+          ["▶️", "Zikir seansı", "Zikir ekranında birkaç zikri sıraya diz, bıraktığın yerden sürdür."],
           ["👆", "Say", "Halkaya dokun. Hedef dolunca zil, titreşim ve ışık efekti gelir."],
           ["◎", "Odak modu", "Okuma ekranındaki ◎ ile tam ekran açılır; ekranın her yerine dokunarak say."],
           ["↔︎", "Kaydır", "Okuma ekranında sağa-sola kaydırarak önceki ve sonraki zikre geç."],
-          ["🎭", "Modlar", "Daha Fazla › Modlarım’dan görünümü tek dokunuşla değiştir."],
+          ["🎭", "Modlar", "Profil › Modlarım’dan görünümü tek dokunuşla değiştir."],
           ["Aa", "Seçenekler", "Klasöre ekle, niyet notu, süreç başlat, sayıyı düzenle, paylaş."],
           ["🔎", "Ara", "“rızık”, “korunma”, “huzur” gibi konuyu yaz; kitaptan bulur."],
           ["🗓️", "Süreçler", "19, 40 veya 80 gün aralıksız takip için Seçenekler’den başlat."],
@@ -1047,6 +1087,7 @@ export const SUBS = {
     "Sürüm geçmişi",
     (h) => {
       const L = [
+          ["5.0.0-b1", "Kalp: Kendini Tanı, Düşün, günlük ve değerlendirmeler, zikir seansları, yeni logo ve menü"],
           ["4.1.0-b8", "Hızlı erişim, Kur’an okuma defteri ve birden çok yer imi"],
           ["4.1.0-b7", "İlk açılışta şehir seçimi; alt menü daha okunaklı"],
           ["4.1.0-b6", "Şifa âyetleri"],
@@ -1128,7 +1169,7 @@ export const SUBS = {
         grp(
           srow(
             "Sürüm",
-            mk("span", "rsub", "Zikirmatik " + VER),
+            mk("span", "rsub", "Kalp " + VER),
             matchMedia("(display-mode: standalone)").matches || navigator.standalone
               ? "Ana ekran uygulaması olarak çalışıyor"
               : "Tarayıcıda çalışıyor",
@@ -1160,7 +1201,7 @@ export const SUBS = {
           extLink("Vakit ve kıble hesabı", "Adhan kütüphanesi · lisanslar", "lisanslar.txt"),
         ),
         foot(
-          "Kaynak: Ahmed Hulûsi, “Dua ve Zikir”. Toplam " +
+          "Zikirlerin kaynağı: Ahmed Hulûsi, “Dua ve Zikir”. Kendini Tanı ve Düşün yazıları uygulamaya özgüdür; bilimsel kaynaklar yazıların altındadır. Toplam " +
             I.length +
             " zikir, dua ve âyet. Telefonda tarayıcı menüsünden “Ana ekrana ekle” ile uygulama gibi açabilirsiniz.",
         ),
@@ -1171,7 +1212,7 @@ export const SUBS = {
 export function renderSet() {
   const h = $("set");
   h.innerHTML = "";
-  h.append(mk("h1", "lg", "Ayarlar"), mk("p", "cap", "Renk, cam, ses ve akıllı özellikler."));
+  h.append(mk("h1", "lg", "Ayarlar"), mk("p", "cap", "Görünüm, ana sayfa, hatırlatma ve yedek."));
   const items = [
     [
       "modes",
@@ -1190,6 +1231,7 @@ export function renderSet() {
         THN[S.theme] +
         (S.theme === "emerald" ? " · " + (S.autoPal ? "Otomatik" : S.pal === "ozel" ? "Özel" : PALS[S.pal][0]) : ""),
     ],
+    ["ev", "🏠", "Ana Sayfa", () => "Hangi bölümler görünsün"],
     ["glass", "🫧", "Liquid Glass", () => "Şeffaflık %" + S.gl + " · Bulanıklık %" + S.blur],
     [
       "remind",

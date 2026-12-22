@@ -9,6 +9,7 @@ import { ibadetSifirla } from "../worship/worship.ts";
 import { bugunHicri } from "../calendar/days.ts";
 import { HADISLER, HADIS_VAR, hadisSifirla } from "../hadith/hadith.ts";
 import { openSub, themeSheet, THN } from "../settings/settings.js";
+import { yaziSayilari } from "../self/journal.ts";
 import { ACH } from "../zikir/progress.js";
 
 const TEMALAR: [string, string][] = [
@@ -47,11 +48,21 @@ export function renderMore(): void {
   const h = $("more") as HTMLElement;
   h.innerHTML = "";
   const favori = I.filter((x: { id: string }) => (S.fav as Record<string, number>)[x.id]).length;
-  const geri = "Daha Fazla";
+  const geri = "Profil";
   h.append(
-    mk("h1", "lg", "Daha Fazla"),
+    mk("h1", "lg", "Profil"),
     secT("Görünüm"),
     temaSecici(),
+    secT("Yazılarım"),
+    grp(
+      lnk("📔 Günlüğüm", yaziSayilari().top + " yazı", () => openCat("d:gunluk")),
+      lnk("🗓️ Haftalık ve aylık değerlendirme", "Geçmiş değerlendirmelerin", () => openCat("d:hafta")),
+    ),
+    secT("Kur’an ve namaz"),
+    grp(
+      lnk("📖 Kur’an", "Oku, ara, hatim", () => goTab("quran")),
+      lnk("🕌 Namaz vakitleri ve kıble", "Vakitler, takvim", () => goTab("prayer")),
+    ),
     secT("Dua ve zikirler"),
     grp(
       lnk("📚 Dua ve zikir kütüphanesi", I.length + " zikir, dua ve âyet", () => goTab("lib")),

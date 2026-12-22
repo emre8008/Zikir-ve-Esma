@@ -27,20 +27,27 @@ export const ICONS = {
   quran:
     '<path d="M12 6.500C10 5 7 4.500 3.500 5v13.500c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500z"/><path d="M12 6.500V20"/>',
   prayer: '<path d="M4 20v-7a8 8 0 0 1 16 0v7z"/><path d="M12 5V2.500M9.500 20v-4a2.500 2.500 0 0 1 5 0v4"/>',
-  more: '<circle cx="5.500" cy="12" r="1.300" fill="currentColor"/><circle cx="12" cy="12" r="1.300" fill="currentColor"/><circle cx="18.500" cy="12" r="1.300" fill="currentColor"/>',
+  self: '<path d="M12 20S4 15 4 9.500A4.300 4.300 0 0 1 12 7.300 4.300 4.300 0 0 1 20 9.500C20 15 12 20 12 20z"/>',
+  think:
+    '<path d="M9.500 18.500h5M10.500 21h3"/><path d="M8.800 15.500C7.200 14.400 6 12.600 6 10.200a6 6 0 0 1 12 0c0 2.400-1.200 4.200-2.800 5.300z"/>',
+  more: '<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.8-4 3.800-6 7.500-6s6.700 2 7.500 6"/>',
 };
 export const TABS = [
   ["today", "Ana Sayfa"],
+  ["self", "Kendini Tanı"],
+  ["think", "Düşün"],
   ["lib", "Zikir"],
-  ["quran", "Kur’an"],
-  ["prayer", "Namaz"],
-  ["more", "Daha Fazla"],
+  ["more", "Profil"],
 ];
 /* Alt menüde düğmesi olmayan ekranlar ve ait oldukları sekme */
-export const PARENT = { count: "lib", stats: "more", set: "more" };
+export const PARENT = { count: "lib", quran: "lib", prayer: "lib", stats: "more", set: "more" };
 export const isPage = (k) => Object.hasOwn(PARENT, k) || TABS.some((t) => t[0] === k);
-export const tabTitle = (k) => (TABS.find((t) => t[0] === k) || ["", ""])[1];
-export const VER = "4.1.0-b8";
+const ALT = { quran: "Kur’an", prayer: "Namaz", count: "Sayaç", stats: "İstatistik", set: "Ayarlar" };
+export const tabTitle = (k) => ALT[k] || (TABS.find((t) => t[0] === k) || ["", ""])[1];
+/** Uygulamanın kalbi: logo, açılış ve başlıkta aynı çizim (public/icon.svg ile aynı yol) */
+export const KALP =
+  '<svg class="kalp" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 84C50 84 15 63 15 38.500 15 27 24 18.500 34 18.500 41 18.500 47 22.500 50 29 53 22.500 59 18.500 66 18.500 76 18.500 85 27 85 38.500 85 63 50 84 50 84z"/></svg>';
+export const VER = "5.0.0-b1";
 export let WEL = false,
   HID = 0;
 export let RES = true;
