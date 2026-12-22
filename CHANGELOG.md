@@ -1,4 +1,20 @@
 # Değişiklik Günlüğü
+## 5.0.0-b1 (yayınlanmadı)
+- Uygulamanın adı ve kimliği Kalp oldu: kalp simgesi, zümrüt ve altın renkler; Kâbe görseli kaldırıldı
+- Yeni menü: Ana Sayfa, Kendini Tanı, Düşün, Zikir, Profil. Kur'an ve Namaz, Zikir ekranının üstünde ve Profil'de
+- Kendini Tanı: 26 konu; açıklama, farklı bakışlar, örnekler, sorular, küçük adım, kişisel değerlendirme ve geçmişi
+- Günün sorusu (104 soru), 11 düşünce yazısı, 11 kaynaklı söz ve uygulamanın 25 kendi metni
+- Günlük: düşünce, değerlendirme, hedef, alışkanlık, başarı, ders, şükür, söz, gelecekteki kendine mektup
+- Haftalık ve aylık değerlendirme
+- Zikir seansları: farklı zikirleri sıraya dizme ve bırakılan yerden sürdürme
+- Açılış: kalp, besmele, günün düşüncesi ya da sorusu; dokununca geçer, ayarlardan kapatılır
+- Ana Sayfa bölümleri tek tek açılıp kapatılabilir; ilk görünüm sadeleşti
+- Yedek dosyası günlük yazılarını da taşır; eski yedekler açılır ve günlüğe dokunmaz
+- Takvim hatırlatmaları: günün sorusu, günlük ve haftalık değerlendirme
+- Yeni kullanıcıda görünüm krem; var olan kullanıcının teması değişmez
+- Düzeltme: Kur'an ya da Namaz'dan açılan sayfadayken menüde Zikir'e basınca sayfa kapanmıyordu
+- Düzeltme: uzun metin sayfaları klavyeyle kaydırılabiliyor
+
 ## 4.1.0-b8 (yayınlanmadı)
 - Ana Sayfa: hızlı erişim; saate ve kullanıma göre dört kısayol ya da kişinin kendi seçimi, gizlenebilir
 - Kur'an: âyetlere kişisel not (okuma defteri), notlarda arama ve paylaşma; hesap eşitlemesine gönderilmez

@@ -1,4 +1,30 @@
-# İlerleme (son güncelleme: 2026-12-21)
+# İlerleme (son güncelleme: 2026-12-22)
+## KALP 5.0.0 — dal: `feature/kalp-5.0.0`
+| # | Aşama | Durum |
+|---|---|---|
+| 1-3 | İnceleme, özellik ve veri çıkarımı, riskler | bitti |
+| 4 | Tasarım ve kalp kimliği | bitti |
+| 5 | Ana sayfa ve menü | bitti |
+| 6 | Kendini Tanı (26 konu) | bitti |
+| 7 | Günün sorusu, düşünce yazıları, günlük, değerlendirmeler | bitti |
+| 8 | Zikir seansları | bitti |
+| 9 | Kur'an, namaz, kıble denetimi | testler geçiyor; Arapça metin yok (lisanslı kaynak gerekir) |
+| 10 | Hatırlatmalar ve istatistik | bitti (hatırlatma telefon takvimiyle) |
+| 11 | Veri güvenliği ve PWA | bitti |
+| 12 | Testler | bilgisayarda bitti; gerçek telefonda yapılmadı |
+| 13 | Belgeler | bitti |
+| 14 | Yayın hazırlığı | `main`e birleştirme ve yayın için kullanıcı onayı bekleniyor |
+
+Yayında olan: 4.1.0-b6. Bu dal, yayınlanmamış 4.1.0-b7 ve b8'i de içerir.
+## Kaldığımız yer
+Kod ve belgeler tamam. Sıradaki: kullanıcının telefonda denemesi, bulunan sorunların düzeltilmesi, onayla `main`e birleştirme, sonra Actions > Yayınla.
+## "DEVAM ET" yazılınca
+Bu dosyayı oku → `git status` ve dalı denetle → PROJECT_TODO.md > KALP → işi sürdür.
+## Değişmeyen kurallar
+`main`e birleştirme, yayın, veri silme ve ücretli hizmet ayrı onay ister. Kaynağı doğrulanmayan söz, âyet, hadis eklenmez.
+
+---
+# 4.x kaydı
 ## Tamamlanan aşamalar
 - Aşama 1: inceleme, rapor, mimari.
 - Aşama 2: modüler yapı, menü, ana sayfa (kullanıcı onayladı; yerel commit `24f9cf1`).

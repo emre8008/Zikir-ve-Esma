@@ -1,4 +1,6 @@
 # Testler
+> 5.0.0 için güncel belge: [TEST_REPORT.md](TEST_REPORT.md). Bu dosya 4.x kaydı olarak duruyor.
+
 Çalıştırma: `npm test` (Playwright + Chromium gerekir)
 | Soru | Durum |
 |---|---|

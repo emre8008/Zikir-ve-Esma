@@ -25,3 +25,9 @@
 - 2026-12-22 Teknik: iki ayrı onay var (hesapta saklama, sayıları yöneticiyle paylaşma); geri alınınca veri silinir. Yönetici kayıt içeriğini göremez. İbadet işaretleri (`ib`) hesaba gönderilmez. Kurallar istemcide değil veritabanında uygulanır.
 - 2026-12-22 Kullanıcı: hesaplar ve yönetici paneli için "Şimdilik dursun para harcamayalım". Kullanıcı yeniden istemeden devam edilmez; ücretli hizmet açılmaz.
 - 2026-12-22 Kullanıcı üç geliştirme seçti: akıllı hızlı erişim, Kur'an kişisel okuma defteri, çoklu yer imi. Teknik: kısayol sırası saat ve açılış sayılarından cihazda hesaplanır (`S.hizN`); notlar (`S.kNot`) hesaba gönderilmez, sûrede "Benim notum" başlığıyla kitap metninden ayrılır, paylaşılan âyet metnine girmez.
+- 2026-12-22 Kullanıcı: uygulama KALP 5.0.0 olarak yeniden odaklanır (özet: PROJECT_MASTER_PLAN). K2'deki menü kararının yerini yeni menü alır.
+- 2026-12-22 Teknik: kayıt anahtarları (`zm2`), IndexedDB adı ve yedek kimliği `zikirmatik` kalır; değişirse eski kayıt ve yedekler açılmaz.
+- 2026-12-22 Teknik: günlük ayrı anahtarda (`zm2_defter`); durum nesnesine ve hesap eşitlemesine girmez. Yedeğe girer ve yedek ekranında bu söylenir.
+- 2026-12-22 Teknik: yazı içermeyen eski yedek "Yerine koy" ile yüklenince günlük silinmez.
+- 2026-12-22 Teknik: zikir seansı yeni bir kayıt türü değil, mevcut klasörlerin sıralı kullanımıdır; eski klasörler olduğu gibi seans olur.
+- 2026-12-22 Teknik: günün sorusu tarihten hesaplanır; 104 gün boyunca yinelenmez, internet gerekmez.
