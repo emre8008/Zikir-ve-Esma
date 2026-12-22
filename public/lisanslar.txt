@@ -27,5 +27,3 @@ SOFTWARE.
 
 2) Yer koordinatları: GeoNames (https://www.geonames.org), Creative Commons Atıf 4.0 (https://creativecommons.org/licenses/by/4.0/).
 Değişiklik: Türkiye il ve ilçeleri seçildi, koordinatlar yuvarlandı.
-
-3) Hadis metinleri: HadeethEnc.com, Türkçe tercüme, sürüm 1.71.0. Metinler değiştirilmemiştir.

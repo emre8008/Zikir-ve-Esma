@@ -18,3 +18,4 @@
 - 2026-12-22 Kullanıcı: "Devam et bana sormadan". Aşamalar ve geliştirme dalına commit/push için onay sorulmaz. `main`'e birleştirme ve yayın için onay kuralı sürer.
 - 2026-12-22 Teknik: ibadet işaretleri (`S.ib`) hesap eşitlemesinden çıkarılır; takip "kaçırılan" ya da seri hesaplamaz.
 - 2026-12-22 Teknik: içerik güvenlik ilkesi derlemede eklenir (`vite.config.js`). Uygulama başka bir ortama gömülecekse (ör. Claude içindeki hesap kaydı) ilke yeniden değerlendirilmeli.
+- 2026-12-22 Kullanıcı: yayın hadissiz sürecek. Kod ve veri depoda duruyor, yayın çıktısına girmiyor; hadis testleri ayrı `test-hadis` derlemesinde çalışır.

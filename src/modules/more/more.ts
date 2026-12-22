@@ -7,7 +7,7 @@ import { I } from "../../content/library.js";
 import { openCat } from "../library/library.js";
 import { ibadetSifirla } from "../worship/worship.ts";
 import { bugunHicri } from "../calendar/days.ts";
-import { HADISLER, hadisSifirla } from "../hadith/hadith.ts";
+import { HADISLER, HADIS_VAR, hadisSifirla } from "../hadith/hadith.ts";
 import { openSub, themeSheet, THN } from "../settings/settings.js";
 import { ACH } from "../zikir/progress.js";
 
@@ -58,13 +58,17 @@ export function renderMore(): void {
       lnk("⭐ Favoriler ve klasörler", favori + " favori", () => openCat("fav")),
       lnk("🛡️ Korunma duaları", "Kitaptaki özel bölüm", () => openCat("k:kor")),
     ),
-    secT("Hadis"),
-    grp(
-      lnk("📜 Hadisler", HADISLER.length + " sahih hadis, arama ve favoriler", () => {
-        hadisSifirla();
-        openCat("hadis");
-      }),
-    ),
+    ...(HADIS_VAR
+      ? [
+          secT("Hadis"),
+          grp(
+            lnk("📜 Hadisler", HADISLER.length + " sahih hadis, arama ve favoriler", () => {
+              hadisSifirla();
+              openCat("hadis");
+            }),
+          ),
+        ]
+      : []),
     secT("Takvim"),
     grp(lnk("🌙 Dini günler", bugunHicri() || "Kandiller, Ramazan ve bayramlar", () => openCat("gunler"))),
     secT("Takip"),

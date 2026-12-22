@@ -17,7 +17,9 @@ export interface Hadis {
   /** Arapça metinle karşılaştırılmış numaralar: "Buhârî 6405" */
   no: string[];
 }
-export const HADISLER: Hadis[] = V.hadisler;
+export const HADISLER = V.hadisler as Hadis[];
+/** Hadis bölümü bu derlemede var mı (vite.config.js > HADIS_ACIK) */
+export const HADIS_VAR = HADISLER.length > 0;
 const KONULAR: Record<string, string> = V.konular;
 export const HADIS_SURUM = V.surum;
 const KAYNAK = `${V.kaynak} · sürüm ${V.surum}`;

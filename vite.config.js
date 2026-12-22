@@ -2,6 +2,18 @@ import { defineConfig } from "vite";
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 
+// Hadis bölümü: HadeethEnc izni gelene kadar kapalı. true yapılınca bütün ekranlarıyla geri gelir.
+const HADIS_ACIK = false;
+/** Kapalıyken hadis metinleri çıktıya hiç girmez; arayüz boş listeyi görüp bölümü gizler. */
+function hadissiz() {
+  return {
+    name: "hadissiz",
+    enforce: "pre",
+    transform: (kod, id) =>
+      id.endsWith("/hadis.json") ? { code: JSON.stringify({ ...JSON.parse(kod), hadisler: [] }), map: null } : null,
+  };
+}
+
 // Çevrimdışı çalışma: tüm çıktı dosyalarını sw.js'e yazar. İçerik değişince sürüm de değişir.
 function serviceWorker() {
   return {
@@ -54,11 +66,16 @@ function guvenlikIlkesi() {
 
 export default defineConfig(({ mode }) => ({
   base: "./",
-  build: { outDir: mode === "test" ? "dist-test" : "dist", target: ["es2022", "safari16.4"], assetsInlineLimit: 0 },
+  build: {
+    outDir: mode.startsWith("test") ? "dist-" + mode : "dist",
+    target: ["es2022", "safari16.4"],
+    assetsInlineLimit: 0,
+  },
   plugins: [
+    !HADIS_ACIK && mode !== "test-hadis" && hadissiz(),
     serviceWorker(),
     guvenlikIlkesi(),
-    mode === "test" && {
+    mode.startsWith("test") && {
       name: "test-globals",
       transformIndexHtml: {
         order: "pre",

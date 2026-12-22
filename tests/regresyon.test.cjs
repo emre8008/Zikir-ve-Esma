@@ -13,14 +13,15 @@ before(async()=>{browser=await motor.launch()});
 after(async()=>{await browser.close()});
 
 // Her test kendi sunucusunu ve tarayıcı profilini kullanır.
-async function uygulama(fn,{seed=SEED,ctx={}}={}){
+async function uygulama(fn,{seed=SEED,ctx={},hadis=false}={}){
+  const kok=hadis?path.join(__dirname,'../dist-test-hadis'):ROOT;
   const st={kapali:false,hata:false,sw:null},errs=[];
   const srv=http.createServer((q,r)=>{
     if(st.kapali)return q.socket.destroy();
     const p=q.url.split('?')[0];
     if(p==='/onceki'){r.writeHead(200,{'content-type':'text/html'});return r.end('önceki')}
     if(st.hata){r.writeHead(503,{'content-type':'text/html'});return r.end('SUNUCU HATASI')}
-    const f=path.join(ROOT,p==='/'?'index.html':p);
+    const f=path.join(kok,p==='/'?'index.html':p);
     if(!fs.existsSync(f)){r.writeHead(404);return r.end()}
     r.writeHead(200,{'content-type':MIME[path.extname(f)]||'text/plain','cache-control':'no-store'});
     r.end(p==='/sw.js'&&st.sw?st.sw:fs.readFileSync(f));
@@ -256,10 +257,10 @@ T('hadisler: veri tam, arama, konu, favori, paylaşma metni; favori yedekte taş
   await p.fill('#catb input[type=search]','zzzz');await p.getByText('Sonuç bulunamadı').waitFor();await p.fill('#catb input[type=search]','');await p.getByRole('button',{name:'Günlük hayat',exact:true}).click();assert.equal(await p.locator('.hkart').count(),9);
   await p.getByRole('button',{name:'★ Favoriler'}).click();assert.equal(await p.locator('.hkart').count(),1);await p.getByRole('button',{name:'Arapça ve paylaş'}).click();assert.equal(await p.locator('.har[dir=rtl][lang=ar]').count(),1);await p.getByRole('button',{name:'Kapat'}).click();
   assert.deepEqual(await p.evaluate(()=>{const j=exportJSON();S.hFav={};importData(j,'replace');return[S.hFav,sanitize({hFav:{'5516':1,'<x>':1,'5475':0}}).hFav,mergeState({hFav:{a:1},ts:1},{hFav:{b:1},ts:2}).hFav]}),[{'5516':1},{'5516':1},{a:1,b:1}]);
-  await p.getByRole('button',{name:'Favorilerden çıkar'}).click();await p.getByText(/yıldızına dokunup/).waitFor();await p.goBack();await p.waitForTimeout(300);assert.equal(await p.evaluate(()=>CATV),null)});
+  await p.getByRole('button',{name:'Favorilerden çıkar'}).click();await p.getByText(/yıldızına dokunup/).waitFor();await p.goBack();await p.waitForTimeout(300);assert.equal(await p.evaluate(()=>CATV),null)},{hadis:true});
 
 T('hadis ekranı dar ekran ve büyük yazıda taşmaz',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.evaluate(()=>{S.uiz=130;S.fsMe=3;save();applyAll();goTab('more');openCat('hadis')});await p.waitForTimeout(500);
-  assert.equal(await p.evaluate(()=>{const e=document.querySelector('#catb');return e.scrollWidth>e.clientWidth}),false)},{ctx:{viewport:{width:320,height:568}}});
+  assert.equal(await p.evaluate(()=>{const e=document.querySelector('#catb');return e.scrollWidth>e.clientWidth}),false)},{hadis:true,ctx:{viewport:{width:320,height:568}}});
 
 T('namaz: şehir seçimi, altı vakit, kalan süre, 7 gün; yer yedeğe girmez, silinince gider',async({sayfa})=>{const p=await sayfa();await p.clock.install({time:new Date('2026-12-22T09:00:00Z')});await p.goto('/');await p.click('#tabbar button[data-k=prayer]');
   assert.equal(await p.locator('.vkart').count(),0);await p.getByRole('button',{name:'Şehir seç',exact:true}).click();assert.equal(await p.locator('.yliste .row').count(),81);
@@ -324,7 +325,7 @@ T('ana sayfa: sıradaki namaz, günün hadisi, ayardan gizleme; 30 günlük vaki
   await p.evaluate(()=>{closeCat();goTab('set');openSub('ibadet')});await p.getByRole('switch',{name:'Günün hadisi'}).click();await p.getByRole('switch',{name:'Sıradaki namaz'}).click();await p.evaluate(()=>{closeSub();goTab('today')});assert.equal(await p.locator('.ghadis').count(),0);assert.doesNotMatch(await p.textContent('#today'),/kaldı · İstanbul/);
   await p.evaluate(()=>{goTab('set');openSub('ibadet')});await p.getByRole('button',{name:'Kayıtlı yeri sil'}).click();assert.equal(await p.evaluate(()=>yerOku()),null);await p.getByRole('button',{name:/^Yer/}).click();await p.getByLabel('Şehir veya ilçe ara').fill('ankara');await p.locator('.yliste .row').first().click();await p.locator('#t-set, #p-sub').getByText('Ankara',{exact:true}).first().waitFor();
   await p.evaluate(()=>{closeSub();goTab('prayer')});await p.getByRole('button',{name:/30 günlük/}).click();assert.equal(await p.locator('.vhafta tr').count(),31);await p.getByRole('button',{name:'Kapat'}).click();
-  await p.evaluate(()=>{goTab('more');openCat('gunler')});await p.getByRole('button',{name:/Miraç Kandili/}).first().click();await p.getByRole('button',{name:'Paylaş'}).click();assert.equal(await p.evaluate(()=>__p),'Miraç Kandili\n4 Ocak 2027 Pazartesi · pazartesiyi salıya bağlayan gece\n26 Recep 1448')});
+  await p.evaluate(()=>{goTab('more');openCat('gunler')});await p.getByRole('button',{name:/Miraç Kandili/}).first().click();await p.getByRole('button',{name:'Paylaş'}).click();assert.equal(await p.evaluate(()=>__p),'Miraç Kandili\n4 Ocak 2027 Pazartesi · pazartesiyi salıya bağlayan gece\n26 Recep 1448')},{hadis:true});
 
 T('ibadet, ana sayfa ve ayar ekranları dar ekran ve büyük yazıda taşmaz',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.evaluate(()=>{yerYaz(yerSec(YERLER.find(k=>k[0]==='Kahramanmaraş')));S.uiz=130;S.fsMe=3;S.ibAc=true;S.ibSec={namaz:1,kuran:1,zikir:1,dua:1,oruc:1};save();applyAll();goTab('today')});const tas=s=>p.evaluate(s=>{const e=document.querySelector(s);return e.scrollWidth>e.clientWidth},s);
   await p.waitForTimeout(300);assert.equal(await tas('#today'),false);await p.evaluate(()=>{goTab('more');openCat('ibadet')});await p.waitForTimeout(400);assert.equal(await tas('#catb'),false);await p.evaluate(()=>{closeCat();goTab('set');openSub('ibadet')});await p.waitForTimeout(400);assert.equal(await p.evaluate(()=>[...document.querySelectorAll('.body,#subb,#p-sub *')].some(e=>e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).overflowX==='auto')),false)},{ctx:{viewport:{width:320,height:568}}});
@@ -346,6 +347,12 @@ T('istatistik: en aktif günler yeterli kayıtla görünür, Kur’an okuma doğ
   await p.evaluate(()=>{S.kIl={1:7,2:50};S.kGun={'2026-12-22':7,'2026-12-01':50,'2026-10-01':99};goTab('set');openSub('stats')});const t=await p.textContent('#p-sub, #subb').catch(()=>p.textContent('body'));assert.match(t,/57 \/ 6\.236 âyet/);assert.match(t,/Son 30 gün57 âyet/)});
 
 T('kutlama mesajı “Geri al” düğmesinin üstüne yazmaz',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.evaluate(()=>{window.__g=0;toastUndo('Silindi',()=>{__g=1});toastSonra('🏅 Rozet')});await p.waitForTimeout(600);await p.click('#toast .tundo');assert.equal(await p.evaluate(()=>__g),1);await p.locator('#toast',{hasText:'🏅 Rozet'}).waitFor()});
+
+T('hadis bölümü kapalıyken: metinler çıktıda yok, ekranlarda izi yok, eski favoriler korunur',async({sayfa})=>{
+  const V=require('../src/content/hadis.json').hadisler.map(h=>h.metin.slice(0,40)),J=fs.readdirSync(path.join(ROOT,'assets')).map(f=>fs.readFileSync(path.join(ROOT,'assets',f),'utf8')).join('');assert.equal(V.filter(m=>J.includes(m)).length,0);
+  const p=await sayfa();await p.goto('/');await p.locator('.gayet').waitFor();assert.equal(await p.locator('.ghadis').count(),0);
+  const t=await p.evaluate(()=>{S.hFav={'5516':1};save();const o=[];goTab('more');o.push($('more').textContent);goTab('set');for(const k of['ibadet','about','hist']){openSub(k);o.push(document.body.innerText)}closeSub();goTab('more');openCat('gunler');o.push(document.body.innerText);return o.join(' ')});assert.doesNotMatch(t,/Hadisler|Günün hadisi|HadeethEnc/);
+  await p.reload();assert.deepEqual(await p.evaluate(()=>S.hFav),{'5516':1})});
 
 T('konum: yalnızca düğmeyle istenir, yaklaşık saklanır; izin yoksa açıklar; pusula yoksa kapanır',async({sayfa})=>{const p=await sayfa();await p.addInitScript(()=>{const g=navigator.geolocation;window.__k=0;g.watchPosition=()=>{throw new Error('takip')};g.getCurrentPosition=(ok,hata)=>{window.__k++;window.__red?hata({code:1}):ok({coords:{latitude:39.92077,longitude:32.85411}})}});
   await p.goto('/');await p.click('#tabbar button[data-k=prayer]');assert.equal(await p.evaluate(()=>__k),0);await p.evaluate(()=>{window.__red=1});await p.getByRole('button',{name:'Konumumu bir kez kullan'}).click();await p.getByText(/Konum izni verilmedi/).waitFor();

@@ -315,7 +315,6 @@ export function showNews() {
       ["🌙", "Dini günler", "Hicrî tarih, kandiller, Ramazan ve bayramlar; kaç gün kaldığıyla."],
       ["🔔", "Vakit hatırlatması", "Namaz ekranından 30 günlük vakitleri telefonunun takvimine ekleyebilirsin."],
       ["🕌", "Namaz vakitleri ve kıble", "Şehrini seç: altı vakit, kalan süre ve kıble yönü. Yaklaşık hesaptır."],
-      ["📜", "Hadisler", "Daha Fazla’da 98 sahih hadis: eser ve numara, konular, arama, favoriler."],
       [
         "📖",
         "Kur’an okuma",

@@ -1,4 +1,7 @@
 # Değişiklik Günlüğü
+## 4.1.0-b4 (yayın adayı, yayınlanmadı)
+- Hadis bölümü izin gelene kadar kapalı; metinler yayın dosyalarına girmiyor (`vite.config.js` > `HADIS_ACIK`)
+
 ## 4.1.0-b3 (yayın adayı, yayınlanmadı)
 - Düzeltme: Safari'de titreşim kutusu klavye odağını almıyor
 - Düzeltme: kutlama mesajı ekrandaki "Geri al" düğmesinin üstüne yazmıyor

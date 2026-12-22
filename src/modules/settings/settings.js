@@ -3,7 +3,7 @@ import { yerSheet } from "../prayer/prayer.ts";
 import { enAktifGunler, gunOnce } from "../stats/summary.ts";
 import { bugunAyet, hatimToplam, yuzde } from "../quran/progress.ts";
 import { TOPLAM } from "../quran/text.ts";
-import { HADIS_SURUM } from "../hadith/hadith.ts";
+import { HADIS_SURUM, HADIS_VAR } from "../hadith/hadith.ts";
 import { takipAyari } from "../worship/worship.ts";
 import { kaynakOzeti } from "../library/source.ts";
 import { adOf } from "../../core/counts.js";
@@ -693,7 +693,7 @@ export const SUBS = {
         grp(
           srow("Sıradaki namaz", swc("evNamaz")),
           srow("Günün âyeti", swc("evAyet")),
-          srow("Günün hadisi", swc("evHadis")),
+          ...(HADIS_VAR ? [srow("Günün hadisi", swc("evHadis"))] : []),
         ),
         secT("Takip"),
         ...takipAyari(renderSub),
@@ -1041,18 +1041,16 @@ export const SUBS = {
     "Sürüm geçmişi",
     (h) => {
       const L = [
+          ["4.1.0-b4", "Yayın hazırlığı"],
           ["4.1.0-b3", "Safari’de klavye odağı; kutlama mesajı “Geri al” düğmesini kapatmıyor"],
           ["4.1.0-b2", "Günün âyeti; istatistiklerde en aktif günler ve Kur’an okuma"],
           ["4.1.0-b1", "Yayın adayı: Hakkında ekranında bütün kaynaklar ve lisanslar"],
           ["4.1.0-a11", "Erişilebilirlik (ekran okuyucu, klavye) ve güvenlik iyileştirmeleri"],
-          ["4.1.0-a10", "İsteğe bağlı ibadet takibi; Ana Sayfa’da sıradaki namaz ve günün hadisi; 30 günlük vakitler"],
+          ["4.1.0-a10", "İsteğe bağlı ibadet takibi; Ana Sayfa’da sıradaki namaz; 30 günlük vakitler"],
           ["4.1.0-a9", "Hicrî tarih ve Dini günler ekranı: kandiller, Ramazan, bayramlar; takvime ekleme"],
           ["4.1.0-a8", "Namaz vakitleri için 30 günlük takvim hatırlatması: vakit ve kaç dakika önce seçimi"],
           ["4.1.0-a7", "Namaz vakitleri (yaklaşık hesap), sıradaki vakte kalan süre, 7 günlük liste ve kıble yönü"],
-          [
-            "4.1.0-a6",
-            "Hadisler: eser ve numarasıyla 98 sahih hadis; arama, konular, favoriler ve paylaşma. Zikirlerdeki rivayetlere hadis kaynağı bilgisi",
-          ],
+          ["4.1.0-a6", "Zikirlerdeki rivayetlere hadis kaynağı bilgisi"],
           [
             "4.1.0-a5",
             "Kur’an okuma: 114 sûrenin okunuşu ve Ahmed Hulûsi’nin anlamı; arama, mushaf ve nüzûl sırası, kaldığın yerden devam, favori âyetler, hatim ve günlük hedef, gece okuma",
@@ -1145,7 +1143,9 @@ export const SUBS = {
         mk("div", "sec", "Kaynaklar"),
         grp(
           extLink("Zikir, dua ve Kur’an anlamı", "Ahmed Hulûsi · ahmedhulusi.org", "https://www.ahmedhulusi.org"),
-          extLink("Hadisler", "HadeethEnc.com · sürüm " + HADIS_SURUM, "https://hadeethenc.com/tr/home"),
+          ...(HADIS_VAR
+            ? [extLink("Hadisler", "HadeethEnc.com · sürüm " + HADIS_SURUM, "https://hadeethenc.com/tr/home")]
+            : []),
           extLink("Yer koordinatları", "GeoNames · CC BY 4.0", "https://www.geonames.org"),
           extLink("Vakit ve kıble hesabı", "Adhan kütüphanesi · lisanslar", "lisanslar.txt"),
         ),

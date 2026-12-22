@@ -12,7 +12,7 @@ import { bugunHicri, yaklasanGun } from "../calendar/days.ts";
 import { namazSatiri } from "../prayer/next.ts";
 import { bugunIbadet, ibadetSifirla } from "../worship/worship.ts";
 import { gununAyetiKarti } from "../quran/daily-verse.ts";
-import { gununHadisKarti } from "../hadith/hadith.ts";
+import { HADIS_VAR, gununHadisKarti } from "../hadith/hadith.ts";
 import { grp, lnk } from "../../ui/controls.js";
 import { openItem } from "../zikir/reader.js";
 
@@ -234,7 +234,7 @@ export function renderToday() {
   hero.append(hb);
   h.append(hero);
   if (S.evAyet) h.append(gununAyetiKarti());
-  if (S.evHadis) h.append(gununHadisKarti());
+  if (HADIS_VAR && S.evHadis) h.append(gununHadisKarti());
   const fazla = mk("button", "full", ACIK ? "Daha az göster" : "Daha fazla göster");
   fazla.setAttribute("aria-expanded", String(ACIK));
   fazla.onclick = () => {
