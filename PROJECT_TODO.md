@@ -45,3 +45,11 @@
 - [ ] Manyetik sapma katsayıları (`times.ts` sapma) 2029 sonunda yenilenmeli
 - [ ] Yer listesinde olmayan 18 ilçe (kaynakta koordinat yok; il merkezi ya da konum kullanılır)
 - [ ] Diyanet API başvurusu
+
+## Aşama 13: hesaplar ve yönetici paneli
+- [x] Veritabanı, erişim kuralları ve sızma denemeleri (`bash tests/sunucu.test.sh`, 32 denetim)
+- [ ] Kullanıcı kararı: yurt dışı aktarım (KVKK) ve e-posta hizmeti; Supabase projesinin açılması
+- [ ] Giriş, kayıt, onaylar, şifre yenileme, hesap silme ekranları; eşitleme (`cloud.js` yerine)
+- [ ] Aynı telefonda hesap değişince kayıtlar karışmamalı; girişsiz kullanım bugünkü gibi sürmeli
+- [ ] Yönetici paneli; güvenlik ilkesine (`connect-src`) yalnızca proje adresi eklenir
+- [ ] Gizlilik metni ve "hesap gerekmez" ifadelerinin güncellenmesi

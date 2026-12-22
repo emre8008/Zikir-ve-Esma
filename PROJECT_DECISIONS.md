@@ -21,3 +21,5 @@
 - 2026-12-22 Kullanıcı: yayın hadissiz sürecek. Kod ve veri depoda duruyor, yayın çıktısına girmiyor; hadis testleri ayrı `test-hadis` derlemesinde çalışır.
 - 2026-12-22 Ders: Pages kaynağı "Deploy from a branch" iken `main`e birleştirme siteyi derlenmemiş dosyalarla yayınladı ve site ~10 dakika açılmadı. Kaynak artık GitHub Actions; yayın yalnızca Yayınla akışıyla yapılır.
 - 2026-12-22 Teknik: Şifa ekranı kütüphane maddesi değil, Kur'an metninden âyet listesidir. Ölçüt: okunuşunda "şifa/yeşfî" geçen âyetlerin tamamı + 21:83-84. Okuma sayısı ve hastalık adı yazılmaz.
+- 2026-12-22 Kullanıcı: kişiye özel giriş ve yönetici paneli istiyor. Seçimleri: internet hesabı (Supabase), herkes kayıt olabilir, panelde kişilerin zikir sayıları (yalnızca onay verenlerin).
+- 2026-12-22 Teknik: iki ayrı onay var (hesapta saklama, sayıları yöneticiyle paylaşma); geri alınınca veri silinir. Yönetici kayıt içeriğini göremez. İbadet işaretleri (`ib`) hesaba gönderilmez. Kurallar istemcide değil veritabanında uygulanır.
