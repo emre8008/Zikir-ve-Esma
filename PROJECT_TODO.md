@@ -2,7 +2,7 @@
 ## Aşama 2 (onaylandı)
 - [x] Modüller, menü, ana sayfa, tema, panel odağı, simge, testler
 - [x] Aşama 12: geçiş denemesi, lisanslar, GitHub Actions dosyaları (GitHub'da henüz çalıştırılmadı)
-- [ ] YAYINDAN ÖNCE: Pages kaynağı "GitHub Actions" yapılmalı (README > Yayınlama)
+- [x] Pages kaynağı "GitHub Actions" yapılmalı (README > Yayınlama)
 ## Aşama 3 (onaylandı)
 - [x] Tarih ve saatli zikir kayıtları; dün ve yıl toplamları; hedef oranı; haftalık grafik
 - [x] Yedeği dosyadan yükleme; serbest sayaç (K7); günlük program
@@ -39,6 +39,7 @@
 - [ ] Dini günlere özel dua: kitapta dayanağı olan madde yok; kaynak bulunmadan eklenmez
 - [ ] Dil seçeneği: yalnızca Türkçe
 - [ ] Her yıl Diyanet listesi yayımlanınca dini günleri karşılaştırıp `hijri.ts` > `DOGRULANAN_YIL` artırılmalı
+- [x] Seçilebilir ve kişisel hatırlatmalar (`reminder-ics.ts`)
 - [ ] Takvim dosyasını gerçek iPhone ve Android'de denemek (ana ekrandan açılan uygulamada indirme dahil)
 - [ ] Pusulayı gerçek iPhone ve Android'de denemek
 - [ ] Manyetik sapma katsayıları (`times.ts` sapma) 2029 sonunda yenilenmeli

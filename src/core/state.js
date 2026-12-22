@@ -26,6 +26,14 @@ export let S = {
   uiz: 100,
   rAm: "07:30",
   rPm: "21:00",
+  /** Seçili hazır hatırlatıcılar ve saatleri (src/services/reminder-ics.ts)
+   * @type {Record<string, number>} */
+  hat: { sabah: 1, aksam: 1 },
+  /** @type {Record<string, string>} */
+  hatS: { ayet: "09:00", dua: "13:00", kuran: "20:00", hedef: "21:30", cuma: "10:00" },
+  /** Kişisel hatırlatmalar
+   * @type {{ id: string, ad: string, s: string, g: number }[]} */
+  hatO: [],
   notifAsked: false,
   sel: "b1",
   day: day(),

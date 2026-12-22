@@ -1,5 +1,9 @@
 # Değişiklik Günlüğü
-## 4.1.0-b4 (yayın adayı, yayınlanmadı)
+## 4.1.0-b5 (yayınlanmadı)
+- Hatırlatmalar tek tek seçilir: sabah, akşam, günün âyeti, dua, Kur'an, günlük hedef, Cuma; ayrıca kişisel hatırlatmalar
+- Düzeltme: zümrüt temada saat kutuları okunmuyordu
+
+## 4.1.0-b4 (yayınlandı: 2026-12-22)
 - Hadis bölümü izin gelene kadar kapalı; metinler yayın dosyalarına girmiyor (`vite.config.js` > `HADIS_ACIK`)
 
 ## 4.1.0-b3 (yayın adayı, yayınlanmadı)

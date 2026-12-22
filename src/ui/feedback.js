@@ -313,6 +313,7 @@ export function showNews() {
     [
       ["🤲", "İbadet takibi", "İsteğe bağlı: namaz, Kur’an, zikir, dua ve oruç. Daha Fazla’dan açabilirsin."],
       ["🌙", "Dini günler", "Hicrî tarih, kandiller, Ramazan ve bayramlar; kaç gün kaldığıyla."],
+      ["⏰", "Hatırlatmalar", "Ayarlar › Hatırlatma: günün âyeti, dua, Kur’an, Cuma ve kendi eklediklerin."],
       ["🔔", "Vakit hatırlatması", "Namaz ekranından 30 günlük vakitleri telefonunun takvimine ekleyebilirsin."],
       ["🕌", "Namaz vakitleri ve kıble", "Şehrini seç: altı vakit, kalan süre ve kıble yönü. Yaklaşık hesaptır."],
       [
