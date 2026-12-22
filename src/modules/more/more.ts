@@ -5,6 +5,7 @@ import { applyGlass, applyTheme } from "../../ui/theme.js";
 import { goTab } from "../../app/navigation.js";
 import { I } from "../../content/library.js";
 import { openCat } from "../library/library.js";
+import { ibadetSifirla } from "../worship/worship.ts";
 import { bugunHicri } from "../calendar/days.ts";
 import { HADISLER, hadisSifirla } from "../hadith/hadith.ts";
 import { openSub, themeSheet, THN } from "../settings/settings.js";
@@ -68,6 +69,10 @@ export function renderMore(): void {
     grp(lnk("🌙 Dini günler", bugunHicri() || "Kandiller, Ramazan ve bayramlar", () => openCat("gunler"))),
     secT("Takip"),
     grp(
+      lnk("🤲 İbadet takibi", S.ibAc ? "Bugün ve özet" : "İsteğe bağlı", () => {
+        ibadetSifirla();
+        openCat("ibadet");
+      }),
       lnk("📊 İstatistikler", "Günlük, haftalık ve toplam", () => goTab("stats")),
       lnk("🏅 Başarımlar", Object.keys(S.ach).length + " / " + ACH.length, () => openSub("ach", geri)),
     ),

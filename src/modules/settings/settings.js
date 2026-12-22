@@ -1,3 +1,6 @@
+import { yerOku, yerYaz } from "../../services/place.ts";
+import { yerSheet } from "../prayer/prayer.ts";
+import { takipAyari } from "../worship/worship.ts";
 import { kaynakOzeti } from "../library/source.ts";
 import { adOf } from "../../core/counts.js";
 import { gunSayfasi } from "../stats/day-detail.ts";
@@ -638,6 +641,37 @@ export const SUBS = {
       );
     },
   ],
+  ibadet: [
+    "Namaz ve ibadet",
+    (h) => {
+      const y = yerOku();
+      h.append(
+        secT("Konum ve vakitler"),
+        grp(
+          lnk("Yer", y ? y.ad : "Seçilmedi", () => yerSheet(renderSub)),
+          ...(y
+            ? [
+                act(
+                  "Kayıtlı yeri sil",
+                  () => {
+                    yerYaz(null);
+                    renderSub();
+                    toast("Yer silindi");
+                  },
+                  true,
+                ),
+              ]
+            : []),
+          srow("Vakit yöntemi", mk("span", "rsub", "Türkiye"), "Diyanet yönteminin yaklaşık hesabı"),
+        ),
+        foot("Yer yalnızca bu cihazda saklanır; yedeğe girmez."),
+        secT("Ana Sayfa"),
+        grp(srow("Sıradaki namaz", swc("evNamaz")), srow("Günün hadisi", swc("evHadis"))),
+        secT("Takip"),
+        ...takipAyari(renderSub),
+      );
+    },
+  ],
   gen: [
     "Genel",
     (h) => {
@@ -695,7 +729,9 @@ export const SUBS = {
           act("Yedekten geri yükle…", importDataSheet),
           act("Bugünü sıfırla…", resetToday, true),
         ),
-        foot("Düzenli yedek almanız önerilir. Geri yüklerken “Birleştir” mevcut sayılarınızı korur."),
+        foot(
+          "Düzenli yedek almanız önerilir. Geri yüklerken “Birleştir” mevcut sayılarınızı korur. Namaz yeri yedeğe girmez; yeniden seçmeniz gerekir.",
+        ),
         secT("Veri ve gizlilik"),
         grp(lnk("Verileriniz nasıl saklanır?", "Cihazda, gizlilik ve silme", () => openSub("privacy", "Veriler"))),
         secT("Tehlikeli bölge"),
@@ -742,6 +778,10 @@ export const SUBS = {
           [
             "Konum",
             "Yalnızca Namaz ekranında düğmeye bastığınızda bir kez istenir. Seçtiğiniz şehir ya da yaklaşık konum (1 km) bu cihazda saklanır; yedeğe ve hesap kaydına girmez.",
+          ],
+          [
+            "İbadet takibi",
+            "İsteğe bağlıdır ve kapalı gelir. İşaretler yalnızca bu cihazda ve kendi aldığınız yedekte bulunur; hesap kaydına gönderilmez.",
           ],
           ["Görseller", "Yüklediğiniz sembol görseli yalnızca sizde saklanır."],
           ["Silme", "Ayarlar > Veriler > Tüm verileri sil: cihazdaki tüm kayıtlar ve varsa hesap kaydı silinir."],
@@ -944,6 +984,7 @@ export const SUBS = {
     "Sürüm geçmişi",
     (h) => {
       const L = [
+          ["4.1.0-a10", "İsteğe bağlı ibadet takibi; Ana Sayfa’da sıradaki namaz ve günün hadisi; 30 günlük vakitler"],
           ["4.1.0-a9", "Hicrî tarih ve Dini günler ekranı: kandiller, Ramazan, bayramlar; takvime ekleme"],
           ["4.1.0-a8", "Namaz vakitleri için 30 günlük takvim hatırlatması: vakit ve kaç dakika önce seçimi"],
           ["4.1.0-a7", "Namaz vakitleri (yaklaşık hesap), sıradaki vakte kalan süre, 7 günlük liste ve kıble yönü"],
@@ -1095,6 +1136,7 @@ export function renderSet() {
     ],
     ["sound", "🔊", "Ses, titreşim ve efekt", () => TICKS[S.sTick][0] + " · " + ENDS[S.sEnd][0]],
     ["read", "📖", "Okuma ve yazı", () => FONTN[S.font] + " yazı tipi"],
+    ["ibadet", "🕌", "Namaz ve ibadet", () => (yerOku()?.ad || "Yer seçilmedi") + (S.ibAc ? " · takip açık" : "")],
     ["smart", "✨", "Akıllı özellikler", () => (S.smart ? "Açık" : "Kapalı")],
     ["gen", "⚙️", "Genel", () => "Günlük hedef " + S.goal],
     ["data", "💾", "Veriler", () => "Yedek ve sıfırlama"],

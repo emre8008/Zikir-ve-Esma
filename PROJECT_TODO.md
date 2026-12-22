@@ -30,6 +30,10 @@
 - [x] Aşama 7: vakit (yaklaşık hesap), yer seçimi, kıble
 - [x] Aşama 8: namaz vakitleri takvim hatırlatması (.ics)
 - [x] Aşama 9: hicrî tarih ve dini günler
+- [x] Aşama 10: ibadet takibi, namaz ayarları, kayıpsız yedek testi
+- [ ] Ana Sayfa'da günün âyeti: Kur'an metni (650 KB sıkıştırılmış) açılışta yüklenmeden yapılmalı
+- [ ] Dini günlere özel dua: kitapta dayanağı olan madde yok; kaynak bulunmadan eklenmez
+- [ ] Dil seçeneği: yalnızca Türkçe
 - [ ] Her yıl Diyanet listesi yayımlanınca dini günleri karşılaştırıp `hijri.ts` > `DOGRULANAN_YIL` artırılmalı
 - [ ] Takvim dosyasını gerçek iPhone ve Android'de denemek (ana ekrandan açılan uygulamada indirme dahil)
 - [ ] Pusulayı gerçek iPhone ve Android'de denemek

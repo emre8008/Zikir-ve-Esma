@@ -23,7 +23,8 @@ export function cloudSave() {
   }
   cbusy = true;
   try {
-    CLOUD.set({ d: JSON.stringify(S), ts: S.ts || Date.now() })
+    // İbadet işaretleri yalnızca cihazda ve kullanıcının kendi yedeğinde kalır
+    CLOUD.set({ d: JSON.stringify({ ...S, ib: undefined }), ts: S.ts || Date.now() })
       .then(() => {
         CSTAT = "ok";
       })

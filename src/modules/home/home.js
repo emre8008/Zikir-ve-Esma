@@ -9,6 +9,9 @@ import { asst, recommend, slotNow } from "../library/smart.js";
 import { progInfo, progMenu } from "../zikir/progress.js";
 import { isDone, openCat } from "../library/library.js";
 import { bugunHicri, yaklasanGun } from "../calendar/days.ts";
+import { namazSatiri } from "../prayer/next.ts";
+import { bugunIbadet, ibadetSifirla } from "../worship/worship.ts";
+import { gununHadisKarti } from "../hadith/hadith.ts";
 import { grp, lnk } from "../../ui/controls.js";
 import { openItem } from "../zikir/reader.js";
 
@@ -76,8 +79,18 @@ export function renderToday() {
         .join(" · "),
     ),
   );
+  const us = [];
+  if (S.evNamaz) us.push(namazSatiri());
+  if (S.ibAc)
+    us.push(
+      lnk("🤲 İbadet takibi", bugunIbadet(), () => {
+        ibadetSifirla();
+        openCat("ibadet");
+      }),
+    );
   const yg = yaklasanGun();
-  if (yg) h.append(grp(lnk("🌙 " + yg.ad, yg.ne, () => openCat("gunler"))));
+  if (yg) us.push(lnk("🌙 " + yg.ad, yg.ne, () => openCat("gunler")));
+  if (us.length) h.append(grp(...us));
   if (S.resume && RES && S.last && get(S.last.id)) {
     const x = get(S.last.id),
       n = S.today[x.id] || 0,
@@ -219,6 +232,7 @@ export function renderToday() {
     );
   hero.append(hb);
   h.append(hero);
+  if (S.evHadis) h.append(gununHadisKarti());
   const fazla = mk("button", "full", ACIK ? "Daha az göster" : "Daha fazla göster");
   fazla.setAttribute("aria-expanded", String(ACIK));
   fazla.onclick = () => {

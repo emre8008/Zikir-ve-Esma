@@ -4,7 +4,7 @@ import { mk } from "../../ui/dom.js";
 import { act, extLink, foot, grp } from "../../ui/controls.js";
 import { closeSheet, sheet } from "../../ui/sheet.js";
 import { toast } from "../../ui/feedback.js";
-import { nz } from "../library/library.js";
+import { nz, openCat } from "../library/library.js";
 
 export interface Hadis {
   id: string;
@@ -42,12 +42,13 @@ export const hadisMetni = (h: Hadis): string =>
 
 function kopyala(t: string): void {
   const olmadi = () => toast("Kopyalanamadı");
-  if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast("Hadis kopyalandı"), olmadi);
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast("Kopyalandı"), olmadi);
   else olmadi();
 }
-function paylas(h: Hadis): void {
-  if (navigator.share) navigator.share({ text: hadisMetni(h) }).catch(() => {});
-  else kopyala(hadisMetni(h));
+/** Paylaşma penceresi yoksa metni kopyalar */
+export function paylasMetin(t: string): void {
+  if (navigator.share) navigator.share({ text: t }).catch(() => {});
+  else kopyala(t);
 }
 function secenekler(h: Hadis): void {
   sheet(h.no[0], (a: HTMLElement) => {
@@ -65,7 +66,7 @@ function secenekler(h: Hadis): void {
         }),
         act("Paylaş", () => {
           closeSheet();
-          paylas(h);
+          paylasMetin(hadisMetni(h));
         }),
         extLink("Kaynak sayfası", "hadeethenc.com", adres(h)),
       ),
@@ -159,6 +160,25 @@ export function renderHadis(): void {
     grp(extLink("Metinlerin kaynağı", "hadeethenc.com", "https://hadeethenc.com/tr/home")),
   );
   h.scrollTop = st;
+}
+/** Gün boyunca aynı kalan, tam metni kısa bir hadis */
+export function gununHadisi(d: Date): Hadis {
+  const L = HADISLER.filter((h) => h.metin.length < 330);
+  return L[Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000) % L.length];
+}
+export function gununHadisKarti(): HTMLElement {
+  const h = gununHadisi(new Date()),
+    d = mk("article", "card ghadis"),
+    b = mk("button", "ano", "Hadislere git");
+  b.onclick = () => hadisGoster(h);
+  d.append(mk("div", "sec", "Günün hadisi"), mk("p", "kan", h.metin), mk("p", "rsub", `${numara(h)} · ${V.kaynak}`), b);
+  return d;
+}
+/** Hadisler ekranını yalnızca bu hadisle açar */
+export function hadisGoster(h: Hadis): void {
+  hadisSifirla();
+  ara = h.no[0];
+  openCat("hadis");
 }
 /** Bölüm yeniden açıldığında baştan başlar */
 export function hadisSifirla(): void {

@@ -3780,3 +3780,50 @@ h1.lg,
   margin-left: 10px;
   font-variant-numeric: tabular-nums;
 }
+
+/* ===== Aşama 10: İbadet takibi, Ana Sayfa kartları ===== */
+.ibnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: center;
+}
+.ibnav .ano {
+  margin: 0;
+  flex: none;
+  min-width: var(--tap);
+}
+.ibnav .ano:disabled {
+  opacity: 0.35;
+}
+.ibcip button {
+  min-height: var(--tap);
+  color: var(--ink);
+}
+.ibcip button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--tint);
+  font-weight: 600;
+}
+button.dgun {
+  text-align: left;
+  width: 100%;
+}
+.ghadis {
+  margin: 14px 0;
+}
+.ghadis .sec {
+  margin: 0 0 8px;
+  padding: 0;
+}
+.ghadis p {
+  margin: 0 0 8px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+#today > .cap {
+  padding-right: 60px;
+}
+#today > .group .rsub {
+  white-space: normal;
+}

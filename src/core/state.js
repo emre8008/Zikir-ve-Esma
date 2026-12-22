@@ -107,6 +107,15 @@ export let S = {
   /** Takvime eklenecek vakitler
    * @type {Record<string, number>} */
   vHat: { fajr: 1, dhuhr: 1, asr: 1, maghrib: 1, isha: 1 },
+  /** İbadet takibi: gün → işaret harfleri (src/core/worship.ts). Hesap eşitlemesine gönderilmez.
+   * @type {Record<string, string>} */
+  ib: {},
+  ibAc: false,
+  /** Takip edilenler
+   * @type {Record<string, number>} */
+  ibSec: { namaz: 1, kuran: 1, zikir: 1 },
+  evNamaz: true,
+  evHadis: true,
   /** Vakitten kaç dakika önce uyarılsın */
   vOnce: 10,
   /** @type {{ s: number, a: number, ts: number } | null} */

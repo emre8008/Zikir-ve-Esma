@@ -11,10 +11,13 @@ import type { Yer } from "../../services/times.ts";
 import { vakitHatirlat } from "./reminder.ts";
 import { kibleKarti, pusulaKapat } from "./qibla.ts";
 
+/** Yer seçilince çalışır; başka ekrandan açıldığında o ekranı yeniler */
+let sonra: ((y: Yer) => void) | null = null;
 function kaydet(y: Yer): void {
   if (!yerYaz(y)) toast("Seçim bu cihazda saklanamadı");
   closeSheet();
-  renderPrayer(y);
+  if (sonra) sonra(y);
+  else renderPrayer(y);
 }
 function konumDugmesi(sinif: string): HTMLElement {
   const b = mk("button", sinif, "Konumumu bir kez kullan") as HTMLButtonElement;
@@ -29,7 +32,8 @@ function konumDugmesi(sinif: string): HTMLElement {
   };
   return b;
 }
-export function yerSheet(): void {
+export function yerSheet(bitince: ((y: Yer) => void) | null = null): void {
+  sonra = bitince;
   sheet("Şehir veya ilçe seç", (a: HTMLElement) => {
     const i = mk("input") as HTMLInputElement,
       g = mk("div", "yliste");
@@ -64,8 +68,8 @@ export function yerSheet(): void {
     );
   });
 }
-function hafta(y: Yer): void {
-  sheet("7 günlük vakitler", (a: HTMLElement) => {
+function tablo(y: Yer, gun: number): void {
+  sheet(gun + " günlük vakitler", (a: HTMLElement) => {
     const t = mk("table", "vhafta"),
       bas = mk("tr");
     ["", "İms", "Gün", "Öğl", "İki", "Akş", "Yat"].forEach((x, i) => {
@@ -76,7 +80,7 @@ function hafta(y: Yer): void {
     });
     t.append(bas);
     const simdi = new Date();
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < gun; i++) {
       const L = vakitler(y, simdi, i);
       if (!L) continue;
       const r = mk("tr"),
@@ -90,7 +94,7 @@ function hafta(y: Yer): void {
     const kay = mk("div", "vkay");
     kay.tabIndex = 0;
     kay.setAttribute("role", "region");
-    kay.setAttribute("aria-label", "7 günlük vakit tablosu");
+    kay.setAttribute("aria-label", gun + " günlük vakit tablosu");
     kay.append(t);
     a.append(mk("p", "cap", y.ad), kay, foot("Yaklaşık hesaptır."), k);
   });
@@ -116,7 +120,7 @@ export function renderPrayer(secili?: Yer): void {
   h.append(mk("h1", "lg", "Namaz"));
   if (!y) {
     const b = mk("button", "btn vsec", "Şehir seç");
-    b.onclick = yerSheet;
+    b.onclick = () => yerSheet();
     h.append(
       mk(
         "div",
@@ -132,7 +136,7 @@ export function renderPrayer(secili?: Yer): void {
   const yer = mk("button", "btn vyer", "📍 " + y.ad),
     govde = mk("div");
   yer.setAttribute("aria-label", y.ad + ", yeri değiştir");
-  yer.onclick = yerSheet;
+  yer.onclick = () => yerSheet();
   h.append(yer, govde);
   let imza = "";
   const ciz = () => {
@@ -171,7 +175,8 @@ export function renderPrayer(secili?: Yer): void {
   h.append(
     mk("div", "vara"),
     grp(
-      lnk("📅 7 günlük vakitler", "", () => hafta(y)),
+      lnk("📅 7 günlük vakitler", "", () => tablo(y, 7)),
+      lnk("🗓️ 30 günlük vakitler", "", () => tablo(y, 30)),
       lnk("🔔 Vakitleri takvime ekle", "Seçtiğin vakitlerde telefonun uyarsın", () => vakitHatirlat(y)),
     ),
     foot(

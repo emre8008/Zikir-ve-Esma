@@ -1,4 +1,5 @@
 import { arsivSil, birlestir, temizKayitlar } from "./history.ts";
+import { isaretBirlestir, temizIsaret } from "./worship.ts";
 import { I } from "../content/library.js";
 import { DEF_S, KBAK, KEY, KMIR, KPREV, RECOVERED, S, _pt, assignNOSAVE, assignRECOVERED, day } from "./state.js";
 import { CLOUD, cloudT } from "../services/cloud.js";
@@ -160,7 +161,11 @@ export function sanitize(o) {
       case "af":
       case "hFav":
       case "vHat":
+      case "ibSec":
         out[k] = cFlag(v);
+        break;
+      case "ib":
+        out[k] = temizIsaret(v);
         break;
       case "kFav":
         out[k] = Object.fromEntries(
@@ -341,6 +346,7 @@ export function mergeState(L, R, rNew) {
   M.notes = Object.assign({}, A.notes, B.notes);
   M.kFav = Object.assign({}, A.kFav, B.kFav);
   M.hFav = Object.assign({}, A.hFav, B.hFav);
+  M.ib = isaretBirlestir(L.ib, R.ib);
   M.kGun = maxMap(L.kGun, R.kGun);
   M.kBit = [...new Set([...(A.kBit || []), ...(B.kBit || [])])].sort();
   M.kSon = ((A.kSon || {}).ts || 0) > ((B.kSon || {}).ts || 0) ? A.kSon : B.kSon || A.kSon || null;

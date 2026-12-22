@@ -11,6 +11,8 @@
 | Serbest sayaç, hafta/ay/yıl toplamları, günlük program | Geçti |
 | Dosyadan geri yükleme (bozuk dosya dahil) | Geçti |
 | Her maddede kaynak kaydı; hadis numarası ya da neden bulunmadığı görünür | Geçti |
+| Yedek: tüm alanları dolu kayıt ve arşiv boş uygulamaya kayıpsız döner | Geçti |
+| İbadet takibi, hesap kaydına gitmediği, Ana Sayfa kartları, dar ekran | Geçti |
 | Dini günler: 2027 listesi, gece adları, tahminî yıl, takvim dosyası, dar ekran | Geçti |
 | Takvim dosyası: içerik, RFC 5545 satırları, `icalendar` 120 kaydı hatasız okudu | Geçti (telefonda denenmedi) |
 | Vakit hesabı: 7 il, 375 gün, resmî takvimle fark en çok 2 dk | Geçti |

@@ -1,4 +1,10 @@
 # Değişiklik Günlüğü
+## 4.1.0-a10 (yayınlanmadı)
+- Yeni: isteğe bağlı ibadet takibi (kapalı gelir): namaz, Kur'an, zikir, dua, oruç; 7 ve 30 günlük özet
+- Yeni: Ana Sayfa'da sıradaki namaz ve günün hadisi (gizlenebilir), 30 günlük vakitler, dini günleri paylaşma
+- Ayarlar: "Namaz ve ibadet" bölümü; kayıtlı yeri silme
+- İbadet işaretleri hesap eşitlemesine gönderilmez
+
 ## 4.1.0-a9 (yayınlanmadı)
 - Yeni: hicrî tarih (Ana Sayfa), Dini günler ekranı, bir hafta kala Ana Sayfa'da kısa satır, dini günleri takvime ekleme
 
