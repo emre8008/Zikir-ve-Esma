@@ -1,0 +1,20 @@
+{
+  "name": "zikirmatik",
+  "private": true,
+  "version": "4.1.0-b4",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vite build --mode test && vite build --mode test-hadis && node --test tests/*.test.cjs"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  },
+  "dependencies": {
+    "adhan": "4.4.6"
+  }
+}

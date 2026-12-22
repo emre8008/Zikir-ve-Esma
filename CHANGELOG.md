@@ -1,0 +1,70 @@
+# Değişiklik Günlüğü
+## 4.1.0-b4 (yayın adayı, yayınlanmadı)
+- Hadis bölümü izin gelene kadar kapalı; metinler yayın dosyalarına girmiyor (`vite.config.js` > `HADIS_ACIK`)
+
+## 4.1.0-b3 (yayın adayı, yayınlanmadı)
+- Düzeltme: Safari'de titreşim kutusu klavye odağını almıyor
+- Düzeltme: kutlama mesajı ekrandaki "Geri al" düğmesinin üstüne yazmıyor
+- Testler Safari motorunda (WebKit) da çalışıyor
+
+## 4.1.0-b2 (yayın adayı, yayınlanmadı)
+- Ana Sayfa: günün âyeti (kitaptan 37 âyetlik seçki; Ayarlar'dan gizlenebilir)
+- İstatistikler: en aktif günler, Kur'an okuma ilerlemesi
+
+## 4.1.0-b1 (yayın adayı, yayınlanmadı)
+- Hakkında: bütün kaynaklar ve lisanslar
+- GitHub Actions: denetim (her push) ve elle başlatılan yayın
+- 4.0.0-a2 kullanıcısının verisiyle geçiş denendi: kayıpsız
+
+## 4.1.0-a11 (yayınlanmadı)
+- Güvenlik: içerik güvenlik ilkesi (yalnızca kendi kodu ve dosyaları), `no-referrer`
+- Erişilebilirlik: renk düğmelerine ad, serbest sayaçta klavye, sayaç düğmelerinde görünen yazıyla uyumlu adlar
+
+## 4.1.0-a10 (yayınlanmadı)
+- Yeni: isteğe bağlı ibadet takibi (kapalı gelir): namaz, Kur'an, zikir, dua, oruç; 7 ve 30 günlük özet
+- Yeni: Ana Sayfa'da sıradaki namaz ve günün hadisi (gizlenebilir), 30 günlük vakitler, dini günleri paylaşma
+- Ayarlar: "Namaz ve ibadet" bölümü; kayıtlı yeri silme
+- İbadet işaretleri hesap eşitlemesine gönderilmez
+
+## 4.1.0-a9 (yayınlanmadı)
+- Yeni: hicrî tarih (Ana Sayfa), Dini günler ekranı, bir hafta kala Ana Sayfa'da kısa satır, dini günleri takvime ekleme
+
+## 4.1.0-a8 (yayınlanmadı)
+- Yeni: namaz vakitleri için 30 günlük takvim dosyası; vakit ve 0/5/10/15/30 dakika önce seçimi, bitmeden yenileme hatırlatması
+
+## 4.1.0-a7 (yayınlanmadı)
+- Yeni: Namaz ekranı: altı vakit (yaklaşık hesap), kalan süre, 7 günlük liste, kıble açısı ve canlı pusula
+- Yer: 81 il ve 903 ilçe ya da bir kezlik konum; yalnızca cihazda saklanır
+- İlk çalışma zamanı bağımlılığı: `adhan` 4.4.6 (MIT)
+
+## 4.1.0-a6 (yayınlanmadı)
+- Yeni: Hadisler ekranı (Daha Fazla): 98 sahih hadis, Türkçe ve Arapça metin, eser ve numara, konular, arama, favori, kopyalama/paylaşma
+- Yeni: rivayet içeren 25 maddede hadis eseri ve numarası; bulunamayan, tartışmalı ya da hadis olmayan nakiller açıkça yazılır
+## 4.1.0-a5 (yayınlanmadı)
+- Düzeltildi: tespih namazı tarifinde fazladan yazılmış bir 10'luk tespih (rekât başına 75)
+- Düzeltildi: Fâtiha, Alak 1-5, Fetih 1-3 ve Felak-Nâs okunuşları kitaptaki yazıma çevrildi
+- Değişti: 251 maddenin kaynak kutusu, kitapla karşılaştırma sonucunu gösterir
+- Yeni: Kur'an okuma (okunuş ve anlam), sûre/âyet/kelime arama, mushaf ve nüzûl sırası, görünen metin ve gece okuma
+- Yeni: kaldığın yerden devam, favori âyetler, âyet kopyalama/paylaşma, hatim ilerlemesi, günlük âyet hedefi
+## 4.1.0-a4 (yayınlanmadı)
+- Yeni: vakte göre (sabah, akşam ve gece, namaz sonrası, günlük, cuma) ve konuya göre (huzur ve sıkıntı, peygamber duaları) bölümler
+## 4.1.0-a3 (yayınlanmadı)
+- Yeni: her maddede kaynak bilgisi ve varsa âyet numarası; doğrulanmamış rivayetler belirtilir
+- Yeni: paylaşılan metne kaynak satırı
+## 4.1.0-a2 (yayınlanmadı)
+- Yeni: saatli zikir geçmişi, gün ayrıntısı; dün, bu yıl ve hedef oranı; haftalık ve aylık grafik
+- Yeni: klasörden günlük program; yedeği dosyadan geri yükleme
+- Değişti: serbest sayaç istatistik, seri ve günlük hedefe girer; sıfırlamak geçmişi silmez
+- Değişti: yedek dosyası eski günlerin ayrıntısını da içerir
+## 4.1.0-a1 (yayınlanmadı)
+- Yeni: 5 sekmeli menü, sade ana sayfa, Açık/Koyu/Oto tema seçimi
+- Değişti: grafikler İstatistik'te, modlar Daha Fazla'da; kod modüllere ayrıldı
+- Düzeltildi: iki sekmede sıfırlama/silmenin geri gelmesi
+- Düzeltildi: hata sayfasının çevrimdışı önbelleğe yazılması; başka uygulamaların önbelleğinin silinmesi
+- Düzeltildi: arka plan süresinin zikir süresine eklenmesi
+- Düzeltildi: uygulama açıkken gece yarısı günün değişmemesi
+- Düzeltildi: elle girilen sayının süreç gününü işaretlememesi
+- Düzeltildi: geri tuşunun bazen uygulamadan çıkarması
+- Eklendi: anahtar ve kaydırıcılara ekran okuyucu adları; 18 regresyon testi
+## 4.0.0-a2
+Yayındaki mevcut sürüm.

@@ -1,0 +1,123 @@
+import { goTab } from "./navigation.js";
+import { $, ICONURI, S } from "../core/state.js";
+import { PARENT, TAB, VER, assignWEL } from "../ui/dom.js";
+import { toast, toastUndo } from "../ui/feedback.js";
+import { closeSheet } from "../ui/sheet.js";
+import { closeCat } from "../modules/library/library.js";
+import { closeSub } from "../modules/settings/settings.js";
+import { closeFocus, closeReader } from "../modules/zikir/reader.js";
+import { BUILD } from "./pwa.js";
+
+export function showWelcome(force) {
+  if (!S.welcome && !force) return;
+  assignWEL(true);
+  const w = $("welcome");
+  $("wlogo").src = S.sym === "custom" && S.symImg ? S.symImg : ICONURI;
+  w.classList.remove("out");
+  w.classList.add("on");
+  const b = $("wbar");
+  b.style.transition = "none";
+  b.style.width = "0";
+  void b.offsetWidth;
+  b.style.transition = "width 6s linear";
+  b.style.width = "100%";
+  clearTimeout(showWelcome.t);
+  showWelcome.t = setTimeout(closeWelcome, 6000);
+}
+export function closeWelcome() {
+  clearTimeout(showWelcome.t);
+  const w = $("welcome");
+  if (!w.classList.contains("on")) return;
+  w.classList.add("out");
+  setTimeout(() => {
+    w.classList.remove("on", "out");
+    assignWEL(false);
+  }, 450);
+}
+/* Geri tuşu ve Esc: açık katmanları üstten kapatır */
+export function topLayer() {
+  if ($("onb") && $("onb").classList.contains("on")) return "onb";
+  if ($("welcome").classList.contains("on")) return "welcome";
+  if ($("asheet").classList.contains("on")) return "sheet";
+  if ($("focus").classList.contains("on")) return "focus";
+  if ($("p-read").classList.contains("on")) return "read";
+  if ($("p-sub").classList.contains("on")) return "sub";
+  if ($("p-cat").classList.contains("on")) return "cat";
+  if (PARENT[TAB]) return "tab";
+  return null;
+}
+export function closeTop() {
+  const t = topLayer();
+  if (t === "welcome") closeWelcome();
+  else if (t === "sheet") closeSheet();
+  else if (t === "focus") closeFocus();
+  else if (t === "read") closeReader();
+  else if (t === "sub") closeSub();
+  else if (t === "cat") closeCat();
+  else if (t === "tab") goTab(PARENT[TAB]);
+  return t;
+}
+export function armBack() {
+  try {
+    history.pushState({ zk: 1 }, "");
+  } catch (e) {}
+}
+export async function checkUpdate() {
+  try {
+    if (BUILD === "single" || !("serviceWorker" in navigator)) {
+      toast("Bu sürüm otomatik güncellenir (Zikirmatik " + VER + ")");
+      return;
+    }
+    const r = await navigator.serviceWorker.getRegistration();
+    if (!r) {
+      toast("Çevrimdışı önbellek yok; sayfayı yenileyin");
+      return;
+    }
+    toast("Denetleniyor…");
+    await r.update();
+    setTimeout(() => {
+      if (r.waiting || r.installing) toastUndo("Yeni sürüm hazır.", () => location.reload(), "Yenile");
+      else toast("Güncel: Zikirmatik " + VER);
+    }, 1500);
+  } catch (e) {
+    toast("Güncelleme denetlenemedi (çevrimdışı olabilir)");
+  }
+}
+export function fitDock() {
+  const d = $("dock"),
+    b = $("rbody");
+  if (d && d.offsetHeight && b) b.style.paddingBottom = d.offsetHeight + 26 + "px";
+}
+
+export function initShell() {
+  $("welcome").addEventListener("click", closeWelcome);
+  window.addEventListener("error", () => {
+    if (!window.__eh) {
+      window.__eh = 1;
+      try {
+        toast("Küçük bir sorun oldu; verileriniz korunuyor");
+      } catch (e) {}
+    }
+  });
+  try {
+    history.replaceState({ zk: 0 }, "");
+    armBack();
+  } catch (e) {}
+  addEventListener("popstate", () => {
+    if (closeTop()) armBack();
+  });
+  /* Ana ekranda geri basıldıktan sonra yeniden katman açılırsa geri tuşu uygulamadan çıkmasın */
+  document.addEventListener(
+    "click",
+    () =>
+      setTimeout(() => {
+        if (topLayer() && !(history.state && history.state.zk === 1)) armBack();
+      }, 100),
+    true,
+  );
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeTop();
+  });
+  if (window.ResizeObserver) new ResizeObserver(fitDock).observe($("dock"));
+  addEventListener("resize", fitDock);
+}
