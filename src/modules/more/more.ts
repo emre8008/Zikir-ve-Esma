@@ -57,6 +57,7 @@ export function renderMore(): void {
       lnk("📚 Dua ve zikir kütüphanesi", I.length + " zikir, dua ve âyet", () => goTab("lib")),
       lnk("⭐ Favoriler ve klasörler", favori + " favori", () => openCat("fav")),
       lnk("🛡️ Korunma duaları", "Kitaptaki özel bölüm", () => openCat("k:kor")),
+      lnk("🌿 Şifa âyetleri", "Kur’an’dan, okunuş ve anlamıyla", () => openCat("sifa")),
     ),
     ...(HADIS_VAR
       ? [

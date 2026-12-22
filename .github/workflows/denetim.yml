@@ -25,5 +25,7 @@ jobs:
       - run: npm install --no-save playwright@1.63.0
       - run: npx playwright install --with-deps ${{ matrix.tarayici }}
       - run: npm run typecheck
+      - if: matrix.tarayici == 'chromium'
+        run: bash tests/sunucu.test.sh
       - run: npm test
       - run: npm run build
