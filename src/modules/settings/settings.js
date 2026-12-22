@@ -1042,6 +1042,7 @@ export const SUBS = {
     "Sürüm geçmişi",
     (h) => {
       const L = [
+          ["4.1.0-b7", "İlk açılışta şehir seçimi; alt menü daha okunaklı"],
           ["4.1.0-b6", "Şifa âyetleri"],
           ["4.1.0-b5", "Hatırlatmalar: günün âyeti, dua, Kur’an, günlük hedef, Cuma ve kendi hatırlatmaların"],
           ["4.1.0-b4", "Yayın hazırlığı"],

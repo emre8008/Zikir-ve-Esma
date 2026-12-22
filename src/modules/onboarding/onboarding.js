@@ -8,8 +8,10 @@ import { askNotif } from "../../services/reminders.js";
 import { remindSheet } from "../settings/reminders.ts";
 import { grp, segRow, srow, swc } from "../../ui/controls.js";
 import { THEMES } from "../settings/settings.js";
+import { yerOku } from "../../services/place.ts";
+import { yerSheet } from "../prayer/prayer.ts";
 
-/* --- İlk kullanım tanıtımı: kısa, atlanabilir, 4 adım --- */
+/* --- İlk kullanım tanıtımı: kısa, atlanabilir, 5 adım --- */
 export let ONB = 0;
 export function maybeOnboard() {
   if (WEL) {
@@ -37,12 +39,12 @@ export function onbRender() {
   o.innerHTML = "";
   const top = mk("div", "onbt"),
     dots = mk("div", "dots2");
-  for (let i = 0; i < 4; i++) dots.append(mk("i", i <= ONB ? "on" : ""));
+  for (let i = 0; i < 5; i++) dots.append(mk("i", i <= ONB ? "on" : ""));
   const skip = mk("button", "onbskip", "Atla");
   skip.onclick = onbClose;
   top.append(dots, skip);
   const body = mk("div", "onbb");
-  [onb0, onb1, onb2, onb3][ONB](body);
+  [onb0, onb1, onb2, onbYer, onb3][ONB](body);
   const nav = mk("div", "onbn");
   if (ONB > 0) {
     const b = mk("button", "btn ghost", "Geri");
@@ -52,9 +54,9 @@ export function onbRender() {
     };
     nav.append(b);
   }
-  const nx = mk("button", "btn", ONB < 3 ? "Devam" : "Bitir");
+  const nx = mk("button", "btn", ONB < 4 ? "Devam" : "Bitir");
   nx.onclick = () => {
-    if (ONB < 3) {
+    if (ONB < 4) {
       ONB++;
       onbRender();
     } else {
@@ -146,6 +148,21 @@ export function onb2(b) {
         applyTheme,
       ),
     ),
+  );
+}
+/* İsteğe bağlı: konum kendiliğinden istenmez, yalnızca pencere içindeki düğmeyle */
+export function onbYer(b) {
+  const y = yerOku(),
+    w = mk("div", "onbrow"),
+    sec = mk("button", y ? "btn ghost" : "btn", y ? "📍 " + y.ad + " · değiştir" : "Şehir seç");
+  sec.onclick = () => yerSheet(() => onbRender());
+  w.append(sec);
+  b.append(
+    mk("div", "onbi", "🕌"),
+    mk("h2", "", "Namaz vakitleri"),
+    mk("p", "onbp", "Şehrini seçersen vakitler ana sayfada, kıble Namaz sekmesinde görünür. İstersen şimdilik geç."),
+    w,
+    mk("p", "onbp small", "Seçimin yalnızca bu cihazda kalır."),
   );
 }
 export function onb3(b) {

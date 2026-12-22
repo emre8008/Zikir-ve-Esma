@@ -147,7 +147,7 @@ export function renderToday() {
   });
   c1.append(rw, st);
   h.append(c1);
-  const hizli = mk("button", "btn", "Hızlı sayaç");
+  const hizli = mk("button", "btn", "Serbest sayaç");
   hizli.style.cssText = "width:100%;margin:0 0 4px";
   hizli.onclick = () => goTab("count");
   h.append(hizli);

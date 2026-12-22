@@ -36,3 +36,8 @@
 
 Son koşu: 2026-12-21, Chromium, 34/34. Menü, ana sayfa, tema, panel odağı ve eski kayıt açılışı dahil.
 Görsel kontrol: 390 px (3 tema) ve 320 px + çok büyük yazı.
+
+## 4.1.0-b7 (2026-12-22)
+- 59 test (yeni: ilk kullanımda şehir adımı; vazgeçilen şehir penceresinden sonra konum düğmesi). İkincisi düzeltmesiz kodda kalıyor.
+- Alt menü yazı kontrastı on görünümde ölçüldü: en düşük 6,0:1 (beyaz ve siyah kart üstünde).
+- 4.0.0-a2'den geçişte sayılar, favoriler, notlar ve ayarlar aynı; çevrimdışı açılıyor.

@@ -124,7 +124,7 @@ T('Namaz sekmesi yer seçilmeden vakit göstermez, Kur’an sekmesi Arapça metn
 
 T('hızlı sayaç, favoriler ve açık/koyu tema',async({sayfa})=>{const p=await sayfa();await p.goto('/');
   await p.evaluate(()=>{S.fav.b2=1;save();refresh()});assert.equal(await p.locator('#today .mini').count(),1);
-  await p.getByRole('button',{name:'Hızlı sayaç'}).click();await p.click('#cbig');await p.click('#cbig');assert.equal(await p.evaluate(()=>S.free),2);
+  await p.getByRole('button',{name:'Serbest sayaç'}).click();await p.click('#cbig');await p.click('#cbig');assert.equal(await p.evaluate(()=>S.free),2);
   await p.click('#tabbar button[data-k=more]');await p.getByRole('button',{name:'Koyu',exact:true}).click();assert.equal(await p.evaluate(()=>document.documentElement.dataset.theme),'dark');
   await p.reload();assert.equal(await p.evaluate(()=>S.theme),'dark')});
 
@@ -380,4 +380,26 @@ T('namaz ekranı dar ekran ve büyük yazıda taşmaz',async({sayfa})=>{const p=
 T('uzun âyetler dar ekran ve büyük yazıda taşmaz',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.evaluate(async()=>{await kuranYukle();S.uiz=130;S.fsTr=3;S.fsMe=3;save();applyAll();goTab('quran')});
   const tasma=()=>p.evaluate(()=>['#quran','#catb'].map(q=>{const e=document.querySelector(q);return e.scrollWidth>e.clientWidth}));
   for(const n of[2,20,73,114]){await p.evaluate(n=>sureAc(n),n);await p.waitForTimeout(500);assert.deepEqual(await tasma(),[false,false],'sûre '+n)}},{ctx:{viewport:{width:320,height:568}}});
+
+T('ilk kullanım: şehir adımı isteğe bağlı, konumu kendiliğinden istemez, seçim ana sayfada görünür',async({sayfa})=>{const p=await sayfa();
+  await p.addInitScript(()=>{window.__k=0;navigator.geolocation.getCurrentPosition=ok=>{window.__k++;ok({coords:{latitude:39.92077,longitude:32.85411}})}});
+  await p.goto('/');const o=p.locator('#onb'),ileri=()=>o.getByRole('button',{name:'Devam',exact:true}).click();await o.waitFor();
+  for(let i=0;i<3;i++)await ileri();
+  await o.getByRole('heading',{name:'Namaz vakitleri'}).waitFor();
+  await o.getByRole('button',{name:'Şehir seç'}).click();await p.locator('#asheet').getByRole('button',{name:'Kapat'}).click();
+  await ileri();await o.getByRole('heading',{name:'Hatırlatma'}).waitFor();await o.getByRole('button',{name:'Geri'}).click();
+  await o.getByRole('button',{name:'Şehir seç'}).click();await p.fill('#asheet input','Alanya');await p.locator('#asheet').getByRole('button',{name:/Alanya/}).click();
+  await o.getByRole('button',{name:/Alanya.*değiştir/}).waitFor();
+  await ileri();await o.getByRole('button',{name:'Bitir'}).click();await o.waitFor({state:'hidden'});
+  assert.match(await p.textContent('#today'),/\d\d:\d\d/);assert.equal(await p.evaluate(()=>window.__k),0)},
+  {seed:{zm2:JSON.stringify({setupDone:false,welcome:false,themeV:2,ts:1})}});
+
+T('şehir penceresinden vazgeçilince Namaz sekmesindeki konum düğmesi yine çalışır',async({sayfa})=>{const p=await sayfa();
+  await p.addInitScript(()=>{navigator.geolocation.getCurrentPosition=ok=>ok({coords:{latitude:39.92077,longitude:32.85411}})});
+  await p.goto('/');const o=p.locator('#onb');await o.waitFor();for(let i=0;i<3;i++)await o.getByRole('button',{name:'Devam',exact:true}).click();
+  await o.getByRole('button',{name:'Şehir seç'}).click();await p.locator('#asheet').getByRole('button',{name:'Kapat'}).click();
+  await o.getByRole('button',{name:'Atla'}).click();await o.waitFor({state:'hidden'});
+  await p.click('#tabbar button[data-k=prayer]');await p.locator('#prayer').getByRole('button',{name:'Konumumu bir kez kullan'}).click();
+  await p.locator('#prayer .vkal').first().waitFor({timeout:5000})},
+  {seed:{zm2:JSON.stringify({setupDone:false,welcome:false,themeV:2,ts:1})}});
 });

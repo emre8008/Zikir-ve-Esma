@@ -114,6 +114,7 @@ function baglantilar(): HTMLElement[] {
 export function renderPrayer(secili?: Yer): void {
   const h = $("prayer") as HTMLElement,
     y = secili || yerOku();
+  sonra = null; // vazgeçilen eski seçim penceresinin geri çağrısı kalmasın
   clearInterval(saatci);
   pusulaKapat();
   h.innerHTML = "";

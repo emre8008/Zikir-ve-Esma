@@ -2633,7 +2633,7 @@ textarea:focus-visible {
   --ca: calc(0.05 + var(--ga) * 0.45);
 }
 [data-theme="emerald"] #tabbar {
-  background: color-mix(in srgb, var(--pb, #04251f) 66%, transparent);
+  background: color-mix(in srgb, var(--pb, #04251f) 90%, transparent);
 }
 .cc {
   background:
@@ -3888,4 +3888,42 @@ button.dgun {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+#prayer h1 + .bilgi {
+  margin-top: var(--s12);
+}
+
+/* ===== 4.1.0-b7: okunurluk =====
+   Alt menü her temada, arkasından hangi kart geçerse geçsin okunur; cam ayarı yalnızca kalan payı değiştirir */
+#tabbar {
+  background: rgba(var(--gc), max(var(--ga), 0.92));
+}
+#tabbar button:not(.on) {
+  color: color-mix(in srgb, var(--mute) 60%, var(--ink));
+}
+/* Açık vurgu renkli koyu temalarda günün zikri kartı koyu yazılı */
+[data-theme="gece"] .hero,
+[data-theme="nakis"] .hero,
+[data-theme="dark"] .hero,
+[data-theme="amoled"] .hero {
+  background: linear-gradient(150deg, color-mix(in srgb, var(--tint) 72%, #fff), var(--tint));
+  color: var(--ontint);
+}
+[data-theme="gece"] .hero .btn,
+[data-theme="nakis"] .hero .btn,
+[data-theme="dark"] .hero .btn,
+[data-theme="amoled"] .hero .btn {
+  background: var(--ontint);
+  color: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .hero {
+    background: linear-gradient(150deg, color-mix(in srgb, var(--tint) 72%, #fff), var(--tint));
+    color: var(--ontint);
+  }
+  :root:not([data-theme]) .hero .btn {
+    background: var(--ontint);
+    color: #fff;
+  }
 }

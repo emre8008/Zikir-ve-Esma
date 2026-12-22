@@ -1,4 +1,11 @@
 # Değişiklik Günlüğü
+## 4.1.0-b7 (yayınlanmadı)
+- İlk kullanım tanıtımına isteğe bağlı şehir seçimi eklendi
+- Alt menü bütün temalarda kartların üzerinde de okunuyor
+- Koyu temalarda günün zikri kartının yazısı koyulaştırıldı (altın zemin üzerinde beyaz yazı okunmuyordu)
+- Ana sayfadaki "Hızlı sayaç" artık her yerdeki gibi "Serbest sayaç"
+- Düzeltme: şehir penceresinden vazgeçildikten sonra Namaz sekmesinde konum kullanılınca ekran yenilenmeyebiliyordu
+
 ## 4.1.0-b6 (yayınlandı: 2026-12-22)
 - Şifa âyetleri ekranı: "şifa" geçen bütün âyetler ve iki peygamber niyazı; sayı ve fazilet eklenmedi
 - Hesaplar için veritabanı ve erişim kuralları (`sunucu/kurulum.sql`); uygulamaya henüz bağlı değil
