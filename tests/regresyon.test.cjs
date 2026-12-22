@@ -402,4 +402,7 @@ T('şehir penceresinden vazgeçilince Namaz sekmesindeki konum düğmesi yine ç
   await p.click('#tabbar button[data-k=prayer]');await p.locator('#prayer').getByRole('button',{name:'Konumumu bir kez kullan'}).click();
   await p.locator('#prayer .vkal').first().waitFor({timeout:5000})},
   {seed:{zm2:JSON.stringify({setupDone:false,welcome:false,themeV:2,ts:1})}});
+
+T('ayar alt ekranlarında açıklamalar yarıda kesilmez, yatay taşma olmaz',async({sayfa})=>{const p=await sayfa();await p.goto('/');
+  assert.deepEqual(await p.evaluate(()=>{goTab('set');const k=[];for(const s of Object.keys(SUBS)){openSub(s);const h=document.getElementById('subb');if(h.scrollWidth>h.clientWidth)k.push(s+' taşma');h.querySelectorAll('.rsub').forEach(e=>{if(e.scrollWidth>e.clientWidth+1)k.push(s+': '+e.textContent.slice(0,40))})}return k}),[])},{ctx:{viewport:{width:320,height:568}}});
 });

@@ -2121,7 +2121,7 @@ body {
   box-shadow: var(--spec);
   transition: transform var(--dur-2);
 }
-.bdg.lock {
+.bdg.lock .bi {
   opacity: 0.45;
   filter: grayscale(1);
 }
@@ -3890,7 +3890,9 @@ button.dgun {
   gap: 8px;
 }
 
-#prayer h1 + .bilgi {
+h1.lg + .bilgi,
+h1.lg + .vyer,
+h1.lg + .group {
   margin-top: var(--s12);
 }
 
@@ -3926,4 +3928,11 @@ button.dgun {
     background: var(--ontint);
     color: #fff;
   }
+}
+/* Ayar alt ekranlarında açıklamalar yarıda kesilmez, gruplar birbirine yapışmaz */
+#subb .rsub {
+  white-space: normal;
+}
+#subb .group + .group {
+  margin-top: var(--s12);
 }

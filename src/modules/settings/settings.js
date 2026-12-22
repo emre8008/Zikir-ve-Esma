@@ -806,7 +806,7 @@ export const SUBS = {
           ],
           [
             "Konum",
-            "Yalnızca Namaz ekranında düğmeye bastığınızda bir kez istenir. Seçtiğiniz şehir ya da yaklaşık konum (1 km) bu cihazda saklanır; yedeğe ve hesap kaydına girmez.",
+            "Yalnızca “Konumumu bir kez kullan” düğmesine bastığınızda istenir. Seçtiğiniz şehir ya da yaklaşık konum (1 km) bu cihazda saklanır; yedeğe ve hesap kaydına girmez.",
           ],
           [
             "İbadet takibi",

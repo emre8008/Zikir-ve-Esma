@@ -4,6 +4,7 @@
 - Alt menü bütün temalarda kartların üzerinde de okunuyor
 - Koyu temalarda günün zikri kartının yazısı koyulaştırıldı (altın zemin üzerinde beyaz yazı okunmuyordu)
 - Ana sayfadaki "Hızlı sayaç" artık her yerdeki gibi "Serbest sayaç"
+- Kilitli başarımların yazısı okunur; Hakkında metinleri yarıda kesilmiyor
 - Düzeltme: şehir penceresinden vazgeçildikten sonra Namaz sekmesinde konum kullanılınca ekran yenilenmeyebiliyordu
 
 ## 4.1.0-b6 (yayınlandı: 2026-12-22)
