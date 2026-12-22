@@ -1,4 +1,10 @@
 # Yapılacaklar
+## KALP 5.0.0
+- [x] Kimlik, menü, ana sayfa, Kendini Tanı, Düşün, günlük, değerlendirmeler, seanslar, yedek, testler, belgeler
+- [ ] Gerçek telefonda deneme: kurulum, simge, yazma, yedek, takvim hatırlatması
+- [ ] Kullanıcı onayıyla `main`e birleştirme ve yayın
+- [ ] Doğrulanabilen yeni sözler (Hacı Bektaş ve Mevlânâ'ya atfedilen iki söz kaynağı bulunamadığı için eklenmedi)
+- [ ] Günlük için isteğe bağlı kilit (tarayıcıda gerçek koruma şifreleme ister; şifre unutulursa yazılar açılamaz, önce kullanıcı kararı)
 ## Aşama 2 (onaylandı)
 - [x] Modüller, menü, ana sayfa, tema, panel odağı, simge, testler
 - [x] Aşama 12: geçiş denemesi, lisanslar, GitHub Actions dosyaları (GitHub'da henüz çalıştırılmadı)

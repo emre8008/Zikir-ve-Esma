@@ -21,11 +21,11 @@ export const ENUM = {
   gstyle: ["clear", "tint"],
   lh: ["1.35", "1.55", "1.8"],
   fxEnd: ["glow", "confetti", "off"],
-  start: ["today", "lib", "quran", "prayer", "more", "count", "stats", "fav", "last"],
+  start: ["today", "self", "think", "lib", "quran", "prayer", "more", "count", "stats", "fav", "last"],
   sym: ["none", "hu", "custom"],
   font: ["serif", "sans", "georgia"],
   tab: ["today", "lib", "count", "stats", "fav", "set"],
-  lastTab: ["today", "lib", "quran", "prayer", "more", "count", "stats", "fav", "set"],
+  lastTab: ["today", "self", "think", "lib", "quran", "prayer", "more", "count", "stats", "fav", "set"],
   libview: ["grid", "list"],
   kSira: ["mushaf", "nuzul"],
   kGor: ["ikisi", "okunus", "anlam"],
@@ -57,6 +57,7 @@ export const DATE_RE = /^\d{4}-\d{2}-\d{2}$/,
   ID_RE = /^[\w.-]{1,40}$/,
   AYET_RE = /^\d{1,3}:\d{1,3}$/,
   BAD = (k) => k === "__proto__" || k === "constructor" || k === "prototype";
+const ayetMi = (s, a) => AYET_RE.test(s + ":" + a) && +s >= 1 && +s <= 114 && +a >= 1 && +a <= 286;
 export const sStr = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
 export const sNum = (v, a, b, d) => {
   v = +v;
@@ -170,6 +171,7 @@ export function sanitize(o) {
       case "fav":
       case "af":
       case "hFav":
+      case "dFav":
       case "vHat":
       case "hat":
       case "ibSec":
@@ -184,6 +186,36 @@ export function sanitize(o) {
             .filter((x) => AYET_RE.test(x) && v[x])
             .map((x) => [x, 1]),
         );
+        break;
+      case "seans":
+        out[k] =
+          isObj(v) && ID_RE.test(v.f || "") && ID_RE.test(v.i || "") && DATE_RE.test(v.g || "")
+            ? { f: v.f, i: v.i, g: v.g }
+            : null;
+        break;
+      case "hizS":
+        out[k] = [...new Set(Array.isArray(v) ? v : [])]
+          .filter((x) => typeof x === "string" && /^[a-z]{1,10}(:[a-z]{1,12})?$/.test(x))
+          .slice(0, 4);
+        break;
+      case "hizN":
+        out[k] = Object.fromEntries(
+          Object.entries(cMap(v, 400, 1000)).filter(([x]) => /^(sabah|gunduz|aksam|gece)\|/.test(x)),
+        );
+        break;
+      case "kNot":
+        out[k] = Object.fromEntries(
+          Object.entries(isObj(v) ? v : {})
+            .filter(([x, n]) => ayetMi(...x.split(":")) && isObj(n) && sStr(n.t, 1000).trim())
+            .slice(0, 1000)
+            .map(([x, n]) => [x, { t: sStr(n.t, 1000), ts: sNum(n.ts, 0, 4e12, 0) }]),
+        );
+        break;
+      case "kYer":
+        out[k] = (Array.isArray(v) ? v : [])
+          .filter((y) => isObj(y) && /^y[0-9a-z]{1,20}$/.test(y.id) && sStr(y.ad, 40).trim() && ayetMi(y.s, y.a))
+          .slice(0, 50)
+          .map((y) => ({ id: y.id, ad: sStr(y.ad, 40), s: +y.s, a: +y.a, ts: sNum(y.ts, 0, 4e12, 0) }));
         break;
       case "kIl":
         out[k] = Object.fromEntries(
@@ -356,7 +388,13 @@ export function mergeState(L, R, rNew) {
   M.fav = Object.assign({}, A.fav, B.fav);
   M.notes = Object.assign({}, A.notes, B.notes);
   M.kFav = Object.assign({}, A.kFav, B.kFav);
+  M.dFav = Object.assign({}, A.dFav, B.dFav);
   M.hFav = Object.assign({}, A.hFav, B.hFav);
+  // Aynı âyetin notu ya da aynı yer imi iki yerde değiştiyse son yazılan kalır
+  M.kNot = Object.assign({}, A.kNot);
+  for (const [k, n] of Object.entries(B.kNot || {})) if (!M.kNot[k] || n.ts >= M.kNot[k].ts) M.kNot[k] = n;
+  M.kYer = unionBy(A.kYer, B.kYer, (o, x) => (x.ts >= o.ts ? x : o));
+  M.hizN = maxMap(L.hizN, R.hizN);
   M.ib = isaretBirlestir(L.ib, R.ib);
   M.kGun = maxMap(L.kGun, R.kGun);
   M.kBit = [...new Set([...(A.kBit || []), ...(B.kBit || [])])].sort();

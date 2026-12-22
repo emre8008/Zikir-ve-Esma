@@ -1,8 +1,8 @@
 import { programKartlari } from "../zikir/daily-plan.ts";
 import { I } from "../../content/library.js";
-import { $, ICONURI, S, day, dk } from "../../core/state.js";
+import { $, S, day, dk } from "../../core/state.js";
 import { get, target, todayTotal } from "../../core/counts.js";
-import { NL, RES, RING, assignRES, first, mk, setRing } from "../../ui/dom.js";
+import { KALP, NL, RES, RING, assignRES, first, mk, setRing } from "../../ui/dom.js";
 import { goTab } from "../../app/navigation.js";
 import { itemRow, streak } from "../../ui/item-list.js";
 import { asst, recommend, slotNow } from "../library/smart.js";
@@ -15,6 +15,8 @@ import { gununAyetiKarti } from "../quran/daily-verse.ts";
 import { HADIS_VAR, gununHadisKarti } from "../hadith/hadith.ts";
 import { grp, lnk } from "../../ui/controls.js";
 import { openItem } from "../zikir/reader.js";
+import { dusunceKarti, kisiselSatirlar, soruKarti } from "../self/daily.ts";
+import { hizliErisim } from "./shortcuts.ts";
 
 function miniler(L) {
   const hs = mk("div", "hs");
@@ -65,13 +67,11 @@ let ACIK = false;
 export function renderToday() {
   const h = $("today");
   h.innerHTML = "";
-  const lg = document.createElement("img");
-  lg.src = ICONURI;
-  lg.className = "logo";
-  lg.alt = "";
-  h.append(lg);
+  const bas = mk("div", "evbas");
+  bas.innerHTML = KALP;
+  bas.append(mk("h1", "lg", "Kalp"));
   h.append(
-    mk("h1", "lg", "Ana Sayfa"),
+    bas,
     mk(
       "p",
       "cap",
@@ -80,6 +80,8 @@ export function renderToday() {
         .join(" · "),
     ),
   );
+  if (S.evSoru) h.append(soruKarti());
+  if (S.evDus) h.append(dusunceKarti());
   const us = [];
   if (S.evNamaz) us.push(namazSatiri());
   if (S.ibAc)
@@ -130,27 +132,35 @@ export function renderToday() {
       const T = target(x);
       return T && (S.today[x.id] || 0) >= T;
     }).length;
-  const c1 = mk("div", "card today");
-  const rw = mk("div", "ringw" + (tot >= S.goal ? " done" : ""));
-  rw.innerHTML = RING + '<div class="big">' + tot.toLocaleString(NL()) + "</div>";
-  setRing(rw, tot / S.goal);
-  const st = mk("div", "stats");
-  [
-    [S.goal.toLocaleString(NL()), "günlük hedef"],
-    [done, "tamamlanan"],
-    [streak(), "günlük seri"],
-    [Object.keys(S.today).filter((k) => S.today[k] > 0).length, "farklı zikir"],
-  ].forEach(([a, b]) => {
-    const d = mk("div");
-    d.append(mk("b", "", a), mk("span", "", b));
-    st.append(d);
-  });
-  c1.append(rw, st);
-  h.append(c1);
-  const hizli = mk("button", "btn", "Hızlı sayaç");
-  hizli.style.cssText = "width:100%;margin:0 0 4px";
-  hizli.onclick = () => goTab("count");
-  h.append(hizli);
+  if (S.evZikir) {
+    const c1 = mk("div", "card today");
+    const rw = mk("div", "ringw" + (tot >= S.goal ? " done" : ""));
+    rw.innerHTML = RING + '<div class="big">' + tot.toLocaleString(NL()) + "</div>";
+    setRing(rw, tot / S.goal);
+    const st = mk("div", "stats");
+    [
+      [S.goal.toLocaleString(NL()), "günlük hedef"],
+      [done, "tamamlanan"],
+      [streak(), "günlük seri"],
+      [Object.keys(S.today).filter((k) => S.today[k] > 0).length, "farklı zikir"],
+    ].forEach(([a, b]) => {
+      const d = mk("div");
+      d.append(mk("b", "", a), mk("span", "", b));
+      st.append(d);
+    });
+    c1.append(rw, st);
+    h.append(c1);
+    const hizli = mk("button", "btn", "Serbest sayaç");
+    hizli.style.cssText = "width:100%;margin:0 0 4px";
+    hizli.onclick = () => goTab("count");
+    h.append(hizli);
+  }
+  if (S.evKisi)
+    h.append(
+      mk("div", "sec", "Kendin için"),
+      grp(...kisiselSatirlar().map(([a, b, v]) => lnk(a, b, () => openCat(v)))),
+    );
+  if (S.evHiz) h.append(hizliErisim(renderToday));
   const fav = I.filter((x) => S.fav[x.id]);
   if (fav.length) h.append(mk("div", "sec", "Favori zikirlerim"), miniler(fav.slice(0, 8)));
   const RT_DEF = [
@@ -178,7 +188,6 @@ export function renderToday() {
   });
   const prog = programKartlari();
   if (prog) h.append(mk("div", "sec", "Bugünkü programım"), prog);
-  h.append(mk("div", "sec", "Rutinler"), rg);
   if (S.progs.length) {
     h.append(mk("div", "sec", "Süreçlerim"));
     const g = mk("div", "group");
@@ -220,20 +229,6 @@ export function renderToday() {
     });
     h.append(g);
   }
-  const cand = I.filter((x) => x.n > 0 && x.c !== "e" && first(x.t).length < 80),
-    seed = [...day()].reduce((a, c) => a + c.charCodeAt(0), 0),
-    gz = cand[seed % cand.length];
-  const hero = mk("div", "hero");
-  hero.append(mk("small", "", "Günün zikri"), mk("div", "ht serif", first(gz.t)), mk("div", "hm", first(gz.m)));
-  const hb = mk("button", "btn", "Başla");
-  hb.onclick = () =>
-    openItem(
-      gz.id,
-      cand.map((x) => x.id),
-    );
-  hero.append(hb);
-  h.append(hero);
-  if (S.evAyet) h.append(gununAyetiKarti());
   if (HADIS_VAR && S.evHadis) h.append(gununHadisKarti());
   const fazla = mk("button", "full", ACIK ? "Daha az göster" : "Daha fazla göster");
   fazla.setAttribute("aria-expanded", String(ACIK));
@@ -245,6 +240,21 @@ export function renderToday() {
   };
   h.append(fazla);
   if (ACIK) {
+    if (S.evRutin) h.append(mk("div", "sec", "Rutinler"), rg);
+    if (S.evAyet) h.append(gununAyetiKarti());
+    const cand = I.filter((x) => x.n > 0 && x.c !== "e" && first(x.t).length < 80),
+      seed = [...day()].reduce((a, c) => a + c.charCodeAt(0), 0),
+      gz = cand[seed % cand.length];
+    const hero = mk("div", "hero");
+    hero.append(mk("small", "", "Günün zikri"), mk("div", "ht serif", first(gz.t)), mk("div", "hm", first(gz.m)));
+    const hb = mk("button", "btn", "Başla");
+    hb.onclick = () =>
+      openItem(
+        gz.id,
+        cand.map((x) => x.id),
+      );
+    hero.append(hb);
+    h.append(hero);
     oneriler(h);
     const rec = S.recent.map(get).filter(Boolean);
     if (rec.length) h.append(mk("div", "sec", "Son kullanılanlar"), miniler(rec.slice(0, 8)));

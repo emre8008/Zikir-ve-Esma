@@ -1,8 +1,12 @@
+import { grp, lnk } from "../../ui/controls.js";
+import { kullan } from "../../core/usage.ts";
 import { programAyari } from "../zikir/daily-plan.ts";
 import { CATS, I, META, NOTE, ORDER } from "../../content/library.js";
 import { $, S, save } from "../../core/state.js";
 import { get, target } from "../../core/counts.js";
 import { customSheet } from "./custom.js";
+import { seansBasi, seansDuzenle, seanslar } from "../zikir/session.ts";
+import { renderKisisel } from "../self/journal.ts";
 import { TAB, tabTitle, CATV, assignCATV, assignflt, assignq, flt, mk, q, NL } from "../../ui/dom.js";
 import { toast } from "../../ui/feedback.js";
 import { closeSheet, sheet } from "../../ui/sheet.js";
@@ -152,6 +156,11 @@ export function renderLib() {
     sg.append(fb, ...["kor", ...Object.keys(KONU)].map(collCard));
     vg.append(...Object.keys(VAKIT).map(collCard));
     body.append(
+      grp(
+        lnk("📖 Kur’an", "114 sûre, okunuş ve anlam", () => goTab("quran")),
+        lnk("🕌 Namaz vakitleri ve kıble", "81 il ve ilçeleri", () => goTab("prayer")),
+      ),
+      ...seanslar(),
       mk("div", "sec", "Vakte göre"),
       vg,
       mk("div", "sec", "Favoriler ve konular"),
@@ -176,6 +185,7 @@ export function backLabel() {
 export function openCat(c, el) {
   if (CATV && c !== CATV && $("p-cat").classList.contains("on")) CATSTACK.push(CATV);
   assignCATV(c);
+  kullan(c);
   assignflt("all");
   renderCat();
   if (!CATV) return;
@@ -200,7 +210,7 @@ export function closeCat(force) {
   CATSTACK.length = 0;
   assignCATV(null);
   $("p-cat").classList.remove("on");
-  if (!force && TAB === "quran") refresh();
+  if (!force && ["quran", "today", "self", "think"].includes(TAB)) refresh();
 }
 export function renderCat() {
   const c = CATV,
@@ -211,6 +221,13 @@ export function renderCat() {
     return;
   }
   delete h.dataset.g;
+  if (!c || !c.startsWith("q:")) delete h.dataset.q;
+  if (!c || !c.startsWith("d:")) delete h.dataset.d;
+  if (c && c.startsWith("d:")) {
+    // Silinmiş bir yazının ekranında kalınmasın
+    if (!renderKisisel(c.slice(2))) closeCat();
+    return;
+  }
   if (c && c.startsWith("q:")) {
     renderKuranSayfa(c.slice(2));
     return;
@@ -267,22 +284,16 @@ export function renderCat() {
   if (fo) {
     const L = fo.items.map(get).filter(Boolean);
     if (L.length) {
-      const sb = mk("button", "btn", "Sırayla başlat");
-      sb.style.marginBottom = "14px";
-      sb.onclick = () => {
-        const f = L.find((x) => !isDone(x)) || L[0];
-        openItem(
-          f.id,
-          L.map((x) => x.id),
-          "fav",
-        );
-      };
-      h.append(sb, group(L, true));
+      h.append(...seansBasi(fo.id), group(L, true), seansDuzenle(fo.id));
       folderSection(h);
     } else {
-      const e = mk("div", "empty", "Klasör boş.\nBir zikri açıp Aa › “Klasöre ekle” ile ekleyebilirsiniz.");
+      const e = mk(
+        "div",
+        "empty",
+        "Henüz zikir yok.\nAşağıdan ekleyebilir ya da bir zikri açıp Aa › “Klasöre ekle” diyebilirsin.",
+      );
       e.style.whiteSpace = "pre-line";
-      h.append(e);
+      h.append(e, seansDuzenle(fo.id));
     }
     const rn = mk("button", "full", "Yeniden adlandır"),
       dl = mk("button", "full bad", "Klasörü sil");

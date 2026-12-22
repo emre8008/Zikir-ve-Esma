@@ -1,4 +1,6 @@
 # Mimari
+> 5.0.0 için güncel belge: [ARCHITECTURE.md](ARCHITECTURE.md). Bu dosya 4.x kaydı olarak duruyor.
+
 ## Bugün
 Vite + ES modülleri. `src/app` (açılış, menü, geri tuşu), `src/core` (durum, doğrulama, birleştirme), `src/ui`, `src/modules`, `src/services`, `src/content/library.json` (251 madde). Açılış sırası `src/app/main.js` içindedir ve önemlidir.
 Alt menüde düğmesi olmayan ekranlar `src/ui/dom.js` > `PARENT` ile sekmesine bağlanır. `src/sw.js` derlemede dosya listesi ve sürümle doldurulur.

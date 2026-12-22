@@ -1,3 +1,4 @@
+import { kullan } from "../core/usage.ts";
 import { $, S } from "../core/state.js";
 import { CATV, ICONS, TAB, PARENT, TABS, assignTAB, isPage, mk } from "../ui/dom.js";
 import { ui } from "../ui/feedback.js";
@@ -7,6 +8,8 @@ import { renderCount } from "../modules/zikir/free-counter.js";
 import { renderStatsTab } from "../modules/library/favorites.js";
 import { renderMore } from "../modules/more/more.ts";
 import { renderPrayer } from "../modules/prayer/prayer.ts";
+import { renderSelf } from "../modules/self/topics.ts";
+import { renderThink } from "../modules/self/think.ts";
 import { renderQuran } from "../modules/quran/quran.ts";
 import { SUB, closeSub, renderSet, renderSub } from "../modules/settings/settings.js";
 
@@ -21,7 +24,7 @@ export function buildBar() {
       e.innerHTML = '<svg viewBox="0 0 24 24">' + ICONS[k] + "</svg>" + t;
       e.onclick = () => {
         ui("tab");
-        if (k === TAB) closeCat(true);
+        closeCat(true);
         goTab(k);
       };
       b.append(e);
@@ -49,6 +52,7 @@ export function moveLens() {
 export function goTab(k) {
   if (!isPage(k)) k = "today";
   assignTAB(k);
+  if (k === "prayer" || k === "stats") kullan(k);
   S.lastTab = k;
   closeSub();
   document.querySelectorAll(".tab").forEach((e) => e.classList.toggle("on", e.id === "t-" + k));
@@ -59,6 +63,8 @@ export function goTab(k) {
 export function refresh() {
   ({
     today: renderToday,
+    self: renderSelf,
+    think: renderThink,
     lib: renderLib,
     quran: renderQuran,
     prayer: renderPrayer,

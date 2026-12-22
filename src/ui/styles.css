@@ -2121,7 +2121,7 @@ body {
   box-shadow: var(--spec);
   transition: transform var(--dur-2);
 }
-.bdg.lock {
+.bdg.lock .bi {
   opacity: 0.45;
   filter: grayscale(1);
 }
@@ -2323,8 +2323,7 @@ body {
 #wlogo {
   width: 84px;
   height: 84px;
-  border-radius: var(--r20);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  margin: 0 auto;
   animation: fade var(--dur-2) both;
 }
 .wb.ar {
@@ -2633,7 +2632,7 @@ textarea:focus-visible {
   --ca: calc(0.05 + var(--ga) * 0.45);
 }
 [data-theme="emerald"] #tabbar {
-  background: color-mix(in srgb, var(--pb, #04251f) 66%, transparent);
+  background: color-mix(in srgb, var(--pb, #04251f) 90%, transparent);
 }
 .cc {
   background:
@@ -3888,4 +3887,303 @@ button.dgun {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+h1.lg + .bilgi,
+h1.lg + .vyer,
+h1.lg + .group {
+  margin-top: var(--s12);
+}
+
+/* ===== 4.1.0-b7: okunurluk =====
+   Alt menü her temada, arkasından hangi kart geçerse geçsin okunur; cam ayarı yalnızca kalan payı değiştirir */
+#tabbar {
+  background: rgba(var(--gc), max(var(--ga), 0.92));
+}
+#tabbar button:not(.on) {
+  color: color-mix(in srgb, var(--mute) 60%, var(--ink));
+}
+/* Açık vurgu renkli koyu temalarda günün zikri kartı koyu yazılı */
+[data-theme="gece"] .hero,
+[data-theme="nakis"] .hero,
+[data-theme="dark"] .hero,
+[data-theme="amoled"] .hero {
+  background: linear-gradient(150deg, color-mix(in srgb, var(--tint) 72%, #fff), var(--tint));
+  color: var(--ontint);
+}
+[data-theme="gece"] .hero .btn,
+[data-theme="nakis"] .hero .btn,
+[data-theme="dark"] .hero .btn,
+[data-theme="amoled"] .hero .btn {
+  background: var(--ontint);
+  color: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .hero {
+    background: linear-gradient(150deg, color-mix(in srgb, var(--tint) 72%, #fff), var(--tint));
+    color: var(--ontint);
+  }
+  :root:not([data-theme]) .hero .btn {
+    background: var(--ontint);
+    color: #fff;
+  }
+}
+/* Ayar alt ekranlarında açıklamalar yarıda kesilmez, gruplar birbirine yapışmaz */
+#subb .rsub {
+  white-space: normal;
+}
+#subb .group + .group {
+  margin-top: var(--s12);
+}
+
+/* ===== 4.1.0-b8: hızlı erişim, okuma defteri, yer imleri ===== */
+.hizust {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+.hizust .sec {
+  margin: 0 4px 12px;
+}
+.hizust .ano {
+  margin-bottom: 0;
+  background: none;
+  color: var(--tint);
+}
+.hizg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.hizb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 56px;
+  padding: 8px 12px;
+  border-radius: var(--r16);
+  background: var(--card);
+  color: var(--ink);
+  font-size: var(--f15);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  box-shadow: var(--sh);
+}
+[data-theme="emerald"] .hizb {
+  background: color-mix(in srgb, var(--pb, #04251f) 46%, transparent);
+}
+.hizb span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hizi {
+  flex: none;
+  font-size: 22px;
+}
+/* Kişinin notu, kitabın metninden açıkça ayrı durur */
+.notum {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--r12);
+  border-left: 3px solid var(--tint);
+  background: var(--fill);
+  font-size: var(--f15);
+  line-height: 1.5;
+}
+.notum p,
+.defnot {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.gkart .rsub {
+  white-space: normal;
+}
+.gkart b {
+  overflow-wrap: anywhere;
+}
+.gkart .halt {
+  flex-wrap: wrap;
+}
+.gkart .defay {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.gkart .defnot {
+  font-size: var(--f17);
+  line-height: 1.5;
+}
+.defara {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--r12);
+  background: var(--fill);
+  color: var(--ink);
+  font: inherit;
+}
+#asheet .defyaz {
+  font-size: 17px; /* iPhone 16 pikselin altındaki kutulara yakınlaşır */
+}
+
+/* ===== Kalp 5.0.0: kendini tanıma, düşünme, günlük ===== */
+.kalp {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.kalp path {
+  fill: #0f705e;
+  stroke: #c8a95a;
+  stroke-width: 4.5;
+  stroke-linejoin: round;
+}
+.evbas {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.evbas .kalp {
+  width: 38px;
+  height: 38px;
+  flex: none;
+}
+.onbk {
+  width: 76px;
+  height: 76px;
+  margin-inline: auto;
+}
+.wdus {
+  margin: 26px auto 8px;
+  max-width: 340px;
+  animation: wup 0.7s 0.4s both;
+}
+.wdus p {
+  font-size: var(--f20);
+  line-height: 1.45;
+  margin: 6px 0;
+  white-space: pre-line;
+}
+.wdus small {
+  font-size: var(--f15);
+  color: var(--mute);
+}
+#catb[data-d] .group .rsub,
+#self .rsub,
+#think .rsub,
+#catb[data-d] .group .rm,
+#self .rm,
+#think .rm {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.gkart p.dbuyuk {
+  font-size: var(--f20);
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+.dfav {
+  font-size: var(--f20);
+}
+.dpar,
+.dkart p,
+.dsor {
+  line-height: 1.6;
+  margin: 0 0 14px;
+}
+.dkart p:last-child {
+  margin: 6px 0 0;
+}
+.dalan .defyaz::placeholder {
+  color: var(--mute);
+  opacity: 1;
+}
+.dadim {
+  border-left: 4px solid var(--gold);
+}
+.dadim p {
+  margin: 6px 0 12px;
+}
+.dadim .ano {
+  margin: 0;
+}
+.dornek,
+.dsor {
+  line-height: 1.6;
+  margin: 0 0 12px;
+  padding-left: 14px;
+  border-left: 3px solid var(--line);
+}
+.dsor {
+  border-left-color: var(--tint);
+}
+.dform {
+  margin: 18px 0;
+}
+.dalan {
+  display: block;
+  margin-bottom: 16px;
+}
+.dq {
+  display: block;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+.gkart p.dq {
+  margin: 10px 0 4px;
+}
+.dalan .defyaz {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r16);
+  background: var(--fill);
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+  field-sizing: content;
+  min-height: 110px;
+  margin: 0;
+}
+.dbas {
+  display: block;
+  margin-bottom: 6px;
+  overflow-wrap: anywhere;
+}
+.yazi .halt {
+  flex-wrap: wrap;
+}
+#catb select.defara {
+  appearance: auto;
+}
+.seansd {
+  overflow-wrap: anywhere;
+}
+#catb > .btn {
+  margin-bottom: 12px;
+}
+#lib .search + div > .group {
+  margin-top: 14px;
+}
+[data-theme="emerald"] .kalp path {
+  fill: #c8a95a;
+  stroke: #fbf6ea;
+}
+[data-theme="emerald"] #catb .chips2 button.on {
+  background: var(--tint);
+  color: var(--ontint, #04251f);
+}
+#catb:focus-visible,
+#subb:focus-visible {
+  outline-offset: -3px;
+}
+#catb > .group + .group {
+  margin-top: 14px;
 }

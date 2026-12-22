@@ -1,4 +1,30 @@
-# İlerleme (son güncelleme: 2026-12-21)
+# İlerleme (son güncelleme: 2026-12-22)
+## KALP 5.0.0 — dal: `feature/kalp-5.0.0`
+| # | Aşama | Durum |
+|---|---|---|
+| 1-3 | İnceleme, özellik ve veri çıkarımı, riskler | bitti |
+| 4 | Tasarım ve kalp kimliği | bitti |
+| 5 | Ana sayfa ve menü | bitti |
+| 6 | Kendini Tanı (26 konu) | bitti |
+| 7 | Günün sorusu, düşünce yazıları, günlük, değerlendirmeler | bitti |
+| 8 | Zikir seansları | bitti |
+| 9 | Kur'an, namaz, kıble denetimi | testler geçiyor; Arapça metin yok (lisanslı kaynak gerekir) |
+| 10 | Hatırlatmalar ve istatistik | bitti (hatırlatma telefon takvimiyle) |
+| 11 | Veri güvenliği ve PWA | bitti |
+| 12 | Testler | bilgisayarda bitti; gerçek telefonda yapılmadı |
+| 13 | Belgeler | bitti |
+| 14 | Yayın hazırlığı | `main`e birleştirme ve yayın için kullanıcı onayı bekleniyor |
+
+Yayında olan: 4.1.0-b6. Bu dal, yayınlanmamış 4.1.0-b7 ve b8'i de içerir.
+## Kaldığımız yer
+Kod ve belgeler tamam. Sıradaki: kullanıcının telefonda denemesi, bulunan sorunların düzeltilmesi, onayla `main`e birleştirme, sonra Actions > Yayınla.
+## "DEVAM ET" yazılınca
+Bu dosyayı oku → `git status` ve dalı denetle → PROJECT_TODO.md > KALP → işi sürdür.
+## Değişmeyen kurallar
+`main`e birleştirme, yayın, veri silme ve ücretli hizmet ayrı onay ister. Kaynağı doğrulanmayan söz, âyet, hadis eklenmez.
+
+---
+# 4.x kaydı
 ## Tamamlanan aşamalar
 - Aşama 1: inceleme, rapor, mimari.
 - Aşama 2: modüler yapı, menü, ana sayfa (kullanıcı onayladı; yerel commit `24f9cf1`).
@@ -21,6 +47,6 @@ Aşama 5 (Kur'an): okunuş ve anlamla çalışır durumda (kullanıcı 2026-12-2
 ## Son başarılı testler
 2026-12-21: 57/57 (Chromium ve WebKit), tip denetimi temiz.
 ## Bir sonraki somut işlem
-251 madde kitapla karşılaştırıldı (sonuç SOURCES'ta), x8 ve 4 okunuş düzeltildi. Aşama 6, 1. adım (36 rivayetin kaynağı) bitti ve commit edildi (1301de4). 2. adımda HadeethEnc bulundu ve incelendi; 3. adımda Hadisler ekranı (98 hadis) yapıldı ve commit edildi. Yayından önce HadeethEnc'ten seçki izni sorulmalı. Aşama 7 (vakit, yer, kıble) yapıldı ve commit edildi. Aşama 8 (vakitler için takvim dosyası) yapıldı ve commit edildi; gerçek telefonda deneme bekleniyor. Aşama 9 (hicrî tarih, dini günler) yapıldı ve commit edildi. Aşama 10 (ibadet takibi, ayarlar, yedek) yapıldı. Aşama 11 (güvenlik, performans, erişilebilirlik) yapıldı. Aşama 12 hazırlığı bitti (4.1.0-b5 2026-12-22'de yayınlandı, hadis bölümü kapalı; 4.1.0-b6 (şifa âyetleri) geliştirme dalında, yayın onayı bekliyor. Aşama 13 (hesaplar) kullanıcının isteğiyle beklemede; sunucu kuralları hazır, uygulamaya bağlı değil, dal GitHub'da). Kalan: kullanıcıya bağlı işler (HadeethEnc izni, telefon denemeleri) ve yayın onayı.
+251 madde kitapla karşılaştırıldı (sonuç SOURCES'ta), x8 ve 4 okunuş düzeltildi. Aşama 6, 1. adım (36 rivayetin kaynağı) bitti ve commit edildi (1301de4). 2. adımda HadeethEnc bulundu ve incelendi; 3. adımda Hadisler ekranı (98 hadis) yapıldı ve commit edildi. Yayından önce HadeethEnc'ten seçki izni sorulmalı. Aşama 7 (vakit, yer, kıble) yapıldı ve commit edildi. Aşama 8 (vakitler için takvim dosyası) yapıldı ve commit edildi; gerçek telefonda deneme bekleniyor. Aşama 9 (hicrî tarih, dini günler) yapıldı ve commit edildi. Aşama 10 (ibadet takibi, ayarlar, yedek) yapıldı. Aşama 11 (güvenlik, performans, erişilebilirlik) yapıldı. Aşama 12 hazırlığı bitti (4.1.0-b6 2026-12-22'de yayınlandı, hadis bölümü kapalı; 4.1.0-b7 (ilk kullanım ve okunurluk) ve 4.1.0-b8 (hızlı erişim, okuma defteri, yer imleri) geliştirme dalında, yayın onayı bekliyor. Aşama 13 (hesaplar) kullanıcının isteğiyle beklemede; sunucu kuralları hazır, uygulamaya bağlı değil, dal GitHub'da). Kalan: kullanıcıya bağlı işler (HadeethEnc izni, telefon denemeleri) ve yayın onayı.
 ## Kullanıcıdan beklenen onaylar
 Arapça metin dosyası; GitHub erişimi.

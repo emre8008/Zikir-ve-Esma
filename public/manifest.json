@@ -1,12 +1,12 @@
 {
-  "name": "Zikirmatik",
-  "short_name": "Zikirmatik",
+  "name": "Kalp",
+  "short_name": "Kalp",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0a4f43",
+  "background_color": "#fbf6ea",
   "theme_color": "#0a4f43",
   "icons": [
     {
@@ -22,10 +22,11 @@
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "icon-maske-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "description": "Kendini tanıma, düşünme ve zikir uygulaması"
 }

@@ -1,4 +1,6 @@
 # Testler
+> 5.0.0 için güncel belge: [TEST_REPORT.md](TEST_REPORT.md). Bu dosya 4.x kaydı olarak duruyor.
+
 Çalıştırma: `npm test` (Playwright + Chromium gerekir)
 | Soru | Durum |
 |---|---|
@@ -36,3 +38,12 @@
 
 Son koşu: 2026-12-21, Chromium, 34/34. Menü, ana sayfa, tema, panel odağı ve eski kayıt açılışı dahil.
 Görsel kontrol: 390 px (3 tema) ve 320 px + çok büyük yazı.
+
+## 4.1.0-b7 (2026-12-22)
+- 60 test (yeni: ayar açıklamaları kesilmez; ilk kullanımda şehir adımı; vazgeçilen şehir penceresinden sonra konum düğmesi). Konum düğmesi testi düzeltmesiz kodda kalıyor.
+- Alt menü yazı kontrastı on görünümde ölçüldü: en düşük 6,0:1 (beyaz ve siyah kart üstünde).
+- 4.0.0-a2'den geçişte sayılar, favoriler, notlar ve ayarlar aynı; çevrimdışı açılıyor.
+
+## 4.1.0-b8 (2026-12-22)
+- 64 test (yeni: okuma defteri, yer imleri, hızlı erişim, bunların 320 px ve büyük yazıda taşması). Yeni alanlar yedek testine ve hesaba gitmeme testine eklendi.
+- Eski sürümden geçiş kayıpsız.

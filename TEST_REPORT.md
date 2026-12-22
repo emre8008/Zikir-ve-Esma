@@ -1,0 +1,22 @@
+# Test Raporu — 5.0.0-b1 (2026-12-22)
+Çalıştırma: `npm run typecheck`, `npm test`. Eski sürümlerin sonuçları: [PROJECT_TESTS.md](PROJECT_TESTS.md).
+
+| Denetim | Sonuç |
+|---|---|
+| Tarayıcı testleri (Chromium, yerel) | 77/77 |
+| Tip ve eksik ad denetimi | temiz |
+| `axe-core` WCAG 2.2 A/AA, 24 yeni ya da değişen ekran, 3 tema | 0 bulgu (geçişli zemindeki yazıyı ölçemez; o yüzden görüntülere de bakıldı) |
+| 4.1.0-b6'dan (yayındaki) ve 4.0.0-a2'den geçiş | sayı, favori, not, klasör, yer, tema aynı |
+| Geçişten sonra internetsiz açılış ve Kur'an | geçti |
+| 320 px ekran, en büyük yazı, bütün konu/yazı/söz sayfaları | taşma yok |
+
+## Yeni testlerin kapsadığı
+Konu, yazı, soru ve söz bütünlüğü; günün sorusu; taslak ve yer yokken kaydetme; günlük türleri, arama, silme ve geri alma; mektubun gününde açılması; hafta/ay sınırları; yedek (yeni, eski, bozuk, yer yok); iki sekme; bozuk günlük kurtarma; zikir seansı; açılış ve ana sayfa ayarları; simgeler; yayın derlemesinin gezilmesi.
+
+## Bulunup düzeltilenler
+- Zikir ekranı yayın derlemesinde açılmıyordu (eksik içe aktarma); test derlemesi gizliyordu. Kalıcı denetim eklendi.
+- Kur'an/Namaz'dan açılan sayfadayken menüde Zikir'e basınca sayfa kapanmıyordu.
+- Zümrüt temada kalp ve seçili düğme zor seçiliyordu.
+
+## Yapılmadı
+Gerçek iPhone/Android: ana ekrana kurulum, yeni simge, titreşim, pusula, takvim dosyasının uyarı vermesi. Gerçek ekran okuyucu (VoiceOver, TalkBack).

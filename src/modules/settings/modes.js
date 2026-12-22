@@ -218,7 +218,7 @@ export function codeSheet() {
       mk(
         "p",
         "foot",
-        "Bu kodu başka cihazdaki ya da sitedeki Zikirmatik’te “Ayar kodu yapıştır” ile uygulayın. Sayılar ve favoriler dahil değildir.",
+        "Bu kodu başka cihazdaki ya da sitedeki Kalp’te “Ayar kodu yapıştır” ile uygulayın. Sayılar ve favoriler dahil değildir.",
       ),
     );
   });

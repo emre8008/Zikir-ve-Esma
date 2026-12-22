@@ -1,6 +1,7 @@
 import { goTab } from "./navigation.js";
-import { $, ICONURI, S } from "../core/state.js";
-import { PARENT, TAB, VER, assignWEL } from "../ui/dom.js";
+import { $, S } from "../core/state.js";
+import { gununDusuncesi, gununSorusu, imza } from "../modules/self/daily.ts";
+import { KALP, mk, PARENT, TAB, VER, assignWEL } from "../ui/dom.js";
 import { toast, toastUndo } from "../ui/feedback.js";
 import { closeSheet } from "../ui/sheet.js";
 import { closeCat } from "../modules/library/library.js";
@@ -12,17 +13,24 @@ export function showWelcome(force) {
   if (!S.welcome && !force) return;
   assignWEL(true);
   const w = $("welcome");
-  $("wlogo").src = S.sym === "custom" && S.symImg ? S.symImg : ICONURI;
+  $("wlogo").innerHTML = KALP;
+  // Bir gün düşünce, bir gün soru
+  const x = gununDusuncesi();
+  $("wdus").replaceChildren(
+    ...(new Date().getDate() % 2
+      ? [mk("p", "serif", x.t), mk("small", "", imza(x))]
+      : [mk("small", "", "Günün sorusu"), mk("p", "serif", gununSorusu())]),
+  );
   w.classList.remove("out");
   w.classList.add("on");
   const b = $("wbar");
   b.style.transition = "none";
   b.style.width = "0";
   void b.offsetWidth;
-  b.style.transition = "width 6s linear";
+  b.style.transition = "width 5s linear";
   b.style.width = "100%";
   clearTimeout(showWelcome.t);
-  showWelcome.t = setTimeout(closeWelcome, 6000);
+  showWelcome.t = setTimeout(closeWelcome, 5000);
 }
 export function closeWelcome() {
   clearTimeout(showWelcome.t);
@@ -65,7 +73,7 @@ export function armBack() {
 export async function checkUpdate() {
   try {
     if (BUILD === "single" || !("serviceWorker" in navigator)) {
-      toast("Bu sürüm otomatik güncellenir (Zikirmatik " + VER + ")");
+      toast("Bu sürüm otomatik güncellenir (Kalp " + VER + ")");
       return;
     }
     const r = await navigator.serviceWorker.getRegistration();
@@ -77,7 +85,7 @@ export async function checkUpdate() {
     await r.update();
     setTimeout(() => {
       if (r.waiting || r.installing) toastUndo("Yeni sürüm hazır.", () => location.reload(), "Yenile");
-      else toast("Güncel: Zikirmatik " + VER);
+      else toast("Güncel: Kalp " + VER);
     }, 1500);
   } catch (e) {
     toast("Güncelleme denetlenemedi (çevrimdışı olabilir)");

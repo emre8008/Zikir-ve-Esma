@@ -43,3 +43,10 @@ kaynak adı, bağlantı, alındığı tarih, tür, telif/kullanım durumu, doğr
 - Tarayıcının yerleşik Ümmü'l-Kurâ takvimi (`Intl`, `islamic-umalqura`). Diyanet vakit sayfasındaki hicrî tarihlerle 22.12.2026–31.12.2027 arası 375 günün hepsi aynı.
 - Diyanet'in dini günler sayfası otomatik erişimi reddetti (403), doğrudan okunamadı. 2027 tarihleri, Diyanet'i kaynak gösteren haber ve takvim sitelerinin arama sonuçlarındaki tarihlerle karşılaştırıldı; aynı çıktı. Sayfaların kendisi açılamadı.
 - Kandiller, akşamı kandil olan günle yazılır. 2027 sonrası ekranda "tahminî" yazar. Bazı siteler Mevlid 2027 için 12 Ağustos akşamını yazıyor; hicrî hesap ve kaynakların çoğu 13 Ağustos akşamını veriyor.
+
+### Kendini Tanı ve Düşün (2026-12-22)
+- Konu ve düşünce yazıları, 104 soru ve 25 düşünce uygulama için yazıldı; ekranda "Uygulamanın kendi metni" yazar.
+- Bilimsel iddialar `src/content/kisisel/kaynaklar.ts` içindeki 10 yayına dayanır: Lally 2010, Sirois ve Pychyl 2013, Bushman 2002, Lieberman 2007, Eyal 2018, Gollwitzer ve Sheeran 2006, Breines ve Chen 2012, Emmons ve McCullough 2003, Baumeister ve Leary 1995, Buehler 1994. Makalelerin tamamı değil, özetleri ve arama sonuçlarındaki bölümleri görüldü. Buehler'in sayıları yalnızca ikincil kaynakta görüldüğü için metin genel tutuldu.
+- 11 söz `dusunceler.ts` > `SOZLER`: Yunus Emre (2), Platon Savunma 38a, Hacı Bayram-ı Velî, Epiktetos 5, Mesnevî 3:1259 (hikâye özeti), Laozi 33, Marcus Aurelius 6.6, Seneca (2), Gazâlî Kimyâ-yı Saâdet. Yerleri arama sonuçlarındaki metinlerle doğrulandı; kitap sitelerinin çoğu bu ortamdan açılamadı. Çeviriler uygulamaya aittir (telifli çeviri kopyalanmadı).
+- EKLENMEDİ: "İncinsen de incitme" (Hacı Bektaş; Makâlât'ta yeri gösterilemedi) ve "Ya olduğun gibi görün" (Mevlânâ; eserlerinde yeri doğrulanamadı).
+- Konulardaki 16 âyet bağlantısı uygulamadaki Kur'an metninden okunarak konuyla karşılaştırıldı.

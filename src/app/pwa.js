@@ -26,8 +26,8 @@ export function pwaSetup() {
       return;
     }
     const m = {
-        name: "Zikirmatik",
-        short_name: "Zikirmatik",
+        name: "Kalp",
+        short_name: "Kalp",
         display: "standalone",
         background_color: "#0c5c4f",
         theme_color: "#0c5c4f",

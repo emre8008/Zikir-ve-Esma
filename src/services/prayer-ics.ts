@@ -75,7 +75,7 @@ export function vakitTakvimi(y: Yer, secili: Record<string, number>, once: numbe
       "vakit-yenile",
       new Date((son as Date).getTime() - 86400000),
       "Namaz hatırlatmalarını yenile",
-      "Takvimdeki namaz vakitleri yarın bitiyor. Zikirmatik > Namaz ekranından yeniden ekleyebilirsin.",
+      "Takvimdeki namaz vakitleri yarın bitiyor. Kalp › Zikir › Namaz ekranından yeniden ekleyebilirsin.",
       0,
     );
   L.push("END:VCALENDAR");

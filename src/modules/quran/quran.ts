@@ -146,7 +146,8 @@ function sonuclar(h: HTMLElement): void {
     );
 }
 function liste(h: HTMLElement): void {
-  const fav = Object.keys(S.kFav).length;
+  const fav = Object.keys(S.kFav).length,
+    nt = Object.keys(S.kNot).length;
   h.append(
     grp(
       lnk(
@@ -157,6 +158,10 @@ function liste(h: HTMLElement): void {
         hatimSheet,
       ),
       lnk("Favori âyetler", fav ? fav + " âyet" : "Henüz yok", () => openCat("q:fav")),
+      lnk("Yer imleri", S.kYer.length ? S.kYer.map((y) => y.ad).join(", ") : "Birkaç yerden birden oku", () =>
+        openCat("q:yer"),
+      ),
+      lnk("Okuma defterim", nt ? nt + " not" : "Âyetlere kendi notun", () => openCat("q:defter")),
     ),
     secT("Sûreler"),
   );
