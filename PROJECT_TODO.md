@@ -46,7 +46,7 @@
 - [ ] Yer listesinde olmayan 18 ilçe (kaynakta koordinat yok; il merkezi ya da konum kullanılır)
 - [ ] Diyanet API başvurusu
 
-## Aşama 13: hesaplar ve yönetici paneli
+## Aşama 13: hesaplar ve yönetici paneli (BEKLEMEDE: kullanıcı 2026-12-22, "Şimdilik dursun para harcamayalım")
 - [x] Veritabanı, erişim kuralları ve sızma denemeleri (`bash tests/sunucu.test.sh`, 32 denetim)
 - [ ] Kullanıcı kararı: yurt dışı aktarım (KVKK) ve e-posta hizmeti; Supabase projesinin açılması
 - [ ] Giriş, kayıt, onaylar, şifre yenileme, hesap silme ekranları; eşitleme (`cloud.js` yerine)

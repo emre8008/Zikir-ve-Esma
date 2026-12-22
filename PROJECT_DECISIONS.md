@@ -23,3 +23,4 @@
 - 2026-12-22 Teknik: Şifa ekranı kütüphane maddesi değil, Kur'an metninden âyet listesidir. Ölçüt: okunuşunda "şifa/yeşfî" geçen âyetlerin tamamı + 21:83-84. Okuma sayısı ve hastalık adı yazılmaz.
 - 2026-12-22 Kullanıcı: kişiye özel giriş ve yönetici paneli istiyor. Seçimleri: internet hesabı (Supabase), herkes kayıt olabilir, panelde kişilerin zikir sayıları (yalnızca onay verenlerin).
 - 2026-12-22 Teknik: iki ayrı onay var (hesapta saklama, sayıları yöneticiyle paylaşma); geri alınınca veri silinir. Yönetici kayıt içeriğini göremez. İbadet işaretleri (`ib`) hesaba gönderilmez. Kurallar istemcide değil veritabanında uygulanır.
+- 2026-12-22 Kullanıcı: hesaplar ve yönetici paneli için "Şimdilik dursun para harcamayalım". Kullanıcı yeniden istemeden devam edilmez; ücretli hizmet açılmaz.
