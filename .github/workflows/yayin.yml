@@ -1,0 +1,41 @@
+# Yalnızca elle başlar: Actions > Yayınla > Run workflow. Birleştirme ya da push yayın başlatmaz.
+name: Yayınla
+on:
+  workflow_dispatch:
+    inputs:
+      onay:
+        description: "Yayınlamak için YAYINLA yazın"
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: pages
+jobs:
+  yayin:
+    if: github.ref == 'refs/heads/main' && inputs.onay == 'YAYINLA'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.dagit.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm install --no-save playwright@1.63.0
+      - run: npx playwright install --with-deps chromium
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: dagit
+        uses: actions/deploy-pages@v4

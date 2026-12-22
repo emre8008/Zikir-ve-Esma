@@ -19,6 +19,7 @@ export interface Hadis {
 }
 export const HADISLER: Hadis[] = V.hadisler;
 const KONULAR: Record<string, string> = V.konular;
+export const HADIS_SURUM = V.surum;
 const KAYNAK = `${V.kaynak} · sürüm ${V.surum}`;
 const adres = (h: Hadis): string => "https://hadeethenc.com/tr/browse/hadith/" + h.id;
 /** Müslim baskılarında numaralar farklı olduğu için sıralama belirtilir. */

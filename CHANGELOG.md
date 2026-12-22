@@ -1,4 +1,9 @@
 # Değişiklik Günlüğü
+## 4.1.0-b1 (yayın adayı, yayınlanmadı)
+- Hakkında: bütün kaynaklar ve lisanslar
+- GitHub Actions: denetim (her push) ve elle başlatılan yayın
+- 4.0.0-a2 kullanıcısının verisiyle geçiş denendi: kayıpsız
+
 ## 4.1.0-a11 (yayınlanmadı)
 - Güvenlik: içerik güvenlik ilkesi (yalnızca kendi kodu ve dosyaları), `no-referrer`
 - Erişilebilirlik: renk düğmelerine ad, serbest sayaçta klavye, sayaç düğmelerinde görünen yazıyla uyumlu adlar
