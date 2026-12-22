@@ -1041,6 +1041,7 @@ export const SUBS = {
     "Sürüm geçmişi",
     (h) => {
       const L = [
+          ["4.1.0-b3", "Safari’de klavye odağı; kutlama mesajı “Geri al” düğmesini kapatmıyor"],
           ["4.1.0-b2", "Günün âyeti; istatistiklerde en aktif günler ve Kur’an okuma"],
           ["4.1.0-b1", "Yayın adayı: Hakkında ekranında bütün kaynaklar ve lisanslar"],
           ["4.1.0-a11", "Erişilebilirlik (ekran okuyucu, klavye) ve güvenlik iyileştirmeleri"],

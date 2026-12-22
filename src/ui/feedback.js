@@ -12,6 +12,11 @@ export function toast(t) {
   clearTimeout(tt);
   tt = setTimeout(() => e.classList.remove("on"), 1900);
 }
+/** Gecikmeli kutlama mesajı: ekrandaki "Geri al" düğmesinin üstüne yazmaz, kapanmasını bekler */
+export function toastSonra(t) {
+  if ($("toast").classList.contains("act")) setTimeout(() => toastSonra(t), 400);
+  else toast(t);
+}
 export function toastUndo(msg, fn, label) {
   const e = $("toast");
   e.textContent = msg + " ";
@@ -29,6 +34,14 @@ export function toastUndo(msg, fn, label) {
   tt = setTimeout(() => e.classList.remove("on", "act"), label ? 15000 : 7000);
 }
 export const HX = document.createElement("label");
+/** Safari'de etikete tıklamak odağı gizli kutuya taşır; odak geri verilir */
+function dokun() {
+  const o = document.activeElement;
+  HX.click();
+  if (document.activeElement !== HX.firstChild) return;
+  if (o && o !== document.body) o.focus({ preventScroll: true });
+  else HX.firstChild.blur();
+}
 export function hap(n) {
   if (!S.vib) return;
   if (navigator.vibrate) {
@@ -38,10 +51,10 @@ export function hap(n) {
     return;
   }
   try {
-    HX.click();
+    dokun();
     if (n > 1) {
-      setTimeout(() => HX.click(), 90);
-      setTimeout(() => HX.click(), 200);
+      setTimeout(dokun, 90);
+      setTimeout(dokun, 200);
     }
   } catch (e) {}
 }

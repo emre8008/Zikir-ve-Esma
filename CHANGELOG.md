@@ -1,4 +1,9 @@
 # Değişiklik Günlüğü
+## 4.1.0-b3 (yayın adayı, yayınlanmadı)
+- Düzeltme: Safari'de titreşim kutusu klavye odağını almıyor
+- Düzeltme: kutlama mesajı ekrandaki "Geri al" düğmesinin üstüne yazmıyor
+- Testler Safari motorunda (WebKit) da çalışıyor
+
 ## 4.1.0-b2 (yayın adayı, yayınlanmadı)
 - Ana Sayfa: günün âyeti (kitaptan 37 âyetlik seçki; Ayarlar'dan gizlenebilir)
 - İstatistikler: en aktif günler, Kur'an okuma ilerlemesi

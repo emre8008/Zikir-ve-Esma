@@ -5,7 +5,7 @@ import { $, S, save } from "../../core/state.js";
 import { cur, get, setCount, target, todayTotal } from "../../core/counts.js";
 import { customDeleteSheet, customSheet } from "../library/custom.js";
 import { CTX, NL, RING, RT, assignCTX, assignRES, assignRT, first, live, mk, setRing } from "../../ui/dom.js";
-import { buzz, celebrate, chime, mile, popEl, tick, toast, toastUndo, ui } from "../../ui/feedback.js";
+import { buzz, celebrate, chime, mile, popEl, tick, toast, toastSonra, toastUndo, ui } from "../../ui/feedback.js";
 import { applyTheme, wake } from "../../ui/theme.js";
 import { closeSheet, sheet } from "../../ui/sheet.js";
 import { refresh } from "../../app/navigation.js";
@@ -147,14 +147,14 @@ export function autoNext() {
         return;
       }
     }
-    toast("Hepsi tamamlandı ✓");
+    toastSonra("Hepsi tamamlandı ✓");
     ui("done");
     if (RT === "sabah" || RT === "aksam") S.af.rout = 1;
     assignRT(null);
   }, 950);
 }
 export function dayGoalReached(t) {
-  setTimeout(() => toast("Günlük hedefin tamamlandı 🎉"), 1300);
+  setTimeout(() => toastSonra("Günlük hedefin tamamlandı 🎉"), 1300);
   live("Günlük hedef tamamlandı");
   if (S.goalNotif && document.hidden) showNotif("Günlük hedef tamamlandı", "Bugün " + t + " zikir yaptın.");
   if (!S.notifAsked && NOTIF() && Notification.permission === "default")
@@ -176,7 +176,7 @@ export function markProgs(x) {
         m.push(p);
         if (Object.keys(p.done).length >= p.days) {
           S.af.prog = 1;
-          setTimeout(() => toast("🎉 Süreç tamamlandı"), 2400);
+          setTimeout(() => toastSonra("🎉 Süreç tamamlandı"), 2400);
         }
       }
     });

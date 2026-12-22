@@ -4,7 +4,7 @@ import { S, day, dk, flush, save, syncFromStorage } from "../../core/state.js";
 import { cloudSave } from "../../services/cloud.js";
 import { get, target } from "../../core/counts.js";
 import { HID, TAB, assignHID, assignRES, first, mk } from "../../ui/dom.js";
-import { toast, ui } from "../../ui/feedback.js";
+import { toast, toastSonra, ui } from "../../ui/feedback.js";
 import { closeSheet, sheet } from "../../ui/sheet.js";
 import { refresh } from "../../app/navigation.js";
 import { streak } from "../../ui/item-list.js";
@@ -150,7 +150,7 @@ export function checkAch() {
   if (q.length) {
     save();
     setTimeout(() => {
-      toast("🏅 " + q[0][1] + (q.length > 1 ? " +" + (q.length - 1) : ""));
+      toastSonra("🏅 " + q[0][1] + (q.length > 1 ? " +" + (q.length - 1) : ""));
       ui("done");
     }, 1900);
   }
