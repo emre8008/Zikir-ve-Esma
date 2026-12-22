@@ -8,7 +8,7 @@ export interface TakvimDosyasi {
   adet: number;
   son: Date | null;
 }
-const damga = (d: Date): string => d.toISOString().replace(/[-:]|\.\d{3}/g, "");
+export const damga = (d: Date): string => d.toISOString().replace(/[-:]|\.\d{3}/g, "");
 /** RFC 5545: satır 75 baytı geçemez; devamı boşlukla başlar */
 export function katla(s: string): string {
   const e = new TextEncoder();

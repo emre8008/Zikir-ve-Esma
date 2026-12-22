@@ -1,4 +1,7 @@
 # Değişiklik Günlüğü
+## 4.1.0-a9 (yayınlanmadı)
+- Yeni: hicrî tarih (Ana Sayfa), Dini günler ekranı, bir hafta kala Ana Sayfa'da kısa satır, dini günleri takvime ekleme
+
 ## 4.1.0-a8 (yayınlanmadı)
 - Yeni: namaz vakitleri için 30 günlük takvim dosyası; vakit ve 0/5/10/15/30 dakika önce seçimi, bitmeden yenileme hatırlatması
 

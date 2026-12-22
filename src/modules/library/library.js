@@ -14,6 +14,7 @@ import { collCard, renderColl } from "./collections.js";
 import { folderSection, renderFavPage } from "./favorites.js";
 import { openItem } from "../zikir/reader.js";
 import { geceUygula, renderKuranSayfa } from "../quran/reader.ts";
+import { renderGunler } from "../calendar/days.ts";
 import { renderHadis } from "../hadith/hadith.ts";
 
 /* Library */
@@ -205,6 +206,10 @@ export function renderCat() {
   geceUygula();
   if (c && c.startsWith("q:")) {
     renderKuranSayfa(c.slice(2));
+    return;
+  }
+  if (c === "gunler") {
+    renderGunler();
     return;
   }
   if (c === "hadis") {

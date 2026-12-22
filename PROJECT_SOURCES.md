@@ -37,3 +37,8 @@ kaynak adı, bağlantı, alındığı tarih, tür, telif/kullanım durumu, doğr
 - Karşılaştırma: namazvakitleri.diyanet.gov.tr, 7 il (İstanbul, Ankara, İzmir, Antalya, Diyarbakır, Erzurum, Trabzon), 22.12.2026–31.12.2027, 15.750 vakit: en büyük fark 2 dakika. Takvim verisi uygulamaya konmadı; testte 12 günlük örnek var. Araç: `tools/vakit-denetimi.mjs`. İlçeler ve yurt dışı karşılaştırılmadı.
 - Yer koordinatları: GeoNames (CC BY 4.0), npm `cities.json` 1.1.67; `tools/yer-hazirla.cjs`. 39 ilçede, adı eşleşen yerleşim olmadığı için ilçedeki yerleşimlerin ortancası kullanıldı.
 - Kıble: `adhan` (gerçek kuzey). Diyanet sayfasındaki açı pusula (manyetik) açısıdır; WMM2025 sapmasıyla (npm `geomagnetism` 0.2.0, yalnızca katsayı hesabında) fark 4 ilde en çok 1,6°. Canlı pusula sapmaya göre düzeltilir (yalnızca Türkiye).
+
+### Hicrî takvim ve dini günler (2026-12-22)
+- Tarayıcının yerleşik Ümmü'l-Kurâ takvimi (`Intl`, `islamic-umalqura`). Diyanet vakit sayfasındaki hicrî tarihlerle 22.12.2026–31.12.2027 arası 375 günün hepsi aynı.
+- Diyanet'in dini günler sayfası otomatik erişimi reddetti (403), doğrudan okunamadı. 2027 tarihleri, Diyanet'i kaynak gösteren haber ve takvim sitelerinin arama sonuçlarındaki tarihlerle karşılaştırıldı; aynı çıktı. Sayfaların kendisi açılamadı.
+- Kandiller, akşamı kandil olan günle yazılır. 2027 sonrası ekranda "tahminî" yazar. Bazı siteler Mevlid 2027 için 12 Ağustos akşamını yazıyor; hicrî hesap ve kaynakların çoğu 13 Ağustos akşamını veriyor.

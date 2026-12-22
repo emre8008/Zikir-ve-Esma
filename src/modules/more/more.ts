@@ -5,6 +5,7 @@ import { applyGlass, applyTheme } from "../../ui/theme.js";
 import { goTab } from "../../app/navigation.js";
 import { I } from "../../content/library.js";
 import { openCat } from "../library/library.js";
+import { bugunHicri } from "../calendar/days.ts";
 import { HADISLER, hadisSifirla } from "../hadith/hadith.ts";
 import { openSub, themeSheet, THN } from "../settings/settings.js";
 import { ACH } from "../zikir/progress.js";
@@ -63,6 +64,8 @@ export function renderMore(): void {
         openCat("hadis");
       }),
     ),
+    secT("Takvim"),
+    grp(lnk("🌙 Dini günler", bugunHicri() || "Kandiller, Ramazan ve bayramlar", () => openCat("gunler"))),
     secT("Takip"),
     grp(
       lnk("📊 İstatistikler", "Günlük, haftalık ve toplam", () => goTab("stats")),

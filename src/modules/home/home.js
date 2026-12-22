@@ -7,7 +7,9 @@ import { goTab } from "../../app/navigation.js";
 import { itemRow, streak } from "../../ui/item-list.js";
 import { asst, recommend, slotNow } from "../library/smart.js";
 import { progInfo, progMenu } from "../zikir/progress.js";
-import { isDone } from "../library/library.js";
+import { isDone, openCat } from "../library/library.js";
+import { bugunHicri, yaklasanGun } from "../calendar/days.ts";
+import { grp, lnk } from "../../ui/controls.js";
 import { openItem } from "../zikir/reader.js";
 
 function miniler(L) {
@@ -66,8 +68,16 @@ export function renderToday() {
   h.append(lg);
   h.append(
     mk("h1", "lg", "Ana Sayfa"),
-    mk("p", "cap", new Date().toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" })),
+    mk(
+      "p",
+      "cap",
+      [new Date().toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" }), bugunHicri()]
+        .filter(Boolean)
+        .join(" · "),
+    ),
   );
+  const yg = yaklasanGun();
+  if (yg) h.append(grp(lnk("🌙 " + yg.ad, yg.ne, () => openCat("gunler"))));
   if (S.resume && RES && S.last && get(S.last.id)) {
     const x = get(S.last.id),
       n = S.today[x.id] || 0,

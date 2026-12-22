@@ -3770,3 +3770,13 @@ h1.lg,
   white-space: normal;
   margin-bottom: 10px;
 }
+
+/* ===== Aşama 9: Dini günler ===== */
+.dgun .rsub {
+  white-space: normal;
+}
+.dgun b {
+  flex: none;
+  margin-left: 10px;
+  font-variant-numeric: tabular-nums;
+}

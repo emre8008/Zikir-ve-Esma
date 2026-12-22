@@ -29,6 +29,8 @@
 - [ ] GitHub App erişimi; Tanzil "Uthmani" metin dosyası
 - [x] Aşama 7: vakit (yaklaşık hesap), yer seçimi, kıble
 - [x] Aşama 8: namaz vakitleri takvim hatırlatması (.ics)
+- [x] Aşama 9: hicrî tarih ve dini günler
+- [ ] Her yıl Diyanet listesi yayımlanınca dini günleri karşılaştırıp `hijri.ts` > `DOGRULANAN_YIL` artırılmalı
 - [ ] Takvim dosyasını gerçek iPhone ve Android'de denemek (ana ekrandan açılan uygulamada indirme dahil)
 - [ ] Pusulayı gerçek iPhone ve Android'de denemek
 - [ ] Manyetik sapma katsayıları (`times.ts` sapma) 2029 sonunda yenilenmeli
