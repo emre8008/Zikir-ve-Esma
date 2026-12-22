@@ -1,14 +1,15 @@
 // Tarayıcı regresyon testleri. Çalıştırma: npm test (dist-test derlemesini sınar)
 // Gerekli: Playwright + Chromium
+// Safari motoruyla: TARAYICI=webkit npm test
 // Başka bir derlemeyi sınamak için: UYGULAMA=/yol node --test tests/regresyon.test.cjs
 const {test,before,after}=require('node:test'),assert=require('node:assert/strict');
 const http=require('http'),fs=require('fs'),path=require('path');
-const {chromium}=require('playwright');
+const TARAYICI=process.env.TARAYICI||'chromium',motor=require('playwright')[TARAYICI];
 const ROOT=path.resolve(process.env.UYGULAMA||path.join(__dirname,'../dist-test'));
 const MIME={'.html':'text/html','.js':'text/javascript','.json':'application/json','.png':'image/png','.css':'text/css'};
 const SEED={zm2:JSON.stringify({setupDone:true,welcome:false,themeV:2,ts:1})};
 let browser;
-before(async()=>{browser=await chromium.launch()});
+before(async()=>{browser=await motor.launch()});
 after(async()=>{await browser.close()});
 
 // Her test kendi sunucusunu ve tarayıcı profilini kullanır.

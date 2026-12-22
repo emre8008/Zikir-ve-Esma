@@ -9,6 +9,12 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        tarayici: [chromium, webkit]
+    env:
+      TARAYICI: ${{ matrix.tarayici }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,7 +23,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm install --no-save playwright@1.63.0
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps ${{ matrix.tarayici }}
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
