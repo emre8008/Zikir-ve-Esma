@@ -23,7 +23,9 @@ import { asst, smartRoutine } from "../library/smart.js";
 import { autoModeTick, bootSheet, codeSheet, importSheet, modeTile, saveModeSheet } from "./modes.js";
 import { ACH } from "../zikir/progress.js";
 import { onbOpen } from "../onboarding/onboarding.js";
-import { askNotif, notifState, remindSheet } from "../../services/reminders.js";
+import { askNotif, notifState } from "../../services/reminders.js";
+import { remindSheet } from "./reminders.ts";
+import { GUNLER, secilenler } from "../../services/reminder-ics.ts";
 import { checkUpdate, showWelcome } from "../../app/shell.js";
 import { applySym, pickSym } from "../zikir/free-counter.js";
 import { act, extLink, foot, grp, lnk, secT, segRow, slr, slr2, srow, swc } from "../../ui/controls.js";
@@ -643,11 +645,10 @@ export const SUBS = {
         ),
         secT("Takvim"),
         grp(
-          srow("Sabah zikri", mk("span", "rsub", S.rAm)),
-          srow("Akşam zikri", mk("span", "rsub", S.rPm)),
-          act("Saatleri ayarla ve takvime ekle…", remindSheet),
+          ...secilenler().map((x) => srow(x.ad, mk("span", "rsub", x.s), GUNLER[x.g])),
+          act("Hatırlatmaları seç ve takvime ekle…", () => remindSheet(renderSub)),
         ),
-        foot("Namaz vakitleri için hatırlatma: Namaz ekranı › Vakitleri takvime ekle."),
+        foot("Namaz vakitleri Namaz ekranından, kandil ve bayramlar Dini günler ekranından takvime eklenir."),
         secT("Bildirim"),
         grp(
           srow(
@@ -1041,6 +1042,7 @@ export const SUBS = {
     "Sürüm geçmişi",
     (h) => {
       const L = [
+          ["4.1.0-b5", "Hatırlatmalar: günün âyeti, dua, Kur’an, günlük hedef, Cuma ve kendi hatırlatmaların"],
           ["4.1.0-b4", "Yayın hazırlığı"],
           ["4.1.0-b3", "Safari’de klavye odağı; kutlama mesajı “Geri al” düğmesini kapatmıyor"],
           ["4.1.0-b2", "Günün âyeti; istatistiklerde en aktif günler ve Kur’an okuma"],

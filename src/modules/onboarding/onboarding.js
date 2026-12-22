@@ -4,7 +4,8 @@ import { toast } from "../../ui/feedback.js";
 import { applyGlass, applyTheme } from "../../ui/theme.js";
 import { refresh } from "../../app/navigation.js";
 import { tickSwitch } from "../zikir/progress.js";
-import { askNotif, remindSheet } from "../../services/reminders.js";
+import { askNotif } from "../../services/reminders.js";
+import { remindSheet } from "../settings/reminders.ts";
 import { grp, segRow, srow, swc } from "../../ui/controls.js";
 import { THEMES } from "../settings/settings.js";
 
@@ -158,7 +159,7 @@ export function onb3(b) {
     ),
   );
   const b1 = mk("button", "btn", "Takvime hatırlatma ekle");
-  b1.onclick = remindSheet;
+  b1.onclick = () => remindSheet();
   const b2 = mk("button", "btn ghost", "Bildirim iznini şimdi aç (isteğe bağlı)");
   b2.onclick = () => askNotif();
   const w = mk("div", "onbrow");

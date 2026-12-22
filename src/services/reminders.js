@@ -1,10 +1,7 @@
-import { ICONURI, S, dk, save } from "../core/state.js";
-import { TIME_RE } from "../core/schema.js";
-import { downloadText } from "../modules/stats/data.js";
+import { ICONURI, S, save } from "../core/state.js";
 import { mk } from "../ui/dom.js";
 import { toast } from "../ui/feedback.js";
 import { closeSheet, sheet } from "../ui/sheet.js";
-import { grp } from "../ui/controls.js";
 
 /* --- Bildirim izni (bağlam açıklanarak, sen istediğinde ya da ilk hedef tamamlanınca) --- */
 export const NOTIF = () => typeof Notification !== "undefined";
@@ -81,91 +78,5 @@ export function askNotif(why) {
     const c = mk("button", "full", "Şimdi değil");
     c.onclick = closeSheet;
     a.append(c);
-  });
-}
-/* --- Takvim hatırlatması (.ics): tekrarlayan günlük etkinlik + alarm --- */
-export function icsText() {
-  const pad = (n) => String(n).padStart(2, "0"),
-    n = new Date(),
-    stamp =
-      n.getUTCFullYear() +
-      pad(n.getUTCMonth() + 1) +
-      pad(n.getUTCDate()) +
-      "T" +
-      pad(n.getUTCHours()) +
-      pad(n.getUTCMinutes()) +
-      pad(n.getUTCSeconds()) +
-      "Z",
-    day = dk(n).replace(/-/g, "");
-  const ev = (id, title, hm, desc) => {
-    const [h, m] = hm.split(":");
-    return [
-      "BEGIN:VEVENT",
-      "UID:zikirmatik-" + id + "@local",
-      "DTSTAMP:" + stamp,
-      "DTSTART:" + day + "T" + h + m + "00",
-      "DURATION:PT15M",
-      "RRULE:FREQ=DAILY",
-      "SUMMARY:" + title,
-      "DESCRIPTION:" + desc,
-      "BEGIN:VALARM",
-      "TRIGGER:PT0M",
-      "ACTION:DISPLAY",
-      "DESCRIPTION:" + title,
-      "END:VALARM",
-      "END:VEVENT",
-    ];
-  };
-  return (
-    [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//Zikirmatik//TR",
-      "CALSCALE:GREGORIAN",
-      ...ev("sabah", "Sabah zikri", S.rAm, "Zikirmatik: günlük hedefine başla"),
-      ...ev("aksam", "Akşam zikri", S.rPm, "Zikirmatik: günlük hedefini tamamla"),
-      "END:VCALENDAR",
-    ].join("\r\n") + "\r\n"
-  );
-}
-export function remindSheet() {
-  sheet("Takvim hatırlatması", (a) => {
-    const row = (lab, key) => {
-      const r = mk("div", "row"),
-        i = mk("input");
-      i.type = "time";
-      i.value = S[key];
-      i.setAttribute("aria-label", lab);
-      i.onchange = () => {
-        if (TIME_RE.test(i.value)) {
-          S[key] = i.value;
-          save();
-        }
-      };
-      r.style.cssText = "gap:10px;align-items:center";
-      r.append(mk("span", "", lab), i);
-      return r;
-    };
-    a.append(grp(row("Sabah zikri", "rAm"), row("Akşam zikri", "rPm")));
-    const d = mk("button", "full", "Takvim dosyasını indir (.ics)");
-    d.onclick = () => downloadText("zikirmatik-hatirlatma.ics", icsText(), "text/calendar");
-    const c = mk("button", "full", "Metni kopyala");
-    c.onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(icsText());
-        toast("Kopyalandı");
-      } catch (e) {
-        toast("Kopyalama engellendi");
-      }
-    };
-    a.append(
-      d,
-      c,
-      mk(
-        "p",
-        "foot",
-        "iPhone’da dosyayı açınca Takvim “Tümünü Ekle” der. Dosya inmezse metni kopyalayıp “.ics” uzantılı kaydedin. Her gün aynı saatte alarm çalar.",
-      ),
-    );
   });
 }

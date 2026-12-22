@@ -39,6 +39,7 @@
 - [ ] Dini günlere özel dua: kitapta dayanağı olan madde yok; kaynak bulunmadan eklenmez
 - [ ] Dil seçeneği: yalnızca Türkçe
 - [ ] Her yıl Diyanet listesi yayımlanınca dini günleri karşılaştırıp `hijri.ts` > `DOGRULANAN_YIL` artırılmalı
+- [x] Seçilebilir ve kişisel hatırlatmalar (`reminder-ics.ts`)
 - [ ] Takvim dosyasını gerçek iPhone ve Android'de denemek (ana ekrandan açılan uygulamada indirme dahil)
 - [ ] Pusulayı gerçek iPhone ve Android'de denemek
 - [ ] Manyetik sapma katsayıları (`times.ts` sapma) 2029 sonunda yenilenmeli

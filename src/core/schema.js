@@ -134,6 +134,16 @@ export function sanitize(o) {
       case "rPm":
         if (typeof v === "string" && TIME_RE.test(v)) out[k] = v;
         break;
+      case "hatS":
+        out[k] = { ...d };
+        for (const x of Object.keys(d)) if (isObj(v) && TIME_RE.test(v[x])) out[k][x] = v[x];
+        break;
+      case "hatO":
+        out[k] = (Array.isArray(v) ? v : [])
+          .filter((x) => isObj(x) && /^h[0-9a-z]{1,20}$/.test(x.id) && sStr(x.ad, 60).trim() && TIME_RE.test(x.s))
+          .slice(0, 20)
+          .map((x) => ({ id: x.id, ad: sStr(x.ad, 60), s: x.s, g: Math.floor(sNum(x.g, 0, 7, 0)) }));
+        break;
       case "symImg":
         out[k] =
           typeof v === "string" &&
@@ -161,6 +171,7 @@ export function sanitize(o) {
       case "af":
       case "hFav":
       case "vHat":
+      case "hat":
       case "ibSec":
         out[k] = cFlag(v);
         break;
