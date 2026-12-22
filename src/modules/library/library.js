@@ -1,3 +1,4 @@
+import { kullan } from "../../core/usage.ts";
 import { programAyari } from "../zikir/daily-plan.ts";
 import { CATS, I, META, NOTE, ORDER } from "../../content/library.js";
 import { $, S, save } from "../../core/state.js";
@@ -176,6 +177,7 @@ export function backLabel() {
 export function openCat(c, el) {
   if (CATV && c !== CATV && $("p-cat").classList.contains("on")) CATSTACK.push(CATV);
   assignCATV(c);
+  kullan(c);
   assignflt("all");
   renderCat();
   if (!CATV) return;
@@ -211,6 +213,7 @@ export function renderCat() {
     return;
   }
   delete h.dataset.g;
+  if (!c || !c.startsWith("q:")) delete h.dataset.q;
   if (c && c.startsWith("q:")) {
     renderKuranSayfa(c.slice(2));
     return;

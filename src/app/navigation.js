@@ -1,3 +1,4 @@
+import { kullan } from "../core/usage.ts";
 import { $, S } from "../core/state.js";
 import { CATV, ICONS, TAB, PARENT, TABS, assignTAB, isPage, mk } from "../ui/dom.js";
 import { ui } from "../ui/feedback.js";
@@ -49,6 +50,7 @@ export function moveLens() {
 export function goTab(k) {
   if (!isPage(k)) k = "today";
   assignTAB(k);
+  if (k === "prayer" || k === "stats") kullan(k);
   S.lastTab = k;
   closeSub();
   document.querySelectorAll(".tab").forEach((e) => e.classList.toggle("on", e.id === "t-" + k));

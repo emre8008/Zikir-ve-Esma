@@ -15,6 +15,7 @@ import { gununAyetiKarti } from "../quran/daily-verse.ts";
 import { HADIS_VAR, gununHadisKarti } from "../hadith/hadith.ts";
 import { grp, lnk } from "../../ui/controls.js";
 import { openItem } from "../zikir/reader.js";
+import { hizliErisim } from "./shortcuts.ts";
 
 function miniler(L) {
   const hs = mk("div", "hs");
@@ -151,6 +152,7 @@ export function renderToday() {
   hizli.style.cssText = "width:100%;margin:0 0 4px";
   hizli.onclick = () => goTab("count");
   h.append(hizli);
+  if (S.evHiz) h.append(hizliErisim(renderToday));
   const fav = I.filter((x) => S.fav[x.id]);
   if (fav.length) h.append(mk("div", "sec", "Favori zikirlerim"), miniler(fav.slice(0, 8)));
   const RT_DEF = [

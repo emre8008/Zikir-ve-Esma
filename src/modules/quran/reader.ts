@@ -8,8 +8,15 @@ import { openCat, renderCat } from "../library/library.js";
 import { ayetMetni, ESER, sure } from "./text.ts";
 import { okunan, okundu } from "./progress.ts";
 import { metinle, renderFavAyet, renderQuran } from "./quran.ts";
+import { notSheet, notu, renderDefter, renderYerImleri, yerImiSheet, yerImleri } from "./notebook.ts";
 
 const BOY = ["Küçük", "Orta", "Büyük", "Çok büyük"];
+/** Sûre olmayan Kur’an sayfaları */
+const SAYFA: Record<string, ((h: HTMLElement) => void) | undefined> = {
+  fav: (h) => renderFavAyet(h),
+  yer: (h) => renderYerImleri(h),
+  defter: (h) => renderDefter(h),
+};
 /** Açılışta gidilecek âyet; çizildikten sonra temizlenir */
 let hedef = 0,
   acik = 0,
@@ -18,7 +25,7 @@ let hedef = 0,
 export function sureAc(s: number, a = 0): void {
   hedef = a || 1;
   acik = 0;
-  if (CATV && String(CATV).startsWith("q:") && CATV !== "q:fav") {
+  if (/^q:\d/.test(String(CATV))) {
     assignCATV("q:" + s);
     renderCat();
   } else openCat("q:" + s);
@@ -27,13 +34,16 @@ export function sureAc(s: number, a = 0): void {
 export function renderKuranSayfa(k: string): void {
   const h = $("catb") as HTMLElement,
     st = h.scrollTop,
-    fav = k === "fav",
-    no = fav ? 0 : +k;
+    sayfa = SAYFA[k],
+    ayni = h.dataset.q === k,
+    no = sayfa ? 0 : +k;
+  h.dataset.q = k;
   h.innerHTML = "";
   ($("cnt2") as HTMLElement).textContent = "Kur’an";
-  if (fav) {
+  if (sayfa) {
     acik = 0;
-    renderFavAyet(h);
+    sayfa(h);
+    h.scrollTop = ayni ? st : 0;
     return;
   }
   metinle(h, () => {
@@ -73,14 +83,24 @@ function sureCiz(h: HTMLElement, no: number): void {
   s.bas.forEach((x, i) => h.append(mk("p", i ? "kan kbas2" : "kbas", x)));
   s.ayet.forEach((v, i) => {
     const a = i + 1,
+      im = yerImleri(no, a),
       d = mk("article", "ayet" + (a <= okunan(no) ? " okundu" : "")),
-      b = mk("button", "ano", (S.kFav[no + ":" + a] ? "★ " : "") + a);
+      b = mk("button", "ano", (S.kFav[no + ":" + a] ? "★ " : "") + (im.length ? "🔖 " : "") + a),
+      nt = notu(no, a);
     d.dataset.a = String(a);
-    b.setAttribute("aria-label", `${a}. âyet, seçenekler`);
+    b.setAttribute(
+      "aria-label",
+      `${a}. âyet${im.length ? ", yer imi: " + im.map((y) => y.ad).join(", ") : ""}, seçenekler`,
+    );
     b.onclick = () => ayetSheet(no, a);
     d.append(b);
     if (S.kGor !== "anlam") d.append(mk("p", "kok", v[0]));
     if (S.kGor !== "okunus") d.append(anlam(v[1]));
+    if (nt) {
+      const n = mk("div", "notum");
+      n.append(mk("b", "", "Benim notum"), mk("p", "", nt));
+      d.append(n);
+    }
     h.append(d);
   });
   const tamam = okunan(no) >= s.ayet.length,
@@ -98,8 +118,8 @@ const gec = (t: string, n: number): HTMLElement => {
   b.onclick = () => sureAc(n);
   return b;
 };
-function yenile(): void {
-  renderCat();
+export function yenile(): void {
+  if (CATV) renderCat();
   renderQuran();
 }
 function isaretle(s: number, a: number): void {
@@ -123,6 +143,8 @@ export function ayetSheet(s: number, a: number): void {
           closeSheet();
           yenile();
         }),
+        act(notu(s, a) ? "Notumu düzenle" : "Not yaz", () => notSheet(s, a)),
+        act("Yer imi koy", () => yerImiSheet(s, a)),
         ...(a > okunan(s) ? [act("Buraya kadar okudum", () => isaretle(s, a))] : []),
         act("Kopyala", () => {
           closeSheet();
@@ -140,9 +162,9 @@ export function ayetSheet(s: number, a: number): void {
     p.append(b);
   });
 }
-function kopyala(t: string): void {
+export function kopyala(t: string, oldu = "Âyet kopyalandı"): void {
   const olmadi = () => toast("Kopyalanamadı");
-  if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast("Âyet kopyalandı"), olmadi);
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast(oldu), olmadi);
   else olmadi();
 }
 function ayarSheet(): void {
@@ -175,7 +197,7 @@ function ayarSheet(): void {
 /** Gece görünümü yalnızca sûre okuma ekranında geçerlidir */
 export function geceUygula(): void {
   const c = String(CATV || "");
-  ($("p-cat") as HTMLElement).classList.toggle("gece", !!S.kGece && c.startsWith("q:") && c !== "q:fav");
+  ($("p-cat") as HTMLElement).classList.toggle("gece", !!S.kGece && /^q:\d/.test(c));
 }
 /** Ekranın üstündeki âyeti "kaldığın yer" olarak saklar */
 function yeriKaydet(): void {

@@ -24,3 +24,4 @@
 - 2026-12-22 Kullanıcı: kişiye özel giriş ve yönetici paneli istiyor. Seçimleri: internet hesabı (Supabase), herkes kayıt olabilir, panelde kişilerin zikir sayıları (yalnızca onay verenlerin).
 - 2026-12-22 Teknik: iki ayrı onay var (hesapta saklama, sayıları yöneticiyle paylaşma); geri alınınca veri silinir. Yönetici kayıt içeriğini göremez. İbadet işaretleri (`ib`) hesaba gönderilmez. Kurallar istemcide değil veritabanında uygulanır.
 - 2026-12-22 Kullanıcı: hesaplar ve yönetici paneli için "Şimdilik dursun para harcamayalım". Kullanıcı yeniden istemeden devam edilmez; ücretli hizmet açılmaz.
+- 2026-12-22 Kullanıcı üç geliştirme seçti: akıllı hızlı erişim, Kur'an kişisel okuma defteri, çoklu yer imi. Teknik: kısayol sırası saat ve açılış sayılarından cihazda hesaplanır (`S.hizN`); notlar (`S.kNot`) hesaba gönderilmez, sûrede "Benim notum" başlığıyla kitap metninden ayrılır, paylaşılan âyet metnine girmez.

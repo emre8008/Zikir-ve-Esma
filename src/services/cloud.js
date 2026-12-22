@@ -23,8 +23,8 @@ export function cloudSave() {
   }
   cbusy = true;
   try {
-    // İbadet işaretleri yalnızca cihazda ve kullanıcının kendi yedeğinde kalır
-    CLOUD.set({ d: JSON.stringify({ ...S, ib: undefined }), ts: S.ts || Date.now() })
+    // İbadet işaretleri ve okuma defteri yalnızca cihazda ve kullanıcının kendi yedeğinde kalır
+    CLOUD.set({ d: JSON.stringify({ ...S, ib: undefined, kNot: undefined }), ts: S.ts || Date.now() })
       .then(() => {
         CSTAT = "ok";
       })

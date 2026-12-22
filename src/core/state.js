@@ -125,6 +125,12 @@ export let S = {
   evNamaz: true,
   evHadis: true,
   evAyet: true,
+  evHiz: true,
+  /** Hızlı erişim: kişinin seçtikleri (boşsa otomatik) ve ekran açılış sayıları (src/core/usage.ts)
+   * @type {string[]} */
+  hizS: [],
+  /** @type {Record<string, number>} */
+  hizN: {},
   /** Vakitten kaç dakika önce uyarılsın */
   vOnce: 10,
   /** @type {{ s: number, a: number, ts: number } | null} */
@@ -137,6 +143,12 @@ export let S = {
   /** @type {Record<string, number>} */
   kGun: {},
   kHed: 0,
+  /** Okuma defteri: "2:255" → not. Hesap eşitlemesine gönderilmez.
+   * @type {Record<string, { t: string, ts: number }>} */
+  kNot: {},
+  /** Adlandırılmış yer imleri
+   * @type {{ id: string, ad: string, s: number, a: number, ts: number }[]} */
+  kYer: [],
   kSira: "mushaf",
   kGor: "ikisi",
   kGece: false,

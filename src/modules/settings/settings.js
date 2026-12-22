@@ -693,6 +693,7 @@ export const SUBS = {
         secT("Ana Sayfa"),
         grp(
           srow("Sıradaki namaz", swc("evNamaz")),
+          srow("Hızlı erişim", swc("evHiz")),
           srow("Günün âyeti", swc("evAyet")),
           ...(HADIS_VAR ? [srow("Günün hadisi", swc("evHadis"))] : []),
         ),
@@ -811,6 +812,10 @@ export const SUBS = {
           [
             "İbadet takibi",
             "İsteğe bağlıdır ve kapalı gelir. İşaretler yalnızca bu cihazda ve kendi aldığınız yedekte bulunur; hesap kaydına gönderilmez.",
+          ],
+          [
+            "Okuma defteri ve hızlı erişim",
+            "Âyetlere yazdığınız notlar yalnızca bu cihazda ve kendi aldığınız yedekte bulunur; hesap kaydına gönderilmez. Hızlı erişim, açtığınız ekranları bu cihazda sayar.",
           ],
           ["Görseller", "Yüklediğiniz sembol görseli yalnızca sizde saklanır."],
           ["Silme", "Ayarlar > Veriler > Tüm verileri sil: cihazdaki tüm kayıtlar ve varsa hesap kaydı silinir."],
@@ -1042,6 +1047,7 @@ export const SUBS = {
     "Sürüm geçmişi",
     (h) => {
       const L = [
+          ["4.1.0-b8", "Hızlı erişim, Kur’an okuma defteri ve birden çok yer imi"],
           ["4.1.0-b7", "İlk açılışta şehir seçimi; alt menü daha okunaklı"],
           ["4.1.0-b6", "Şifa âyetleri"],
           ["4.1.0-b5", "Hatırlatmalar: günün âyeti, dua, Kur’an, günlük hedef, Cuma ve kendi hatırlatmaların"],

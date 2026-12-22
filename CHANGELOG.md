@@ -1,4 +1,9 @@
 # Değişiklik Günlüğü
+## 4.1.0-b8 (yayınlanmadı)
+- Ana Sayfa: hızlı erişim; saate ve kullanıma göre dört kısayol ya da kişinin kendi seçimi, gizlenebilir
+- Kur'an: âyetlere kişisel not (okuma defteri), notlarda arama ve paylaşma; hesap eşitlemesine gönderilmez
+- Kur'an: adlandırılmış en fazla 10 yer imi; taşıma, yeniden adlandırma, silme, geri alma
+
 ## 4.1.0-b7 (yayınlanmadı)
 - İlk kullanım tanıtımına isteğe bağlı şehir seçimi eklendi
 - Alt menü bütün temalarda kartların üzerinde de okunuyor

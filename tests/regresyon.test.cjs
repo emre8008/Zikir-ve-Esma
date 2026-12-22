@@ -308,11 +308,11 @@ T('ibadet takibi: kapalı gelir, işaretler kalıcı, geçmiş gün, özet, yarg
   const r=await p.evaluate(()=>[temizIsaret({'2026-01-01':'xio<','kötü':'i','2026-01-02':5}),mergeState({ib:{'2026-01-01':'i'},ts:1},{ib:{'2026-01-01':'or'},ts:2}).ib,mergeState({ib:{'2026-01-01':'i'},ts:1},{ts:2}).ib]);assert.deepEqual(r,[{'2026-01-01':'io'},{'2026-01-01':'ior'},{'2026-01-01':'i'}])});
 
 T('hesap kaydına ibadet işaretleri gönderilmez',async({sayfa})=>{const p=await sayfa();await p.addInitScript(()=>{window.__g=[];const doc={get:async()=>({exists:false}),set:async o=>{window.__g.push(o.d)}};window.claude={use:async k=>k==='db'?{collection:()=>({doc:()=>doc})}:{id:async()=>'u1'}}});await p.goto('/');await p.waitForFunction(()=>window.__g.length>0);await p.evaluate(()=>{S.ibAc=true;S.ib={[day()]:'ior'};S.goal=777;save();cloudSave()});await p.waitForFunction(()=>__g.some(x=>JSON.parse(x).goal===777));
-  assert.equal(await p.evaluate(()=>__g.some(x=>'ib' in JSON.parse(x))),false)});
+  assert.equal(await p.evaluate(()=>__g.some(x=>{const o=JSON.parse(x);return'ib' in o||'kNot' in o})),false)});
 
 T('yedek: dolu bir kaydın tamamı boş uygulamaya kayıpsız döner',async({sayfa})=>{const p=await sayfa();await p.goto('/');
   const [yedek,once,ars]=await p.evaluate(async()=>{const g=day(),A={};for(const[k,v]of Object.entries(DEF_S)){if(ENUM[k])A[k]=ENUM[k].find(x=>x!==v)??v;else if(RANGE[k]&&!['ts','schema','themeV'].includes(k))A[k]=v===RANGE[k][0]?RANGE[k][0]+1:RANGE[k][0];else if(typeof v==='boolean')A[k]=!v}
-    Object.assign(S,sanitize({...A,day:g,today:{i1:5,t4:2},all:{i1:105,t4:9},hist:{[g]:7,'2026-01-05':100},log:{'2026-12-01':{i1:3}},fav:{i1:1},hFav:{'5516':1},kFav:{'2:255':1},kIl:{'2':40},kGun:{'2026-12-01':12},kBit:['2026-11-01'],kSon:{s:2,a:40,ts:5},vHat:{asr:1},hat:{cuma:1},hatS:{ayet:'06:15'},hatO:[{id:'h1',ad:'Deneme',s:'14:20',g:3}],ib:{'2026-12-01':'ior',[g]:'y'},ibSec:{oruc:1},tg:{i1:33},notes:{i1:'not'},rAm:'05:10',rPm:'19:20',folders:[{id:'f1',name:'Klasör',items:['i1','t4']}],recent:['i1']}));S.ibAc=true;save();flush();
+    Object.assign(S,sanitize({...A,day:g,today:{i1:5,t4:2},all:{i1:105,t4:9},hist:{[g]:7,'2026-01-05':100},log:{'2026-12-01':{i1:3}},fav:{i1:1},hFav:{'5516':1},kFav:{'2:255':1},kNot:{'2:255':{t:'notum',ts:3}},kYer:[{id:'y1',ad:'Hatim',s:2,a:9,ts:4}],hizS:['k:sabah','q:yer'],hizN:{'sabah|fav':3},kIl:{'2':40},kGun:{'2026-12-01':12},kBit:['2026-11-01'],kSon:{s:2,a:40,ts:5},vHat:{asr:1},hat:{cuma:1},hatS:{ayet:'06:15'},hatO:[{id:'h1',ad:'Deneme',s:'14:20',g:3}],ib:{'2026-12-01':'ior',[g]:'y'},ibSec:{oruc:1},tg:{i1:33},notes:{i1:'not'},rAm:'05:10',rPm:'19:20',folders:[{id:'f1',name:'Klasör',items:['i1','t4']}],recent:['i1']}));S.ibAc=true;save();flush();
     await arsivYaz({kayitlar:[],gunler:{'2025-03-03':{i1:44}}},false);const a=await arsivOku();return[exportJSON(a),sanitize(S),a.gunler]});
   await p.evaluate(async()=>{Object.keys(localStorage).forEach(k=>localStorage.removeItem(k));await arsivSil();assignNOSAVE(true)});await p.reload();assert.deepEqual(await p.evaluate(()=>S.ib),{});
   const [ok,sonra,ars2]=await p.evaluate(async y=>{const o=importData(y,'replace');await new Promise(r=>setTimeout(r,600));return[o,sanitize(S),(await arsivOku()).gunler]},yedek);assert.equal(ok,true);
@@ -405,4 +405,43 @@ T('şehir penceresinden vazgeçilince Namaz sekmesindeki konum düğmesi yine ç
 
 T('ayar alt ekranlarında açıklamalar yarıda kesilmez, yatay taşma olmaz',async({sayfa})=>{const p=await sayfa();await p.goto('/');
   assert.deepEqual(await p.evaluate(()=>{goTab('set');const k=[];for(const s of Object.keys(SUBS)){openSub(s);const h=document.getElementById('subb');if(h.scrollWidth>h.clientWidth)k.push(s+' taşma');h.querySelectorAll('.rsub').forEach(e=>{if(e.scrollWidth>e.clientWidth+1)k.push(s+': '+e.textContent.slice(0,40))})}return k}),[])},{ctx:{viewport:{width:320,height:568}}});
+
+T('okuma defteri: not yazılır, sûrede ayrı görünür, aranır, silinip geri alınır; paylaşımda kitap metni yok',async({sayfa})=>{const p=await sayfa();
+  await p.addInitScript(()=>{navigator.share=async o=>{window.__p=o.text}});await p.goto('/');await p.evaluate(async()=>{await kuranYukle();goTab('quran');sureAc(1)});
+  const not=async(a,t)=>{await p.getByRole('button',{name:new RegExp('^'+a+'\\. âyet.*seçenekler')}).click();await p.getByRole('button',{name:/^(Not yaz|Notumu düzenle)$/}).click();await p.getByRole('textbox',{name:'Notum'}).fill(t);await p.getByRole('button',{name:'Kaydet'}).click()};
+  await not(2,'<b>şükür</b> üzerine');await p.locator('.ayet[data-a="2"] .notum').getByText('<b>şükür</b> üzerine').waitFor();await p.locator('.notum').getByText('Benim notum').waitFor();
+  for(const a of[3,4,5,6])await not(a,'not '+a);await p.evaluate(()=>flush());await p.reload();await p.evaluate(()=>goTab('quran'));
+  await p.getByRole('button',{name:/Okuma defterim/}).click();assert.equal(await p.locator('#catb .gkart').count(),5);
+  await p.getByLabel('Notlarımda ara').fill('ŞÜKÜR');assert.equal(await p.locator('#catb .gkart').count(),1);
+  await p.getByRole('button',{name:/notunu düzenle/}).click();await p.getByRole('button',{name:'Notu sil'}).click();assert.equal(await p.evaluate(()=>'1:2' in S.kNot),false);
+  await p.getByRole('button',{name:'Geri al'}).click();assert.equal(await p.evaluate(()=>S.kNot['1:2'].t),'<b>şükür</b> üzerine');
+  await p.getByRole('button',{name:'Defteri metin olarak paylaş'}).click();const r=await p.evaluate(()=>[window.__p,duzAnlam(sure(1).ayet[1]),ayetMetni(1,2)]);assert.ok(r[0].includes('şükür')&&r[0].includes('1:2')&&!r[0].includes(r[1]));assert.ok(!r[2].includes('şükür'));
+  await p.getByRole('button',{name:/1:2, sûrede aç/}).click();await p.locator('.ayet[data-a="2"]').waitFor();await p.click('#cback');await p.getByRole('heading',{name:'Okuma defterim'}).waitFor()});
+
+T('yer imleri: birden çok, taşınır, adı değişir, silinip geri alınır; kaldığın yerden bağımsız',async({sayfa})=>{const p=await sayfa();await p.goto('/');
+  const koy=async(s,a)=>{await p.evaluate(async([s,a])=>{await kuranYukle();goTab('quran');sureAc(s,a)},[s,a]);await p.getByRole('button',{name:new RegExp('^'+a+'\\. âyet.*seçenekler')}).click();await p.getByRole('button',{name:'Yer imi koy'}).click()};
+  const yeni=async ad=>{await p.getByLabel('Yer imi adı').fill(ad);await p.locator('#asheet .full').getByText('Yer imi koy').click()};
+  await koy(2,20);await yeni('Hatim');await koy(36,5);await yeni('Ailece');await p.getByRole('button',{name:/^5\. âyet, yer imi: Ailece, seçenekler/}).waitFor();
+  await koy(3,10);await p.locator('#asheet').getByRole('button',{name:/Hatim/}).click();const al=()=>p.evaluate(()=>S.kYer.map(y=>y.ad+' '+y.s+':'+y.a).sort());
+  assert.deepEqual(await al(),['Ailece 36:5','Hatim 3:10']);await p.getByRole('button',{name:'Geri al'}).click();assert.deepEqual(await al(),['Ailece 36:5','Hatim 2:20']);
+  await p.evaluate(()=>{flush()});await p.reload();await p.evaluate(()=>goTab('quran'));await p.getByRole('button',{name:/^Yer imleri/}).click();assert.equal(await p.locator('#catb .gkart').count(),2);
+  await p.getByRole('button',{name:'Ailece, düzenle'}).click();await p.getByLabel('Yer imi adı').fill('Akşam');await p.getByRole('button',{name:'Adı kaydet'}).click();
+  await p.getByRole('button',{name:'Akşam, düzenle'}).click();await p.getByRole('button',{name:'Yer imini sil'}).click();assert.deepEqual(await al(),['Hatim 2:20']);await p.getByRole('button',{name:'Geri al'}).click();assert.equal((await al()).length,2);
+  await p.getByRole('button',{name:'Hatim, buradan oku'}).click();await p.waitForTimeout(700);const y=await p.evaluate(()=>[S.kSon.s,S.kSon.a,document.querySelector('.ayet[data-a="20"]').getBoundingClientRect().top]);assert.deepEqual(y.slice(0,2),[2,20]);assert.ok(y[2]>0&&y[2]<300);
+  const m=await p.evaluate(()=>{const y=(id,ad,ts)=>({id,ad,s:1,a:1,ts});const M=mergeState({ts:1,kNot:{'1:1':{t:'yeni',ts:9}},kYer:[y('y1','yeni',9)]},{ts:2,kNot:{'1:1':{t:'eski',ts:3},'1:2':{t:'b',ts:1}},kYer:[y('y1','eski',3),y('y2','iki',1)]});
+    return[M.kNot['1:1'].t,Object.keys(M.kNot).length,M.kYer.map(x=>x.ad),sanitize({kNot:{'115:1':{t:'a'},'1:1':{t:' '},'1:3':'x','__proto__':{t:'a'}},kYer:[{id:'x',ad:'a',s:1,a:1},{id:'y1',ad:'',s:1,a:1},{id:'y2',ad:'b',s:0,a:1}],hizS:['a','<x>',5,'a'],hizN:{'öğle|x':3,'gece|fav':2}})]});
+  assert.deepEqual(m,['yeni',2,['yeni','iki'],{kNot:{},kYer:[],hizS:['a'],hizN:{'gece|fav':2}}])});
+
+T('hızlı erişim: saate ve kullanıma göre dizilir, elle seçilir, gizlenir; her kısayol açılır',async({sayfa})=>{const p=await sayfa();await p.goto('/');
+  const ad=d=>p.evaluate(d=>hizliListe(d).map(x=>x.id),d);
+  assert.ok((await ad('sabah')).includes('k:sabah'));assert.ok((await ad('gece')).includes('k:aksam'));assert.ok(!(await ad('sabah')).includes('k:aksam'));assert.equal(await p.locator('.hizb').count(),4);
+  await p.evaluate(()=>{for(let i=0;i<6;i++){openCat('gunler');closeCat(true)}});assert.ok((await ad(await p.evaluate(()=>dilim()))).includes('gunler'));
+  await p.evaluate(()=>{for(let i=0;i<200;i++)kullan('fav')});assert.ok(await p.evaluate(()=>Object.values(S.hizN).every(n=>n<=40)));
+  const b=await p.evaluate(()=>{S.kYer=[{id:'y1',ad:'a',s:1,a:1,ts:1}];S.kNot={'1:1':{t:'a',ts:1}};const E=[];for(const x of['kuran','k:sabah','k:aksam','k:namaz','k:gunluk','fav','q:yer','q:defter','q:fav','k:kor','k:huzur','k:peygamber','sifa','gunler','prayer','stats','ibadet']){S.hizS=[x];const L=hizliListe();if(L.length!==1){E.push(x);continue}goTab('today');L[0].ac();if(!document.querySelector('.page.on, .tab.on h1'))E.push(x);closeCat(true)}S.hizS=[];goTab('today');return E});assert.deepEqual(b,[]);
+  await p.getByRole('button',{name:'Hızlı erişimi düzenle'}).click();for(const n of['Dini günler','Şifa âyetleri','Favori âyetler','İstatistikler','Korunma duaları'])await p.locator('#asheet').getByRole('button',{name:new RegExp(n)}).click();
+  await p.getByText('En fazla 4 kısayol seçilebilir').waitFor();await p.locator('#asheet .full').getByText('Tamam').click();assert.deepEqual((await p.locator('.hizb span:last-child').allTextContents()),['Dini günler','Şifa âyetleri','Favori âyetler','İstatistikler']);
+  await p.evaluate(()=>{goTab('set');openSub('ibadet')});await p.getByRole('switch',{name:'Hızlı erişim'}).click();await p.evaluate(()=>goTab('today'));assert.equal(await p.locator('.hizli').count(),0)});
+
+T('hızlı erişim, defter ve yer imleri dar ekran ve büyük yazıda taşmaz',async({sayfa})=>{const p=await sayfa();await p.goto('/');
+  const r=await p.evaluate(async()=>{await kuranYukle();S.uiz=130;S.fsTr=3;S.fsMe=3;S.kSon={s:2,a:286,ts:1};S.kNot={'2:282':{t:'uzunkelime'.repeat(30),ts:1}};S.kYer=[{id:'y1',ad:'ÇokUzunBoşluksuzYerİmiAdıDenemesiKırkHane',s:2,a:282,ts:1}];save();applyAll();goTab('today');const K=[],b=q=>{const e=document.querySelector(q);if(e.scrollWidth>e.clientWidth)K.push(q+CATV)};b('#today');goTab('quran');b('#quran');for(const k of['q:defter','q:yer']){openCat(k);b('#catb')}sureAc(2,282);b('#catb');return K});assert.deepEqual(r,[])},{ctx:{viewport:{width:320,height:568}}});
 });
