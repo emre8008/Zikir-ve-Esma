@@ -50,3 +50,18 @@ kaynak adı, bağlantı, alındığı tarih, tür, telif/kullanım durumu, doğr
 - 11 söz `dusunceler.ts` > `SOZLER`: Yunus Emre (2), Platon Savunma 38a, Hacı Bayram-ı Velî, Epiktetos 5, Mesnevî 3:1259 (hikâye özeti), Laozi 33, Marcus Aurelius 6.6, Seneca (2), Gazâlî Kimyâ-yı Saâdet. Yerleri arama sonuçlarındaki metinlerle doğrulandı; kitap sitelerinin çoğu bu ortamdan açılamadı. Çeviriler uygulamaya aittir (telifli çeviri kopyalanmadı).
 - EKLENMEDİ: "İncinsen de incitme" (Hacı Bektaş; Makâlât'ta yeri gösterilemedi) ve "Ya olduğun gibi görün" (Mevlânâ; eserlerinde yeri doğrulanamadı).
 - Konulardaki 16 âyet bağlantısı uygulamadaki Kur'an metninden okunarak konuyla karşılaştırıldı.
+- Ney kaydı: Freesound 115614 "Segah-Ney.wav" (xserra), CC BY 4.0; sayfadaki lisans bağlantısı 2026-12-23'te denetlendi.
+
+## Gönül Sözleri (`src/content/sozler`, ham hâli `tools/sozler`)
+| Metin | Nereden | Söz | İşaret |
+|---|---|---|---|
+| Attâr, Tezkiretü'l-Evliyâ (27 kişi) | [Ganjoor](https://ganjoor.net) | 169 | Rivayet |
+| Ensârî Münâcâtnâme, Bâbâ Tâhir | Ganjoor | 25 | Rivayet |
+| Mesnevî, Dîvân-ı Kebîr, Gazâlî Kimyâ-yı Saâdet, Sâdî Gülistân 8, Şebüsterî Gülşen-i Râz | Ganjoor | 60 | Eserden |
+| Yunus Emre, Eşrefoğlu Rûmî, İbrahim Hakkı Tefvîznâme | [Vikikaynak](https://tr.wikisource.org) | 51 | Eserden |
+| Yunus "İlim ilim bilmektir", Hacı Bayram-ı Velî | `dusunceler.ts` için daha önce doğrulananlar | 2 | Eserden |
+
+- 305 sözün asıl metin parçası kaynak metinde harf harf arandı (`tools/sozler/denetle.py`): 305 bulundu, 0 eksik. Bu denetim parçanın varlığını gösterir; çevirinin doğruluğunu göstermez.
+- Farsçadan Türkçeye çeviriler bu projede yapıldı, uzman denetiminden geçmedi. Soru, tefekkür ve adım metinleri de uygulama için yazıldı.
+- Vikikaynak metinleri eleştirel baskı değildir; nüsha farkları olabilir. Tefvîznâme sayfasında "kaynaksız" uyarısı var.
+- Doğrulanamayan 11 söz: "Gel, gel, ne olursan ol", "Hamdım, piştim, yandım" Ganjoor'daki Mesnevî ve Dîvân aramasında, "Yaradılanı hoş gör" incelenen Yunus şiirlerinde bulunamadı; ötekiler için kaynak bulunamadı. Bu, sözün ona ait olmadığını kanıtlamaz.

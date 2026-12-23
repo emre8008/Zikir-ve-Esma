@@ -1,6 +1,6 @@
 import { goTab } from "./navigation.js";
 import { $, S } from "../core/state.js";
-import { gununDusuncesi, gununSorusu, imza } from "../modules/self/daily.ts";
+import { simdikiSoz } from "../core/soz-sirasi.ts";
 import { KALP, mk, PARENT, TAB, VER, assignWEL } from "../ui/dom.js";
 import { toast, toastUndo } from "../ui/feedback.js";
 import { closeSheet } from "../ui/sheet.js";
@@ -14,13 +14,9 @@ export function showWelcome(force) {
   assignWEL(true);
   const w = $("welcome");
   $("wlogo").innerHTML = KALP;
-  // Bir gün düşünce, bir gün soru
-  const x = gununDusuncesi();
-  $("wdus").replaceChildren(
-    ...(new Date().getDate() % 2
-      ? [mk("p", "serif", x.t), mk("small", "", imza(x))]
-      : [mk("small", "", "Günün sorusu"), mk("p", "serif", gununSorusu())]),
-  );
+  // Her açılışta başka bir gönül sözü; Ana Sayfa’daki kartta da aynı söz durur
+  const x = simdikiSoz(60_000);
+  $("wdus").replaceChildren(mk("p", "serif", x.t), mk("small", "", x.kim));
   w.classList.remove("out");
   w.classList.add("on");
   const b = $("wbar");

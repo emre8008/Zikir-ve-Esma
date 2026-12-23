@@ -173,6 +173,7 @@ export function sanitize(o) {
       case "af":
       case "hFav":
       case "dFav":
+      case "szFav":
       case "vHat":
       case "hat":
       case "ibSec":
@@ -390,6 +391,7 @@ export function mergeState(L, R, rNew) {
   M.notes = Object.assign({}, A.notes, B.notes);
   M.kFav = Object.assign({}, A.kFav, B.kFav);
   M.dFav = Object.assign({}, A.dFav, B.dFav);
+  M.szFav = Object.assign({}, A.szFav, B.szFav);
   M.hFav = Object.assign({}, A.hFav, B.hFav);
   // Aynı âyetin notu ya da aynı yer imi iki yerde değiştiyse son yazılan kalır
   M.kNot = Object.assign({}, A.kNot);

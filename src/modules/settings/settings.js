@@ -1,3 +1,4 @@
+import { acilir } from "../../ui/controls.js";
 import { neyGuncelle } from "../../services/ney.ts";
 import { openCat } from "../library/library.js";
 import { yaziSayilari } from "../self/journal.ts";
@@ -138,24 +139,12 @@ export function picker(key, title, map) {
   });
 }
 export const THEMES = [
-  [
-    "gece",
-    "Gece Altın",
-    "Siyah, lacivert ve mat altın; ağırbaşlı, premium",
-    "linear-gradient(150deg,#070a14,#16224d 62%,#d9b86f)",
-    "yeni",
-  ],
-  [
-    "huzur",
-    "Huzur",
-    "Beyaz, krem ve yumuşak yeşil; sade ve ferah",
-    "linear-gradient(150deg,#ffffff,#e3eee7 62%,#2f6f55)",
-    "yeni",
-  ],
+  ["gece", "Semâ", "Gece laciverti ve mat altın", "linear-gradient(150deg,#070a14,#16224d 62%,#d9b86f)", "yeni"],
+  ["huzur", "Seher", "Beyaz, krem ve yumuşak yeşil", "linear-gradient(150deg,#ffffff,#e3eee7 62%,#2f6f55)", "yeni"],
   [
     "nakis",
-    "Nakış",
-    "Geleneksel geometrik nakış, zümrüt ve altın",
+    "Dergâh",
+    "Geleneksel nakış, zümrüt ve altın",
     "linear-gradient(150deg,#0a2e2c,#154c47 62%,#e0bb6c)",
     "yeni",
   ],
@@ -164,7 +153,7 @@ export const THEMES = [
     "Dinamik",
     "Modern, canlı; camgöbeği ve mor vurgu",
     "linear-gradient(150deg,#0a0e14,#16203a 55%,#6ee7f0 80%,#8b7cff)",
-    "yeni",
+    "klasik",
   ],
   [
     "emerald",
@@ -173,7 +162,7 @@ export const THEMES = [
     "linear-gradient(150deg,#12806c,#0a4f43,#04251f)",
     "klasik",
   ],
-  ["cream", "Krem", "Sıcak krem zemin, derin zümrüt vurgu", "linear-gradient(150deg,#fffaf0,#efe3c8)", "klasik"],
+  ["cream", "Sükûn", "Sıcak krem zemin, zümrüt vurgu", "linear-gradient(150deg,#fffaf0,#efe3c8)", "yeni"],
   ["light", "Açık", "Sade açık tema", "linear-gradient(150deg,#ffffff,#e4ecea)", "klasik"],
   ["dark", "Koyu", "Koyu gri tema", "linear-gradient(150deg,#2c2c2f,#111112)", "klasik"],
   ["amoled", "AMOLED siyah", "Saf siyah; OLED ekranda pil tasarrufu", "#000", "klasik"],
@@ -182,8 +171,8 @@ export const THEMES = [
 export function themeSheet() {
   sheet("Tema", (a) => {
     [
-      ["yeni", "Yeni · 4.0"],
-      ["klasik", "Klasik"],
+      ["yeni", "Tasavvufî"],
+      ["klasik", "Diğer"],
     ].forEach(([gk, gt]) => {
       a.append(mk("div", "tgroup", gt));
       const g = mk("div", "group");
@@ -212,13 +201,13 @@ export function themeSheet() {
 }
 export const THN = {
     emerald: "Zümrüt cam",
-    cream: "Krem",
+    cream: "Sükûn",
     light: "Açık",
     dark: "Koyu",
     amoled: "AMOLED siyah",
-    gece: "Gece Altın",
-    huzur: "Huzur",
-    nakis: "Nakış",
+    gece: "Semâ",
+    huzur: "Seher",
+    nakis: "Dergâh",
     teknoloji: "Dinamik",
     auto: "Otomatik",
   },
@@ -372,7 +361,7 @@ export const SUBS = {
           srow("Arka planda ney", swc("ney", neyGuncelle), "İlk dokunuşta başlar; Kur’an okurken susar"),
           slr("Ney sesi", "neyV", 5, 100, neyGuncelle, (v) => "%" + v),
         ),
-        foot("Ezgi ve ses uygulamada üretilir; kayıt değildir, internet kullanmaz."),
+        foot("Gerçek ney icrası: SegahNey atölyesi, İzmir. Kayıt: xserra, Freesound (CC BY 4.0)."),
         secT("Sesler"),
         grp(
           lnk("Tık sesi", TICKS[S.sTick][0], () => picker("sTick", "Tık sesi", TICKS)),
@@ -711,6 +700,7 @@ export const SUBS = {
       h.append(
         mk("p", "cap", "Ana Sayfa’da görmek istediklerini seç. Kapattığın bölüm silinmez; menüden yine açılır."),
         grp(
+          srow("Gönül Sözleri", swc("evSoz")),
           srow("Günün sorusu", swc("evSoru")),
           srow("Günün düşüncesi", swc("evDus")),
           srow("Zikir hedefi ve sayaç", swc("evZikir")),
@@ -862,27 +852,37 @@ export const SUBS = {
     (h) => {
       const s = statsData(),
         grid = mk("div", "sg");
+      const yaz = (v) => (typeof v === "number" ? v.toLocaleString(NL()) : v);
       [
         ["Bugün", s.today],
-        ["Dün", s.yesterday],
         ["Son 7 gün", s.week],
         ["Son 30 gün", s.month],
-        ["Bu yıl", s.year],
         ["Toplam", s.total],
-        ["Aktif gün", s.activeDays],
-        ["Günlük ortalama", s.avg],
-        ["En iyi gün", s.best.n ? s.best.n.toLocaleString(NL()) + " · " + s.best.date.slice(5) : "—"],
-        ["Seri / en uzun", s.streak + " / " + s.bestStreak],
-        [
-          s.goalRate ? "Hedefe ulaşılan gün (" + s.goalRate.dolan + "/" + s.goalRate.gun + ")" : "Hedefe ulaşılan gün",
-          s.goalRate ? "%" + s.goalRate.yuzde : "—",
-        ],
       ].forEach(([k, v]) => {
         const c = mk("div", "sc");
-        c.append(mk("b", "", typeof v === "number" ? v.toLocaleString(NL()) : v), mk("span", "", k));
+        c.append(mk("b", "", yaz(v)), mk("span", "", k));
         grid.append(c);
       });
-      h.append(grid, foot("Hedef oranı, son 30 günün şu anki günlük hedefinle (" + S.goal + ") karşılaştırmasıdır."));
+      h.append(
+        grid,
+        acilir("Ayrıntılar", [
+          grp(
+            ...[
+              ["Dün", s.yesterday],
+              ["Bu yıl", s.year],
+              ["Aktif gün", s.activeDays],
+              ["Günlük ortalama", s.avg],
+              ["En iyi gün", s.best.n ? s.best.n.toLocaleString(NL()) + " · " + s.best.date.slice(5) : "—"],
+              ["Seri / en uzun", s.streak + " / " + s.bestStreak],
+              [
+                "Hedefe ulaşılan gün" + (s.goalRate ? " (" + s.goalRate.dolan + "/" + s.goalRate.gun + ")" : ""),
+                s.goalRate ? "%" + s.goalRate.yuzde : "—",
+              ],
+            ].map(([k, v]) => srow(k, mk("span", "pill", yaz(v)))),
+          ),
+          foot("Hedef oranı, son 30 günün şu anki günlük hedefinle (" + S.goal + ") karşılaştırmasıdır."),
+        ]),
+      );
       const aktif = enAktifGunler();
       if (aktif)
         h.append(
@@ -976,20 +976,13 @@ export const SUBS = {
   modes: [
     "Modlarım",
     (h) => {
-      h.append(
-        mk("p", "cap", "Renk, cam, ses ve yazı ayarlarını klasör gibi kaydet; dokununca hepsi birden uygulanır."),
-      );
-      const pb = mk("button", "btn", "💾 Kaydet ve kullanmaya başla");
+      h.append(mk("p", "cap", "Bir moda dokun; renk, yazı ve ses birlikte değişsin."));
+      const pb = mk("button", "btn", "Şimdiki görünümü mod olarak kaydet");
       pb.style.cssText = "width:100%;margin:0 0 16px";
       pb.onclick = saveModeSheet;
       h.append(pb);
       const gr = mk("div", "gridf");
       S.modes.forEach((m) => gr.append(modeTile(m)));
-      const ad = mk("button", "fold add");
-      ad.append(mk("div", "", "＋"), mk("div", "", "Mevcut ayarları kaydet"));
-      ad.firstChild.style.fontSize = "30px";
-      ad.onclick = saveModeSheet;
-      gr.append(ad);
       h.append(
         gr,
         mk("div", "sec", "Otomatik"),
@@ -1094,6 +1087,8 @@ export const SUBS = {
     "Sürüm geçmişi",
     (h) => {
       const L = [
+          ["5.0.0-b4", "Gönül Sözleri: Allah dostlarından kaynaklı sözler, tefekkür ve kendi notların"],
+          ["5.0.0-b3", "Gerçek ney kaydı; daha sade ve okunaklı ekranlar; tasavvufî modlar"],
           ["5.0.0-b2", "Simge: gonca gül biçiminde ince kırmızı kalp; arka planda hafif ney"],
           ["5.0.0-b1", "Kalp: Kendini Tanı, Düşün, günlük ve değerlendirmeler, zikir seansları, yeni logo ve menü"],
           ["4.1.0-b8", "Hızlı erişim, Kur’an okuma defteri ve birden çok yer imi"],
@@ -1206,6 +1201,7 @@ export const SUBS = {
             ? [extLink("Hadisler", "HadeethEnc.com · sürüm " + HADIS_SURUM, "https://hadeethenc.com/tr/home")]
             : []),
           extLink("Yer koordinatları", "GeoNames · CC BY 4.0", "https://www.geonames.org"),
+          extLink("Ney kaydı", "xserra, Freesound · CC BY 4.0", "https://freesound.org/people/xserra/sounds/115614/"),
           extLink("Vakit ve kıble hesabı", "Adhan kütüphanesi · lisanslar", "lisanslar.txt"),
         ),
         foot(

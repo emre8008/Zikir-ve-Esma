@@ -39,10 +39,10 @@ const T=(ad,fn,opt)=>{if(sira++%PT===PN-1)test(ad,()=>uygulama(fn,opt))};
 // Playwright'ın WebKit'te setOffline'ı service worker'ı da devre dışı bırakır; orada yalnızca sunucu kapatılır.
 const cevrimdisi=async(c,st,v)=>{st.kapali=v;if(TARAYICI!=='webkit')await c.setOffline(v)};
 // waitForFunction, async koşulun sonucunu beklemez; bu yüzden elle yoklanır.
-const bekle=async(p,fn)=>{const son=Date.now()+5000;for(;;){try{if(await p.evaluate(fn))return}catch(e){if(!/context was destroyed|is not defined|Can't find variable/.test(e.message))throw e}if(Date.now()>son)throw new Error('zaman aşımı: '+fn);await p.waitForTimeout(50)}};
+const bekle=async(p,fn,sure=5000)=>{const son=Date.now()+sure;for(;;){try{if(await p.evaluate(fn))return}catch(e){if(!/context was destroyed|is not defined|Can't find variable/.test(e.message))throw e}if(Date.now()>son)throw new Error('zaman aşımı: '+fn);await p.waitForTimeout(50)}};
 const hazirSW=async p=>{await p.goto('/');await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>1));await bekle(p,()=>!!navigator.serviceWorker.controller);await p.reload();await bekle(p,async()=>!!(await caches.match('./index.html')))};
 // Kur’an ve Namaz, Zikir ekranının üstündeki satırlardan açılır.
-const ekran=async(p,k)=>{await p.click('#tabbar button[data-k=lib]');await p.locator('#lib .row').filter({hasText:k==='quran'?/^Kur’an|📖/:/🕌/}).first().click()};
+const ekran=async(p,k)=>{await p.click('#tabbar button[data-k=lib]');await p.locator('#lib .row').filter({hasText:k==='quran'?/^Kur’an/:/^Namaz vakitleri/}).first().click()};
 const gorunur=(p,v)=>p.evaluate(v=>{Object.defineProperty(document,'visibilityState',{value:v,configurable:true});document.dispatchEvent(new Event('visibilitychange'))},v);
 
 test.describe('uygulama',{concurrency:4},()=>{
@@ -509,7 +509,7 @@ T('haftalık ve aylık değerlendirme: istenen sorular, aynı hafta düzenlenir,
   await p.evaluate(()=>openCat('d:ay'));assert.equal(await p.locator('#catb .dform textarea').count(),6);
   assert.deepEqual(await p.evaluate(()=>[donem('hafta',0,new Date(2027,0,3)),donem('hafta',1,new Date(2027,0,4)),donem('ay',1,new Date(2027,0,31))].map(x=>x.k+' '+x.bas+' '+x.bit)),['2026-12-28 2026-12-28 2027-01-03','2026-12-28 2026-12-28 2027-01-03','2026-12 2026-12-01 2026-12-31'])});
 
-T('konu değerlendirmesi soruya bağlanır, geçmişi görünür; küçük adım söz olarak eklenir',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.click('#tabbar button[data-k=self]');await p.getByRole('button',{name:/Öfke kontrolü/}).click();
+T('konu değerlendirmesi soruya bağlanır, geçmişi görünür; küçük adım söz olarak eklenir',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.click('#tabbar button[data-k=self]');await p.locator('summary').filter({hasText:'Davranış'}).click();await p.getByRole('button',{name:/Öfke kontrolü/}).click();
   await p.getByRole('button',{name:/Altında hangi duygu vardı/}).click();await p.fill('#catb textarea','Kırgınlık');await p.getByRole('button',{name:'Kaydet',exact:true}).click();await p.getByText('Önceki yazıların (1)').waitFor();
   assert.deepEqual(await p.evaluate(()=>defter().map(y=>[y.tur,y.k,y.b])),[['konu','ofke','Beni en çok ne öfkelendirdi? Altında hangi duygu vardı?']]);assert.equal(await p.inputValue('#catb textarea'),'');
   await p.getByRole('button',{name:'Kendime söz olarak ekle'}).click();assert.equal(await p.evaluate(()=>defter()[0].tur),'soz');
@@ -556,7 +556,7 @@ T('kimlik: ad, kalp simgeleri ve yeni hatırlatmalar; eski kayıt anahtarı ve k
 T('yayın derlemesi (test derlemesi değil): bütün menüler, konular ve eylemler hatasız açılır',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.locator('#tabbar button').first().waitFor();assert.equal(await p.evaluate(()=>typeof S),'undefined');
   for(const[k,d]of[['self',25],['think',10],['lib',5],['more',10],['today',2]]){await p.click(`#tabbar button[data-k=${k}]`);assert.ok(await p.locator(`#${k} button`).count()>=d,k)}
   for(const y of['false','true']){await p.locator('.neyd').click();assert.equal(await p.locator('.neyd').getAttribute('aria-pressed'),y==='true'?'false':'true')}
-  await p.click('#tabbar button[data-k=self]');for(const n of[/Günlüğüm/,/Günlük değerlendirme/,/Haftalık değerlendirme/,/Aylık değerlendirme/,/Sabır/]){await p.locator('#self .row').filter({hasText:n}).first().click();await p.locator('#catb h1').waitFor();await p.click('#cback')}
+  await p.click('#tabbar button[data-k=self]');assert.equal(await p.locator('#self details').count(),5);for(const n of[/Günlüğüm/,/Günlük değerlendirme/,/Haftalık değerlendirme/,/Aylık değerlendirme/,/Kendini tanıma/]){await p.locator('#self .row').filter({hasText:n}).first().click();await p.locator('#catb h1').waitFor();await p.click('#cback')}
   await p.locator('#self').getByRole('button',{name:'Cevap yaz'}).click();await p.fill('#catb textarea','yayın');await p.getByRole('button',{name:'Kaydet',exact:true}).click();await p.getByRole('button',{name:'Değişikliği kaydet'}).waitFor();
   await p.click('#tabbar button[data-k=think]');await p.locator('#think .row').first().click();await p.locator('#catb h1').waitFor();
   await p.click('#tabbar button[data-k=lib]');await p.getByRole('button',{name:'＋ Yeni seans'}).click();await p.locator('#asheet input').fill('A');await p.getByRole('button',{name:'Oluştur'}).click();await p.getByRole('button',{name:/Zikir ekle/}).click();await p.locator('#asheet .row').nth(0).click();await p.locator('#asheet .row').nth(1).click();await p.locator('#asheet .full').click();
@@ -566,13 +566,57 @@ T('yayın derlemesi (test derlemesi değil): bütün menüler, konular ve eyleml
   await p.click('#tabbar button[data-k=more]');await p.locator('#more .row').filter({hasText:/Ayarlar/}).first().click();const m=await p.locator('#set .row').count();assert.ok(m>8)},{yayin:true});
 
 T('ney: dokunuştan önce susar, sonra çalar; Kur’an’da ve arka planda susar, kapatılır ve kapalı kalır',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.locator('.neyd').waitFor();await p.waitForTimeout(400);assert.equal(await p.evaluate(()=>neyCaliyor()),false);
-  await p.click('#tabbar button[data-k=self]');await bekle(p,()=>neyCaliyor());await ekran(p,'quran');assert.equal(await p.evaluate(()=>neyCaliyor()),false);
+  await p.click('#tabbar button[data-k=self]');/* ilk çalışta kayıt hazırlanır; yavaş sunucuda uzun sürer */await bekle(p,()=>neyCaliyor(),20000);await ekran(p,'quran');assert.equal(await p.evaluate(()=>neyCaliyor()),false);
   await p.click('#tabbar button[data-k=lib]');await bekle(p,()=>neyCaliyor());await p.evaluate(()=>openCat('sifa'));assert.equal(await p.evaluate(()=>neyCaliyor()),false);await p.evaluate(()=>closeCat());await bekle(p,()=>neyCaliyor());
   await p.evaluate(()=>{Object.defineProperty(document,'hidden',{value:true,configurable:true});document.dispatchEvent(new Event('visibilitychange'))});assert.equal(await p.evaluate(()=>neyCaliyor()),false);await p.evaluate(()=>{delete document.hidden;document.dispatchEvent(new Event('visibilitychange'))});await bekle(p,()=>neyCaliyor());
   await p.click('#tabbar button[data-k=today]');await p.getByRole('button',{name:'Arka planda ney'}).click();assert.equal(await p.evaluate(()=>neyCaliyor()),false);await p.evaluate(()=>flush());await p.reload();await p.click('#tabbar button[data-k=self]');await p.waitForTimeout(500);assert.deepEqual(await p.evaluate(()=>[S.ney,neyCaliyor()]),[false,false])},{seed:{zm2:JSON.stringify({setupDone:true,welcome:false,themeV:2,ts:1})}});
 
 T('ney sesi: patlamaz, sessiz değildir, döngü başı ve sonu sessizdir',async({sayfa})=>{const p=await sayfa();await p.goto('/');
-  const r=await p.evaluate(async()=>{const b=await neyUret(),d=b.getChannelData(0),u=(a,z)=>{let m=0;for(let i=a|0;i<z;i++)m=Math.max(m,Math.abs(d[i]));return m};return[b.duration,u(0,d.length),u(0,240),u(d.length-240,d.length),d.every(Number.isFinite)]});
+  const r=await p.evaluate(async()=>{const b=await neyHazirla(),d=b.getChannelData(0),u=(a,z)=>{let m=0;for(let i=a|0;i<z;i++)m=Math.max(m,Math.abs(d[i]));return m};return[b.duration,u(0,d.length),u(0,240),u(d.length-240,d.length),d.every(Number.isFinite)]});
   assert.ok(r[0]>60&&r[1]>.1&&r[1]<.95&&r[2]<.01&&r[3]<.01&&r[4],JSON.stringify(r))});
 
+T('modlar: hazır modlar tasavvufî; eskilerden yalnızca hiç değiştirilmemiş olanlar kalkar',async({sayfa})=>{const p=await sayfa();await p.goto('/');
+  const r=await p.evaluate(()=>{const e=ESKI.map(([id,name,icon,o])=>({id,name,icon,s:{...DEF,...o},auto:null}));e[1].name='Benim gecem';e[2].s.fs=3;e[3].auto={from:'21:00',to:'05:00'};S.modes=[...e,{id:'u1',name:'Benim',icon:'🌿',s:snap(),auto:null}];S.modeId=e[4].id;S.bootMode=e[5].id;S.seeded=e.map(m=>m.id);seedModes();const a=S.modes.map(m=>m.name);S.modes=S.modes.filter(m=>m.id!=='t_sema');seedModes();return[a,S.modes.some(m=>m.id==='t_sema')]});
+  assert.deepEqual(r[0].slice(0,8),['Sükûn','Seher','Dergâh','Semâ','Gülistan','Muhabbet','Murâkabe','Halvet']);assert.deepEqual(r[0].slice(8).sort(),['Benim','Benim gecem','Şafak','Odak','Açık gün','AMOLED'].sort());assert.equal(r[1],false);
+  await p.evaluate(()=>{goTab('set');openSub('modes')});await p.getByRole('button',{name:/Halvet/}).click();assert.deepEqual(await p.evaluate(()=>[S.theme,S.sUi,S.vib]),['amoled',false,false])});
+
 });
+
+T('gönül sözleri: arşiv kuralları, son 30 yinelenmez, günün sözü sabit',async({sayfa})=>{
+  const V=JSON.parse(fs.readFileSync(path.join(__dirname,'../src/content/sozler/sozler.json'),'utf8')),d=s=>V.kaynaklar[s[1]].d;
+  assert.ok(V.sozler.filter(s=>d(s)!=='d').length>=300);assert.equal(new Set(V.sozler.map(s=>s[0])).size,V.sozler.length);assert.equal(new Set(V.sozler.map(s=>s[2])).size,19);
+  for(const s of V.sozler){assert.equal(s.length,7);assert.ok(s.every(x=>x!==''),s[0]);assert.match(d(s),/^[erd]$/);assert.doesNotMatch(s.slice(3).join(' '),/[\u0600-\u06ff\ufffd|]/)}
+  for(const k of V.kaynaklar)assert.equal(/atfedilir$/.test(k.kim),k.d==='d',k.kim);
+  const p=await sayfa();await p.goto('/');
+  const L=await p.evaluate(()=>Array.from({length:120},()=>{const x=yeniSoz();return[x.id,x.d]}));
+  L.forEach(([id,du],i)=>{assert.notEqual(du,'d');assert.ok(!L.slice(Math.max(0,i-30),i).some(x=>x[0]===id),'yinelendi '+i)});
+  const g=await p.evaluate(()=>{const f=(a,s)=>gununSozu(new Date(2026,11,a,s)).id;return{ayni:f(23,0)===f(23,23),fark:Array.from({length:307},(_,i)=>f(1+i,9))}});
+  assert.ok(g.ayni);assert.equal(new Set(g.fark).size,307)});
+
+T('gönül sözleri: her açılışta ve Ana Sayfa’ya dönünce yeni söz, çevrimdışı da çalışır',async({sayfa,st})=>{
+  const p=await sayfa();await p.goto('/');await p.evaluate(()=>{S.welcome=true;save();flush()});
+  const gor=new Set();for(let i=0;i<4;i++){await p.reload();await p.locator('#welcome.on').waitFor();const t=await p.textContent('#wdus p');assert.equal(await p.locator('#today .gsoz .gmetin').textContent(),t);gor.add(t)}
+  assert.equal(gor.size,4);await p.click('#wgo');await bekle(p,()=>!document.querySelector('#welcome').classList.contains('on'));
+  const oku=()=>p.locator('#today .gsoz .gmetin').textContent(),a=await oku();
+  await p.evaluate(()=>{goTab('self');goTab('today')});assert.equal(await oku(),a);
+  await p.evaluate(()=>{const n=Date.now;goTab('self');Date.now=()=>n()+180000;goTab('today');Date.now=n});assert.notEqual(await oku(),a);
+  const b=await oku();await p.locator('#today').getByRole('button',{name:'Yeni söz'}).click();assert.notEqual(await oku(),b);
+  await p.evaluate(()=>{S.evSoz=false;refresh()});assert.equal(await p.locator('#today .gsoz').count(),0)});
+
+T('gönül sözleri: okuma, gezinme, arama, favori, kopyalama, not ve yedek',async({sayfa,c})=>{
+  const p=await sayfa();await p.goto('/');await p.evaluate(()=>{window.__k='';Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>{window.__k=t}},configurable:true});Object.defineProperty(navigator,'share',{value:undefined,configurable:true});goTab('think')});
+  await p.getByRole('button',{name:/^Gönül Sözleri/}).click();await p.getByRole('button',{name:/^Söz ara/}).click();
+  const h=p.locator('#catb');await h.getByLabel('Söz ara').fill('kovanım yağma');await h.getByText('1 söz',{exact:true}).waitFor();
+  await h.getByLabel('Söz ara').fill('');await h.getByLabel('Kişi',{exact:true}).selectOption('Yunus Emre');await h.getByLabel('Konu',{exact:true}).selectOption('ilim');
+  await h.locator('.group button').first().click();
+  assert.equal(await h.locator('.gkim').textContent(),'Yunus Emre');assert.match(await h.locator('.gkay').textContent(),/Dîvânı · Eserden/);
+  for(const x of['Bugün kendine sor','Bugünün tefekkürü','Bugünün adımı'])await h.getByText(x,{exact:true}).waitFor();
+  const ilk=await h.locator('.gmetin').textContent();assert.ok(await h.getByRole('button',{name:'‹ Önceki'}).isDisabled());
+  await h.getByRole('button',{name:'Sonraki ›'}).click();assert.notEqual(await h.locator('.gmetin').textContent(),ilk);await h.getByRole('button',{name:'‹ Önceki'}).click();assert.equal(await h.locator('.gmetin').textContent(),ilk);
+  await h.getByRole('button',{name:'Kopyala'}).click();assert.equal(await p.evaluate(()=>__k),ilk+'\n\n— Yunus Emre\nKaynak: Yunus Emre Dîvânı');
+  await h.getByRole('button',{name:'Favori söz'}).click();await h.locator('textarea').fill('Çok güzel: ğüşıöç İ');await h.getByRole('button',{name:'Kaydet',exact:true}).click();
+  await h.getByText('Çok güzel: ğüşıöç İ').waitFor();await p.evaluate(()=>flush());await p.reload();
+  await p.evaluate(()=>{goTab('think');openCat('d:sozfav')});await h.getByText('Yunus Emre',{exact:true}).waitFor();await p.evaluate(()=>openCat('d:soznot'));await h.locator('.group button').first().click();
+  await h.getByText('Çok güzel: ğüşıöç İ').waitFor();assert.equal(await h.getByRole('button',{name:'Favori söz'}).getAttribute('aria-pressed'),'true');
+  const y=await p.evaluate(()=>{const d=sanitize(JSON.parse(JSON.stringify(S)));return[Object.keys(d.szFav).length,defter().length,defter()[0].k]});assert.equal(y[0],1);assert.equal(y[1],1);assert.match(y[2],/^gonul:[0-9a-f]{8}$/);
+  await p.evaluate(()=>openCat('d:sozatif'));await h.locator('.group button').first().click();assert.match(await h.locator('.gkim').textContent(),/atfedilir$/);assert.match(await h.locator('.gkay').textContent(),/Doğrulanamadı/)});

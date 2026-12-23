@@ -1,7 +1,7 @@
 import { $, S, persist } from "../../core/state.js";
 import { defter, ekle } from "../../core/journal.ts";
 import { mk } from "../../ui/dom.js";
-import { act, foot, grp, lnk, secT } from "../../ui/controls.js";
+import { acilir, act, foot, grp, lnk, secT } from "../../ui/controls.js";
 import { toast, toastUndo } from "../../ui/feedback.js";
 import { refresh } from "../../app/navigation.js";
 import { openCat } from "../library/library.js";
@@ -13,6 +13,7 @@ import { YER_YOK, yaziFormu } from "./form.ts";
 import { gecmis, silGeriAl } from "./entries.ts";
 import { soruKarti } from "./daily.ts";
 
+let acikGrup: string = "ic";
 export function renderSelf(): void {
   const h = $("self") as HTMLElement,
     say: Record<string, number> = {};
@@ -32,22 +33,37 @@ export function renderSelf(): void {
       lnk("📅 Aylık değerlendirme", "Aya biraz uzaktan bak", () => openCat("d:ay")),
     ),
   );
+  h.append(secT(`Konular · ${KONULAR.length}`));
   KONU_GRUP.forEach(([g, ad]) =>
     h.append(
-      secT(ad),
-      grp(
-        ...KONULAR.filter((k) => k.grup === g).map((k) =>
-          lnk(`${k.im} ${k.ad}`, k.ozet + (say[k.id] ? ` · ${say[k.id]} yazın var` : ""), () =>
-            openCat("d:konu:" + k.id),
+      acilir(
+        ad,
+        [
+          grp(
+            ...KONULAR.filter((k) => k.grup === g).map((k) =>
+              lnk(k.ad, k.ozet + (say[k.id] ? ` · ${say[k.id]} yazın var` : ""), () => openCat("d:konu:" + k.id)),
+            ),
           ),
-        ),
+        ],
+        acikGrup === g,
+        (a: boolean) => {
+          if (a) acikGrup = g;
+          else if (acikGrup === g) acikGrup = "";
+        },
       ),
     ),
   );
   h.append(foot(DESTEK));
 }
 export const kaynaklar = (L: string[] | undefined): HTMLElement[] =>
-  L?.length ? [mk("div", "sec", "Bilimsel kaynak"), ...L.map((k) => foot(KAYNAK[k]))] : [];
+  L?.length
+    ? [
+        acilir(
+          "Bilimsel kaynak",
+          L.map((k) => foot(KAYNAK[k])),
+        ),
+      ]
+    : [];
 export const paragraf = (t: string): HTMLElement => mk("p", "dpar", t);
 
 export function renderKonu(h: HTMLElement, id: string): string | null {
@@ -70,19 +86,22 @@ export function renderKonu(h: HTMLElement, id: string): string | null {
     },
   });
   h.append(
-    mk("h1", "lg", `${k.im} ${k.ad}`),
+    mk("h1", "lg", k.ad),
     mk("p", "cap", k.ozet),
     ...k.nedir.map(paragraf),
-    secT("Neden önemli?"),
-    paragraf(k.onem),
-    secT("Farklı bakışlar"),
-    ...k.bakis.map(([b, t]) => {
-      const c = mk("div", "card dkart");
-      c.append(mk("b", "", b), mk("p", "", t));
-      return c;
-    }),
-    secT("Günlük hayattan"),
-    ...k.ornek.map((t) => mk("p", "dornek", t)),
+    acilir("Neden önemli?", [paragraf(k.onem)]),
+    acilir(
+      "Farklı bakışlar",
+      k.bakis.map(([b, t]) => {
+        const c = mk("div", "dbakis");
+        c.append(mk("b", "", b), mk("p", "", t));
+        return c;
+      }),
+    ),
+    acilir(
+      "Günlük hayattan",
+      k.ornek.map((t) => mk("p", "dornek", t)),
+    ),
     secT("Kendine sor"),
     grp(
       ...k.soru.map((q) => {
@@ -115,7 +134,7 @@ export function renderKonu(h: HTMLElement, id: string): string | null {
     defter().filter((y) => y.tur === "konu" && y.k === id),
   );
   const s = KONULAR[(KONULAR.indexOf(k) + 1) % KONULAR.length];
-  h.append(secT("Sıradaki konu"), grp(lnk(`${s.im} ${s.ad}`, s.ozet, () => openCat("d:konu:" + s.id))), foot(DESTEK));
+  h.append(secT("Sıradaki konu"), grp(lnk(s.ad, s.ozet, () => openCat("d:konu:" + s.id))), foot(DESTEK));
   return k.ad;
 }
 function adim(k: Konu): HTMLElement[] {

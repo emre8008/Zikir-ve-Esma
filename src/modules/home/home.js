@@ -17,6 +17,7 @@ import { grp, lnk } from "../../ui/controls.js";
 import { openItem } from "../zikir/reader.js";
 import { neyGuncelle } from "../../services/ney.ts";
 import { dusunceKarti, kisiselSatirlar, soruKarti } from "../self/daily.ts";
+import { gonulKarti } from "../self/gonul.ts";
 import { hizliErisim } from "./shortcuts.ts";
 
 function miniler(L) {
@@ -92,6 +93,7 @@ export function renderToday() {
         .join(" · "),
     ),
   );
+  if (S.evSoz) h.append(gonulKarti());
   if (S.evSoru) h.append(soruKarti());
   if (S.evDus) h.append(dusunceKarti());
   const us = [];

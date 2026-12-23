@@ -32,3 +32,10 @@
 - 2026-12-22 Teknik: zikir seansı yeni bir kayıt türü değil, mevcut klasörlerin sıralı kullanımıdır; eski klasörler olduğu gibi seans olur.
 - 2026-12-22 Teknik: günün sorusu tarihten hesaplanır; 104 gün boyunca yinelenmez, internet gerekmez.
 - 2026-12-22 Kullanıcı: kalp simgesi kırmızı, ince, naif, tasavvufî ve yaratıcı olsun; arka planda hafif ney çalsın. Uygulama: gonca gül biçiminde ince kırmızı kalp, altın dal. İzinli kayıt olmadığı için ney sesi üretilir (`src/services/ney.ts`, uşşak dizisi). Uygulamanın kalan renkleri zümrüt ve altın kalır.
+- 2026-12-23 Kullanıcı: üretilen ney sesi beğenilmedi, Yunus Emre filmindeki ney istendi. Film müziği telifli olduğu için alınmadı; CC BY 4.0 lisanslı gerçek bir icra kondu.
+- 2026-12-23 Kullanıcı: içerik daha temiz ve okunabilir, modlar tasavvufî olsun.
+- 2026-12-23 Kullanıcı: Gönül Sözleri modülünde önce plan sunulacak; onayı olmadan GitHub'a push yapılmayacak.
+- 2026-12-23 Kullanıcı: Gönül Sözleri planını onayladı ("Onaylıyorum"): Düşün içinde bölüm, Ana Sayfa'da kart, menü aynı; üç işaret (Eserden, Rivayet, Doğrulanamadı).
+- 2026-12-23 Teknik: söz kimliği asıl metin parçasının özetidir; çeviri düzeltilse de favori ve not kaybolmaz. Asıl parça değiştirilmemeli.
+- 2026-12-23 Teknik: Gülistan, Tezkire gibi metinlerin günümüz Türkçe çevirileri telifli olabileceği için kopyalanmadı; Türkçeleri uygulama için yazıldı ve ekranda belirtilir.
+- 2026-12-23 Teknik: TDV İslâm Ansiklopedisi otomatik toplu okumaya izin vermediği için kullanılmadı.
