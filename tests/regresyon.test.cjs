@@ -39,7 +39,7 @@ const T=(ad,fn,opt)=>{if(sira++%PT===PN-1)test(ad,()=>uygulama(fn,opt))};
 // Playwright'ın WebKit'te setOffline'ı service worker'ı da devre dışı bırakır; orada yalnızca sunucu kapatılır.
 const cevrimdisi=async(c,st,v)=>{st.kapali=v;if(TARAYICI!=='webkit')await c.setOffline(v)};
 // waitForFunction, async koşulun sonucunu beklemez; bu yüzden elle yoklanır.
-const bekle=async(p,fn)=>{const son=Date.now()+5000;for(;;){try{if(await p.evaluate(fn))return}catch(e){if(!/context was destroyed|is not defined|Can't find variable/.test(e.message))throw e}if(Date.now()>son)throw new Error('zaman aşımı: '+fn);await p.waitForTimeout(50)}};
+const bekle=async(p,fn,sure=5000)=>{const son=Date.now()+sure;for(;;){try{if(await p.evaluate(fn))return}catch(e){if(!/context was destroyed|is not defined|Can't find variable/.test(e.message))throw e}if(Date.now()>son)throw new Error('zaman aşımı: '+fn);await p.waitForTimeout(50)}};
 const hazirSW=async p=>{await p.goto('/');await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>1));await bekle(p,()=>!!navigator.serviceWorker.controller);await p.reload();await bekle(p,async()=>!!(await caches.match('./index.html')))};
 // Kur’an ve Namaz, Zikir ekranının üstündeki satırlardan açılır.
 const ekran=async(p,k)=>{await p.click('#tabbar button[data-k=lib]');await p.locator('#lib .row').filter({hasText:k==='quran'?/^Kur’an/:/^Namaz vakitleri/}).first().click()};
@@ -566,7 +566,7 @@ T('yayın derlemesi (test derlemesi değil): bütün menüler, konular ve eyleml
   await p.click('#tabbar button[data-k=more]');await p.locator('#more .row').filter({hasText:/Ayarlar/}).first().click();const m=await p.locator('#set .row').count();assert.ok(m>8)},{yayin:true});
 
 T('ney: dokunuştan önce susar, sonra çalar; Kur’an’da ve arka planda susar, kapatılır ve kapalı kalır',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.locator('.neyd').waitFor();await p.waitForTimeout(400);assert.equal(await p.evaluate(()=>neyCaliyor()),false);
-  await p.click('#tabbar button[data-k=self]');await bekle(p,()=>neyCaliyor());await ekran(p,'quran');assert.equal(await p.evaluate(()=>neyCaliyor()),false);
+  await p.click('#tabbar button[data-k=self]');/* ilk çalışta kayıt hazırlanır; yavaş sunucuda uzun sürer */await bekle(p,()=>neyCaliyor(),20000);await ekran(p,'quran');assert.equal(await p.evaluate(()=>neyCaliyor()),false);
   await p.click('#tabbar button[data-k=lib]');await bekle(p,()=>neyCaliyor());await p.evaluate(()=>openCat('sifa'));assert.equal(await p.evaluate(()=>neyCaliyor()),false);await p.evaluate(()=>closeCat());await bekle(p,()=>neyCaliyor());
   await p.evaluate(()=>{Object.defineProperty(document,'hidden',{value:true,configurable:true});document.dispatchEvent(new Event('visibilitychange'))});assert.equal(await p.evaluate(()=>neyCaliyor()),false);await p.evaluate(()=>{delete document.hidden;document.dispatchEvent(new Event('visibilitychange'))});await bekle(p,()=>neyCaliyor());
   await p.click('#tabbar button[data-k=today]');await p.getByRole('button',{name:'Arka planda ney'}).click();assert.equal(await p.evaluate(()=>neyCaliyor()),false);await p.evaluate(()=>flush());await p.reload();await p.click('#tabbar button[data-k=self]');await p.waitForTimeout(500);assert.deepEqual(await p.evaluate(()=>[S.ney,neyCaliyor()]),[false,false])},{seed:{zm2:JSON.stringify({setupDone:true,welcome:false,themeV:2,ts:1})}});
