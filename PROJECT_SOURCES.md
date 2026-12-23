@@ -56,15 +56,15 @@ kaynak adı, bağlantı, alındığı tarih, tür, telif/kullanım durumu, doğr
 | Metin | Nereden | Söz | İşaret |
 |---|---|---|---|
 | Attâr, Tezkiretü'l-Evliyâ (27 kişi) | [Ganjoor](https://ganjoor.net) | 169 | Rivayet |
-| Ensârî Münâcâtnâme, Bâbâ Tâhir | Ganjoor | 25 | Rivayet |
-| Mesnevî, Dîvân-ı Kebîr, Gazâlî Kimyâ-yı Saâdet, Sâdî Gülistân 8, Şebüsterî Gülşen-i Râz | Ganjoor | 60 | Eserden |
-| Yunus Emre, Eşrefoğlu Rûmî, İbrahim Hakkı Tefvîznâme | [Vikikaynak](https://tr.wikisource.org) | 51 | Eserden |
+| Ensârî Münâcâtnâme ve Mevâiz, Bâbâ Tâhir | Ganjoor | 51 | Rivayet |
+| Mesnevî, Dîvân-ı Kebîr, Gazâlî Kimyâ-yı Saâdet, Sâdî Gülistân 8, Şebüsterî Gülşen-i Râz | Ganjoor | 122 | Eserden |
+| Yunus Emre, Eşrefoğlu Rûmî, İbrahim Hakkı Tefvîznâme | [Vikikaynak](https://tr.wikisource.org) | 133 | Eserden |
 | Halid-i Bağdâdî, Dîvân | Ganjoor | 12 | Eserden |
 | Geylânî'ye nispet edilen Farsça Dîvân ("Muhyî" mahlaslı) | Ganjoor | 10 | Rivayet |
 | Niyâzî-i Mısrî, tek ilâhî (sayfa bir güfte sitesini kaynak gösterir) | Vikikaynak | 4 | Eserden |
 | Yunus "İlim ilim bilmektir", Hacı Bayram-ı Velî | `dusunceler.ts` için daha önce doğrulananlar | 2 | Eserden |
 
-- 331 sözün asıl metin parçası kaynak metinde harf harf arandı (`tools/sozler/denetle.py`): 331 bulundu, 0 eksik. Bu denetim parçanın varlığını gösterir; çevirinin doğruluğunu göstermez.
+- 501 sözün asıl metin parçası kaynak metinde harf harf arandı (`tools/sozler/denetle.py`): 501 bulundu, 0 eksik. b6'da eklenen Türkçe dizelerin sırası da kaynakla karşılaştırıldı. Bu denetim parçanın varlığını gösterir; çevirinin doğruluğunu göstermez.
 - Farsçadan Türkçeye çeviriler bu projede yapıldı, uzman denetiminden geçmedi. Soru, tefekkür ve adım metinleri de uygulama için yazıldı.
 - Vikikaynak metinleri eleştirel baskı değildir; nüsha farkları olabilir. Tefvîznâme sayfasında "kaynaksız" uyarısı var.
 - Doğrulanamayan 11 söz: "Gel, gel, ne olursan ol", "Hamdım, piştim, yandım" Ganjoor'daki Mesnevî ve Dîvân aramasında, "Yaradılanı hoş gör" incelenen Yunus şiirlerinde bulunamadı; ötekiler için kaynak bulunamadı. Bu, sözün ona ait olmadığını kanıtlamaz.

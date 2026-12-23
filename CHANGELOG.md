@@ -1,4 +1,13 @@
 # Değişiklik Günlüğü
+## 5.0.0-b6 (yayınlanmadı)
+- Kur'an kitap gibi: tek sayfa, küçük âyet numaraları metnin içinde; yalnız okunuş ya da yalnız anlam seçilince metin kesintisiz akar; başlıkta "sûre · âyet / toplam"
+- Okunuş ve anlam her temada ayrı renkte; okunuş artık düz yazı (italik ayarlardan açılabilir)
+- Yeni alt menü: Ana Sayfa, Kur'an, Zikir, Kendim (Kendini Tanı ve Düşün), Menü. Menü ekranı büyük simgeli düğmelerden oluşur
+- Ana Sayfa: "Kalp" yazısı kalktı, tarih geldi; hızlı erişim yukarı alındı; günün düşüncesi "Daha fazla göster" altında
+- Dört yeni tema (Gülistan, Firuze, Ceviz, Erguvan) ve dört yeni mod (Mütâlaa, Firuze, Kandil, Erguvan); hazır modlar yenilendi, kişinin değiştirdikleri aynen kaldı; Dergâh'taki nakış inceltildi
+- Kendi ney kaydın: Ayarlar › Ses'ten telefondaki bir ses dosyası seçilebilir; yalnızca cihazda durur
+- Gönül Sözleri: 170 yeni söz; 503 kaynaklı söz
+- Düzeltme: kapalı alt pencere ekranın dibinde boş bir çubuk olarak görünüyordu
 ## 5.0.0-b5 (yayınlanmadı)
 - Gönül Sözleri: Abdülkadir Geylânî (10), Halid-i Bağdâdî (12) ve Niyâzî-i Mısrî (4) eklendi; 333 kaynaklı söz
 

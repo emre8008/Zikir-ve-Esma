@@ -73,7 +73,7 @@ export const DEF = {
   font: "serif",
   fs: 1,
   lh: "1.55",
-  ital: true,
+  ital: false,
   sTick: "soft",
   sEnd: "chime",
   sMile: "soft",
@@ -87,6 +87,114 @@ export const DEF = {
 };
 /** Hazır modlar: [kimlik, ad, simge, ayarlar, açıklama] */
 export const SEEDS = [
+  [
+    "t_sukun",
+    "Sükûn",
+    "🤍",
+    { theme: "cream", gl: 10, lh: "1.8", sEnd: "bell", sTick: "off" },
+    "Sade ve krem; her gün için",
+  ],
+  [
+    "t_seher",
+    "Seher",
+    "🌅",
+    { theme: "huzur", paper: "w", gl: 10, lh: "1.8", sTick: "off", sEnd: "bird" },
+    "Aydınlık ve ferah; sabah için",
+  ],
+  [
+    "t_dergah",
+    "Dergâh",
+    "🕯️",
+    { theme: "nakis", gl: 15, lh: "1.8", sTick: "bead", sEnd: "harp" },
+    "Zümrüt ve altın; geleneksel",
+  ],
+  [
+    "t_sema",
+    "Semâ",
+    "🌀",
+    { theme: "gece", gl: 15, lh: "1.8", sTick: "off", sEnd: "gong", vol: 50 },
+    "Gece laciverti ve altın",
+  ],
+  [
+    "t_gulistan",
+    "Gülistan",
+    "🌹",
+    { theme: "gul", paper: "w", gl: 10, lh: "1.8", sTick: "soft", sEnd: "harp" },
+    "Gül yaprağı; aydınlık ve yumuşak",
+  ],
+  ["t_yesil", "Muhabbet", "🌿", { pal: "zumrut", lh: "1.8", sTick: "soft", sEnd: "chime" }, "Zümrüt ve mat altın"],
+  [
+    "t_murakabe",
+    "Murâkabe",
+    "🪷",
+    {
+      theme: "huzur",
+      paper: "w",
+      gl: 10,
+      fs: 2,
+      fsTr: 2,
+      fsAr: 2,
+      fsMe: 2,
+      lh: "1.8",
+      vib: false,
+      sTick: "off",
+      sEnd: "gong",
+      sUi: false,
+      vol: 35,
+      fxEnd: "off",
+      wake: true,
+    },
+    "Büyük yazı, az ses; odaklanmak için",
+  ],
+  [
+    "t_halvet",
+    "Halvet",
+    "🌑",
+    {
+      theme: "amoled",
+      gl: 20,
+      lh: "1.8",
+      vib: false,
+      sTick: "off",
+      sEnd: "off",
+      sMile: "off",
+      sUi: false,
+      fxEnd: "off",
+      wake: true,
+    },
+    "Siyah ve sessiz; gece için",
+  ],
+  [
+    "t_mutalaa",
+    "Mütâlaa",
+    "📖",
+    { theme: "cream", gl: 10, fsTr: 2, fsMe: 2, lh: "1.8", font: "georgia", sTick: "off", sEnd: "bell", wake: true },
+    "Kitap okur gibi; büyük yazı, ekran kapanmaz",
+  ],
+  [
+    "t_firuze",
+    "Firuze",
+    "🩵",
+    { theme: "firuze", paper: "w", gl: 10, lh: "1.8", sTick: "drop", sEnd: "crystal" },
+    "Çini turkuazı; gündüz için serin ve net",
+  ],
+  [
+    "t_kandil",
+    "Kandil",
+    "🪔",
+    { theme: "ceviz", gl: 15, lh: "1.8", sTick: "bead", sEnd: "gong", vol: 50 },
+    "Kandil ışığı; akşam okuması için sıcak",
+  ],
+  [
+    "t_erguvan",
+    "Erguvan",
+    "🪻",
+    { theme: "erguvan", gl: 15, lh: "1.8", sTick: "soft", sEnd: "harp", vol: 55 },
+    "Akşam moru ve gül kurusu",
+  ],
+];
+/* 5.0.0-b6 öncesindeki hâlleri: yalnızca kişi hiç değiştirmediyse yenileriyle güncellenir */
+export const ONCEKI = [
   [
     "t_sukun",
     "Sükûn",
@@ -193,16 +301,28 @@ export const ESKI = [
 export function seedModes() {
   const have = new Set(S.seeded || (S.modesSeeded ? S.modes.filter((m) => m.id[0] === "s").map((m) => m.id) : []));
   let ch = false;
-  const dokunulmamis = (m) => {
-    const e = ESKI.find((x) => x[0] === m.id);
-    if (!e || m.auto || m.id === S.modeId || m.id === S.bootMode || m.name !== e[1] || m.icon !== e[2]) return false;
+  // İtalik okunuş 5.0.0-b6'da kapalı geldi; karşılaştırmada sayılmaz
+  const ayniMi = (m, L) => {
+    const e = L.find((x) => x[0] === m.id);
+    if (!e || m.name !== e[1] || m.icon !== e[2]) return false;
     const o = { ...DEF, ...e[3] };
-    return Object.keys(m.s).every((k) => JSON.stringify(m.s[k]) === JSON.stringify(o[k]));
+    return Object.keys(m.s).every((k) => k === "ital" || JSON.stringify(m.s[k]) === JSON.stringify(o[k]));
   };
+  const dokunulmamis = (m) => !m.auto && m.id !== S.modeId && m.id !== S.bootMode && ayniMi(m, ESKI);
   if (!have.has("t_sukun")) {
     S.modes = S.modes.filter((m) => !dokunulmamis(m));
     // Eskiler yeniden eklenmesin
     ESKI.forEach((e) => have.add(e[0]));
+  }
+  if (!have.has("v5b6")) {
+    S.ital = false;
+    S.modes.forEach((m) => {
+      if (!ayniMi(m, ONCEKI)) return;
+      const y = SEEDS.find((x) => x[0] === m.id);
+      m.s = { ...JSON.parse(JSON.stringify(DEF)), ...y[3] };
+    });
+    have.add("v5b6");
+    ch = true;
   }
   SEEDS.forEach(([id, name, icon, o]) => {
     if (!have.has(id)) {

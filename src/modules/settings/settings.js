@@ -1,5 +1,6 @@
 import { acilir } from "../../ui/controls.js";
-import { neyGuncelle } from "../../services/ney.ts";
+import { neyDegisti, neyGuncelle } from "../../services/ney.ts";
+import { neyDosyaOku, neyDosyaSil, neyDosyaYaz } from "../../services/ney-kendi.ts";
 import { openCat } from "../library/library.js";
 import { yaziSayilari } from "../self/journal.ts";
 import { progInfo } from "../zikir/progress.js";
@@ -138,6 +139,49 @@ export function picker(key, title, map) {
     a.append(b);
   });
 }
+/** Hazır kayıt yerine kişinin telefonundaki bir ses dosyası */
+function kendiNey() {
+  const g = grp(),
+    i = mk("input");
+  i.type = "file";
+  i.accept = "audio/*,.mp3,.m4a,.wav,.aac";
+  i.hidden = true;
+  i.setAttribute("aria-label", "Ney kaydı dosyası");
+  const ciz = async () => {
+    const d = await neyDosyaOku().catch(() => null);
+    g.replaceChildren(
+      i,
+      lnk("Çalan kayıt", d ? d.ad : "Hazır ney kaydı", () => i.click()),
+      act(d ? "Başka bir dosya seç" : "Telefonumdan ney kaydı seç", () => i.click()),
+    );
+    if (d)
+      g.append(
+        act("Hazır ney kaydına dön", async () => {
+          await neyDosyaSil();
+          await neyDegisti();
+          await ciz();
+          toast("Hazır ney kaydı çalacak");
+        }),
+      );
+  };
+  i.onchange = async () => {
+    const f = i.files[0];
+    if (!f) return;
+    try {
+      await neyDosyaYaz(f);
+      S.ney = true;
+      save();
+      await neyDegisti();
+      toast("Kendi ney kaydın çalacak");
+      renderSub();
+    } catch (e) {
+      toast(e.message === "buyuk" ? "Dosya 60 MB’tan büyük" : "Bu dosya ses olarak açılamadı");
+      i.value = "";
+    }
+  };
+  void ciz();
+  return g;
+}
 export const THEMES = [
   ["gece", "Semâ", "Gece laciverti ve mat altın", "linear-gradient(150deg,#070a14,#16224d 62%,#d9b86f)", "yeni"],
   ["huzur", "Seher", "Beyaz, krem ve yumuşak yeşil", "linear-gradient(150deg,#ffffff,#e3eee7 62%,#2f6f55)", "yeni"],
@@ -146,6 +190,28 @@ export const THEMES = [
     "Dergâh",
     "Geleneksel nakış, zümrüt ve altın",
     "linear-gradient(150deg,#0a2e2c,#154c47 62%,#e0bb6c)",
+    "yeni",
+  ],
+  ["gul", "Gülistan", "Gül yaprağı pembesi, bordo yazı", "linear-gradient(150deg,#fffafa,#f3dcda 62%,#9b2c46)", "yeni"],
+  [
+    "firuze",
+    "Firuze",
+    "Çini turkuazı; aydınlık ve serin",
+    "linear-gradient(150deg,#ffffff,#cfe6e7 62%,#0c6470)",
+    "yeni",
+  ],
+  [
+    "ceviz",
+    "Ceviz",
+    "Kandil ışığında ahşap; koyu ve sıcak",
+    "linear-gradient(150deg,#1e1611,#4a3322 62%,#e0a868)",
+    "yeni",
+  ],
+  [
+    "erguvan",
+    "Erguvan",
+    "Akşam moru ve gül kurusu; koyu",
+    "linear-gradient(150deg,#1a1222,#3b2650 62%,#dba8dd)",
     "yeni",
   ],
   [
@@ -208,16 +274,24 @@ export const THN = {
     gece: "Semâ",
     huzur: "Seher",
     nakis: "Dergâh",
+    gul: "Gülistan",
+    firuze: "Firuze",
+    ceviz: "Ceviz",
+    erguvan: "Erguvan",
     teknoloji: "Dinamik",
     auto: "Otomatik",
   },
-  DARKT = ["emerald", "dark", "amoled", "gece", "nakis", "teknoloji"],
+  DARKT = ["emerald", "dark", "amoled", "gece", "nakis", "ceviz", "erguvan", "teknoloji"],
   TCOL = {
     cream: "#f4ecda",
     huzur: "#f6f7f2",
     amoled: "#000000",
     gece: "#070a14",
     nakis: "#0a2e2c",
+    gul: "#fbf1f0",
+    firuze: "#ecf5f5",
+    ceviz: "#1e1611",
+    erguvan: "#1a1222",
     teknoloji: "#0a0e14",
   },
   FONTN = { serif: "Zarif", sans: "Sade", georgia: "Klasik" };
@@ -361,7 +435,10 @@ export const SUBS = {
           srow("Arka planda ney", swc("ney", neyGuncelle), "İlk dokunuşta başlar; Kur’an okurken susar"),
           slr("Ney sesi", "neyV", 5, 100, neyGuncelle, (v) => "%" + v),
         ),
-        foot("Gerçek ney icrası: SegahNey atölyesi, İzmir. Kayıt: xserra, Freesound (CC BY 4.0)."),
+        kendiNey(),
+        foot(
+          "Hazır kayıt gerçek ney icrasıdır: SegahNey atölyesi, İzmir. Kayıt: xserra, Freesound (CC BY 4.0). Kendi seçtiğin dosya yalnızca bu cihazda durur; yedeğe girmez, hiçbir yere gönderilmez.",
+        ),
         secT("Sesler"),
         grp(
           lnk("Tık sesi", TICKS[S.sTick][0], () => picker("sTick", "Tık sesi", TICKS)),
@@ -1054,7 +1131,7 @@ export const SUBS = {
           ["👆", "Say", "Halkaya dokun. Hedef dolunca zil, titreşim ve ışık efekti gelir."],
           ["◎", "Odak modu", "Okuma ekranındaki ◎ ile tam ekran açılır; ekranın her yerine dokunarak say."],
           ["↔︎", "Kaydır", "Okuma ekranında sağa-sola kaydırarak önceki ve sonraki zikre geç."],
-          ["🎭", "Modlar", "Profil › Modlarım’dan görünümü tek dokunuşla değiştir."],
+          ["🎭", "Modlar", "Menü › Modlar’dan görünümü tek dokunuşla değiştir."],
           ["Aa", "Seçenekler", "Klasöre ekle, niyet notu, süreç başlat, sayıyı düzenle, paylaş."],
           ["🔎", "Ara", "“rızık”, “korunma”, “huzur” gibi konuyu yaz; kitaptan bulur."],
           ["🗓️", "Süreçler", "19, 40 veya 80 gün aralıksız takip için Seçenekler’den başlat."],
@@ -1087,6 +1164,7 @@ export const SUBS = {
     "Sürüm geçmişi",
     (h) => {
       const L = [
+          ["5.0.0-b6", "Kitap gibi Kur’an, yeni menü, renkli okunuş, yeni temalar ve modlar, kendi ney kaydın"],
           ["5.0.0-b5", "Gönül Sözleri: Geylânî, Halid-i Bağdâdî ve Niyazi Mısrî’den 26 yeni söz"],
           ["5.0.0-b4", "Gönül Sözleri: Allah dostlarından kaynaklı sözler, tefekkür ve kendi notların"],
           ["5.0.0-b3", "Gerçek ney kaydı; daha sade ve okunaklı ekranlar; tasavvufî modlar"],

@@ -1,6 +1,7 @@
 import { S } from "../core/state.js";
 import { CATV, TAB } from "../ui/dom.js";
 import { ac } from "../ui/feedback.js";
+import { neyDosyaOku } from "./ney-kendi.ts";
 
 /* Arka planda hafif ney. Gerçek icra: "Segah-Ney.wav", Freesound 115614, xserra, CC BY 4.0 (public/lisanslar.txt).
    Kayıt dosyası değişmez; çalarken ses düzeyi, dip uğultusu ve yankı ayarlanır. */
@@ -37,8 +38,13 @@ export async function neyHazirla(): Promise<AudioBuffer> {
   return c.startRendering();
 }
 
+interface Calan {
+  g: GainNode;
+  dur: () => void;
+}
 let tampon: Promise<AudioBuffer> | null = null,
-  calan: { k: AudioBufferSourceNode; g: GainNode; bas: number } | null = null,
+  kendi: Promise<{ e: HTMLAudioElement; k: AudioNode } | null> | null = null,
+  calan: Calan | null = null,
   yer = 0,
   dokunuldu = false,
   is = 0;
@@ -48,40 +54,94 @@ const seviye = (): number => (S.neyV / 100) ** 1.4 * 0.9;
 const uygun = (): boolean =>
   S.ney && dokunuldu && !document.hidden && TAB !== "quran" && !/^(q:|sifa$)/.test(String(CATV));
 
-export async function neyGuncelle(): Promise<void> {
-  if (!uygun()) {
-    is++;
-    if (calan) {
-      const { k, g, bas } = calan,
-        a = k.context;
-      calan = null;
-      yer = (a.currentTime - bas) % sure;
-      g.gain.cancelScheduledValues(a.currentTime);
-      g.gain.setTargetAtTime(0, a.currentTime, 0.25);
-      k.stop(a.currentTime + 1.2);
-    }
-    return;
+/** Kişinin seçtiği kayıt. Uzun dosyalar belleğe açılmaz, akarak çalınır. */
+async function kendiKaydi(a: AudioContext): Promise<{ e: HTMLAudioElement; k: AudioNode } | null> {
+  const d = await neyDosyaOku().catch(() => undefined);
+  if (!d) return null;
+  const e = new Audio(URL.createObjectURL(new Blob([d.veri], { type: d.tur })));
+  e.loop = true;
+  return { e, k: a.createMediaElementSource(e) };
+}
+function sustur(): void {
+  is++;
+  if (!calan) return;
+  const { g, dur } = calan,
+    s = g.context.currentTime;
+  calan = null;
+  g.gain.cancelScheduledValues(s);
+  g.gain.setTargetAtTime(0, s, 0.25);
+  dur();
+}
+/** Kayıt değişince: çalanı bırak, yenisiyle başla */
+export async function neyDegisti(): Promise<void> {
+  const eski = kendi;
+  sustur();
+  kendi = null;
+  const k = await eski;
+  if (k) {
+    k.e.pause();
+    URL.revokeObjectURL(k.e.src);
   }
+  await neyGuncelle();
+}
+export async function neyGuncelle(): Promise<void> {
+  if (!uygun()) return sustur();
   const a = ac() as AudioContext | null;
   if (!a || typeof OfflineAudioContext === "undefined") return;
   if (calan) {
     calan.g.gain.setTargetAtTime(seviye(), a.currentTime, 0.15);
     return;
   }
-  const n = ++is;
+  const n = ++is,
+    vaz = (): boolean => n !== is || !!calan || !uygun(),
+    ac2 = (): GainNode => {
+      const g = a.createGain();
+      g.gain.setValueAtTime(0, a.currentTime);
+      g.gain.setTargetAtTime(seviye(), a.currentTime, 0.9);
+      g.connect(a.destination);
+      return g;
+    };
+  const m = await (kendi ??= kendiKaydi(a));
+  if (vaz()) return;
+  if (m)
+    try {
+      await m.e.play();
+      if (vaz()) {
+        if (!calan) m.e.pause();
+        return;
+      }
+      const g = ac2();
+      m.k.disconnect();
+      m.k.connect(g);
+      calan = {
+        g,
+        dur: () =>
+          setTimeout(() => {
+            if (!calan) m.e.pause();
+          }, 1200),
+      };
+      return;
+    } catch {
+      if (vaz()) return; // Kendi kaydı çalınamadı: hazır kayda dönülür
+    }
   try {
     const b = await (tampon ??= neyHazirla());
     sure = b.duration;
-    if (n !== is || calan || !uygun()) return;
+    if (vaz()) return;
     const k = a.createBufferSource(),
-      g = a.createGain();
+      bas = a.currentTime - yer,
+      g = ac2();
     k.buffer = b;
     k.loop = true;
-    g.gain.setValueAtTime(0, a.currentTime);
-    g.gain.setTargetAtTime(seviye(), a.currentTime, 0.9);
-    k.connect(g).connect(a.destination);
+    k.connect(g);
     k.start(0, yer);
-    calan = { k, g, bas: a.currentTime - yer };
+    calan = {
+      g,
+      dur: () => {
+        yer = (a.currentTime - bas) % sure;
+        k.stop(a.currentTime + 1.2);
+      },
+    };
   } catch {
     tampon = null; // Kayıt yüklenemezse uygulama sessiz sürer
   }

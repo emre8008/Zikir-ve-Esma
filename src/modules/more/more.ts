@@ -1,16 +1,12 @@
 import { $, S, save } from "../../core/state.js";
 import { mk } from "../../ui/dom.js";
-import { act, grp, lnk, secT } from "../../ui/controls.js";
+import { grp, lnk, secT } from "../../ui/controls.js";
 import { applyGlass, applyTheme } from "../../ui/theme.js";
 import { goTab } from "../../app/navigation.js";
-import { I } from "../../content/library.js";
 import { openCat } from "../library/library.js";
 import { ibadetSifirla } from "../worship/worship.ts";
-import { bugunHicri } from "../calendar/days.ts";
-import { HADISLER, HADIS_VAR, hadisSifirla } from "../hadith/hadith.ts";
+import { HADIS_VAR, hadisSifirla } from "../hadith/hadith.ts";
 import { openSub, themeSheet, THN } from "../settings/settings.js";
-import { yaziSayilari } from "../self/journal.ts";
-import { ACH } from "../zikir/progress.js";
 
 const TEMALAR: [string, string][] = [
   ["light", "Açık"],
@@ -44,61 +40,70 @@ function temaSecici(): HTMLElement {
   return seg;
 }
 
+/** Büyük, simgeli kareler: her bölüme tek dokunuş */
+const kare = (im: string, ad: string, ac: () => void): HTMLElement => {
+  const b = mk("button", "mkare"),
+    i = mk("span", "mim", im);
+  i.setAttribute("aria-hidden", "true");
+  b.append(i, mk("span", "", ad));
+  b.onclick = ac;
+  return b;
+};
+const kareler = (...L: HTMLElement[]): HTMLElement => {
+  const g = mk("div", "mizgara");
+  g.append(...L);
+  return g;
+};
 export function renderMore(): void {
   const h = $("more") as HTMLElement;
   h.innerHTML = "";
-  const favori = I.filter((x: { id: string }) => (S.fav as Record<string, number>)[x.id]).length;
-  const geri = "Profil";
+  const geri = "Menü",
+    git = (k: string) => () => openCat(k);
   h.append(
-    mk("h1", "lg", "Profil"),
-    secT("Görünüm"),
-    temaSecici(),
-    secT("Yazılarım"),
-    grp(
-      lnk("📔 Günlüğüm", yaziSayilari().top + " yazı", () => openCat("d:gunluk")),
-      lnk("🗓️ Haftalık ve aylık değerlendirme", "Geçmiş değerlendirmelerin", () => openCat("d:hafta")),
-    ),
-    secT("Kur’an ve namaz"),
-    grp(
-      lnk("📖 Kur’an", "Oku, ara, hatim", () => goTab("quran")),
-      lnk("🕌 Namaz vakitleri ve kıble", "Vakitler, takvim", () => goTab("prayer")),
-    ),
-    secT("Dua ve zikirler"),
-    grp(
-      lnk("📚 Dua ve zikir kütüphanesi", I.length + " zikir, dua ve âyet", () => goTab("lib")),
-      lnk("⭐ Favoriler ve klasörler", favori + " favori", () => openCat("fav")),
-      lnk("🛡️ Korunma duaları", "Kitaptaki özel bölüm", () => openCat("k:kor")),
-      lnk("🌿 Şifa âyetleri", "Kur’an’dan, okunuş ve anlamıyla", () => openCat("sifa")),
-    ),
-    ...(HADIS_VAR
-      ? [
-          secT("Hadis"),
-          grp(
-            lnk("📜 Hadisler", HADISLER.length + " sahih hadis, arama ve favoriler", () => {
-              hadisSifirla();
-              openCat("hadis");
-            }),
-          ),
-        ]
-      : []),
-    secT("Takvim"),
-    grp(lnk("🌙 Dini günler", bugunHicri() || "Kandiller, Ramazan ve bayramlar", () => openCat("gunler"))),
-    secT("Takip"),
-    grp(
-      lnk("🤲 İbadet takibi", S.ibAc ? "Bugün ve özet" : "İsteğe bağlı", () => {
+    mk("h1", "lg", "Menü"),
+    secT("İbadet"),
+    kareler(
+      kare("🕌", "Namaz ve kıble", () => goTab("prayer")),
+      kare("🌙", "Dini günler", git("gunler")),
+      kare("🤲", "İbadet takibi", () => {
         ibadetSifirla();
         openCat("ibadet");
       }),
-      lnk("📊 İstatistikler", "Günlük, haftalık ve toplam", () => goTab("stats")),
-      lnk("🏅 Başarımlar", Object.keys(S.ach).length + " / " + ACH.length, () => openSub("ach", geri)),
+      kare("🌿", "Şifa âyetleri", git("sifa")),
+      kare("🛡️", "Korunma duaları", git("k:kor")),
+      kare("⭐", "Favoriler", git("fav")),
+      ...(HADIS_VAR
+        ? [
+            kare("📜", "Hadisler", () => {
+              hadisSifirla();
+              openCat("hadis");
+            }),
+          ]
+        : []),
+    ),
+    secT("Gönül ve yazılar"),
+    kareler(
+      kare("🌹", "Gönül Sözleri", git("d:gonul")),
+      kare("📔", "Günlüğüm", git("d:gunluk")),
+      kare("🗓️", "Haftalık değerlendirme", git("d:hafta")),
+    ),
+    secT("Gelişimim"),
+    kareler(
+      kare("📊", "İstatistikler", () => goTab("stats")),
+      kare("🏅", "Başarımlar", () => openSub("ach", geri)),
+      kare("⏰", "Hatırlatma", () => openSub("remind", geri)),
+    ),
+    secT("Görünüm"),
+    temaSecici(),
+    grp(
+      lnk("Modlar", "Tema, yazı ve ses tek dokunuşla", () => openSub("modes", geri)),
+      lnk("Tema", (THN as Record<string, string>)[S.theme], themeSheet),
     ),
     secT("Uygulama"),
     grp(
-      lnk("🎭 Modlarım", "Tema: " + (THN as Record<string, string>)[S.theme], () => openSub("modes", geri)),
-      lnk("⏰ Hatırlatma", "Takvim ve bildirim", () => openSub("remind", geri)),
-      lnk("⚙️ Ayarlar", "Ses, yazı, sayaç, yedek", () => goTab("set")),
-      lnk("ℹ️ Hakkında ve kaynaklar", "Sürüm ve kaynak", () => openSub("about", geri)),
+      lnk("Ayarlar", "Ses, yazı, sayaç, yedek", () => goTab("set")),
+      lnk("Nasıl kullanılır?", "Kısa ipuçları", () => openSub("tips", geri)),
+      lnk("Hakkında ve kaynaklar", "Sürüm ve kaynak", () => openSub("about", geri)),
     ),
-    act("Nasıl kullanılır?", () => openSub("tips", geri)),
   );
 }

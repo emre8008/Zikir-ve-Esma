@@ -39,3 +39,7 @@
 - 2026-12-23 Teknik: söz kimliği asıl metin parçasının özetidir; çeviri düzeltilse de favori ve not kaybolmaz. Asıl parça değiştirilmemeli.
 - 2026-12-23 Teknik: Gülistan, Tezkire gibi metinlerin günümüz Türkçe çevirileri telifli olabileceği için kopyalanmadı; Türkçeleri uygulama için yazıldı ve ekranda belirtilir.
 - 2026-12-23 Teknik: TDV İslâm Ansiklopedisi otomatik toplu okumaya izin vermediği için kullanılmadı.
+- 2026-12-23 Kullanıcı: Yunus Emre dizisindeki ney yeniden istendi (kişisel kullanım). Site ve depo herkese açık olduğu için telifli kayıt eklenmedi; kişi kendi dosyasını telefonundan seçebilir (`src/services/ney-kendi.ts`, IndexedDB `kalp_ney`, yedeğe girmez).
+- 2026-12-23 Kullanıcı: menü kullanımı zor bulundu. Kur'an alt menüye alındı, Kendini Tanı ile Düşün "Kendim"de birleşti, Profil "Menü" oldu.
+- 2026-12-23 Kullanıcı: okunuş ve anlam aynı renkte olmayacak (`--oku` ve `--ink`); Kur'an bölümü kitap gibi akacak; uygulama adı Ana Sayfa'da yazmayacak.
+- 2026-12-23 Teknik: hazır modlar güncellenirken yalnızca hiç değiştirilmemiş olanlar yenilenir (`ONCEKI`); italik okunuş bir kez kapatılır (`seeded` içinde `v5b6`).

@@ -289,6 +289,18 @@
    "eser": "Dîvân",
    "d": "e",
    "c": 1
+  },
+  {
+   "kim": "Mevlânâ Celâleddîn-i Rûmî",
+   "eser": "Mesnevî, 6. defter",
+   "d": "e",
+   "c": 1
+  },
+  {
+   "kim": "Hâce Abdullah-ı Ensârî",
+   "eser": "Ensârî’ye nispet edilen Mevâiz",
+   "d": "r",
+   "c": 1
   }
  ],
  "sozler": [
@@ -2327,6 +2339,744 @@
    "Seni iyiye götüren bir sevgine bugün vakit ver."
   ],
   [
+   "2ffa3955",
+   27,
+   "ask",
+   "Akılleri şaşırır, deryalara düşürür;\nKayaları söyletir, kuvvetli nesnedir aşk.",
+   "Sevgi bana normalde yapamayacağım neyi yaptırdı?",
+   "Sevgi, sessiz sandığımız yerleri de konuşturur.",
+   "Sevdiğin birine çekindiğin güzel sözü bugün söyle."
+  ],
+  [
+   "a1dcedbe",
+   27,
+   "hakikat",
+   "Gel gidelim can durmadan, suret terkini urmadan,\nAraya düşman girmeden, gel dosta gidelim gönül.",
+   "Hangi iyi niyetimi hep erteliyorum?",
+   "Yola çıkmak için en uygun vakit, istediğimiz andır.",
+   "Ertelediğin bir iyiliğe bugün beş dakika ver."
+  ],
+  [
+   "cb295ecb",
+   27,
+   "sevgi",
+   "Terk edelim il ü şarı, dost için kılalım zârı;\nEle getirelim yârı, gel dosta gidelim gönül.",
+   "Sevdiğim için neyi geride bırakabilirim?",
+   "Kavuşmak, biraz da bırakmayı bilmektir.",
+   "Bugün sevdiğin biri için bir alışkanlığından vazgeç."
+  ],
+  [
+   "ef7150c3",
+   27,
+   "hakikat",
+   "Kılavuz ol sen bana, günilelim dosttan yana;\nBakmayalım önden sona, gel dosta gidelim gönül.",
+   "Bana yol gösteren kim?",
+   "Yönünü bilen, yolun uzunluğuna takılmaz.",
+   "Sana yol göstermiş birine bugün teşekkür et."
+  ],
+  [
+   "2c97ae4e",
+   27,
+   "dunya",
+   "Bu dünya olmaz pâyidâr, aç gözünü canın uyar;\nOlgıl bana yoldaş u yâr, gel dosta gidelim gönül.",
+   "Hangi konuda uyanmam gerekiyor?",
+   "Geçici olanı bilmek, kalıcı olanı seçtirir.",
+   "Bugün bir saatini gerçekten değer verdiğin bir işe ayır."
+  ],
+  [
+   "22d21dea",
+   27,
+   "olum",
+   "Ölüm haberi gelmeden, ecel yakamız almadan,\nAzrail hamle kılmadan, gel dosta gidelim gönül.",
+   "Vaktim azalsaydı ilk ne yapardım?",
+   "Sonu hatırlamak, bugünü kıymetli kılar.",
+   "“Bir gün yaparım” dediğin bir işe bugün başla."
+  ],
+  [
+   "b68d713c",
+   27,
+   "ilim",
+   "Gerçek erene varalım, Hakk’ın haberin soralım;\nYunus Emre’yi bulalım, gel dosta gidelim gönül.",
+   "Kimden öğrenmek isterim?",
+   "Doğru soru, iyi bir yol arkadaşıdır.",
+   "Güvendiğin birine merak ettiğin bir soru sor."
+  ],
+  [
+   "fdc244de",
+   27,
+   "olum",
+   "Ecel büke belimizi, söyletmiye dilimizi;\nHasta iken hâlimizi soranlara selâm olsun.",
+   "Hasta olan kimi aramadım?",
+   "Hâl sormak küçük görünür, hastaya büyük gelir.",
+   "Rahatsız olan bir tanıdığını bugün ara."
+  ],
+  [
+   "980372d4",
+   27,
+   "olum",
+   "Tenim ortaya açıla, yakasız gömlek biçile;\nBizi bir âsan veçhile yuyanlara selâm olsun.",
+   "Son elbisemin cebi olmadığını hatırlıyor muyum?",
+   "En son giyilenin cebi yoktur; taşıdığımız yalnızca yaptıklarımızdır.",
+   "Kullanmadığın bir eşyayı bugün birine ver."
+  ],
+  [
+   "dc767143",
+   27,
+   "vefa",
+   "Selâ verin kastımıza, gider olduk dostumuza;\nNamaz için üstümüze duranlara selâm olsun.",
+   "Vedalaşmadan ayrıldığım biri var mı?",
+   "Güzel veda, güzel yaşanmış günlerin devamıdır.",
+   "Yitirdiğin biri için bugün dua et."
+  ],
+  [
+   "566314ee",
+   27,
+   "vefa",
+   "Eceli gelenler gider, hepsi gelmez yola gider;\nBizim hâlimizden haber soranlara selâm olsun.",
+   "Kimin hâlinden haberim yok?",
+   "Bir insanı yaşatan, biraz da hatırlayanlardır.",
+   "Uzun zamandır haber almadığın birine yaz."
+  ],
+  [
+   "3c216d2d",
+   27,
+   "hakikat",
+   "Benden benliğim gitti, hep mülkümü dost yuttu;\nLâ-mekâna kavm oldum, mekânım yağma olsun.",
+   "“Benim” dediğim neye sıkıca tutunuyorum?",
+   "Elimiz açıldıkça taşıdığımız hafifler.",
+   "Bugün “benim” yerine “bizim” demeyi dene."
+  ],
+  [
+   "74555198",
+   27,
+   "hakikat",
+   "İkilikten usandım, birlik hânına kandım;\nDerd-i şarâbın içtim, dermânım yağma olsun.",
+   "Beni içten bölen ne?",
+   "Gönül tek yöne bakınca dinlenir.",
+   "Bugün aynı anda iki iş yapmadan yalnız birine ver kendini."
+  ],
+  [
+   "7798698d",
+   27,
+   "hakikat",
+   "Varlık çün sefer kıldı, dost andan bize geldi;\nVîran gönül nûr doldu, cihânım yağma olsun.",
+   "İçimde neye yer açmalıyım?",
+   "Boşalan yer, eksik değil, davettir.",
+   "Bugün on dakikanı hiçbir şeyle doldurmadan geçir."
+  ],
+  [
+   "021ccc14",
+   27,
+   "ken",
+   "Dervişlik der ki bana: Sen derviş olamazsın;\nGel ne diyeyim sana, sen derviş olamazsın.",
+   "Kendimi olduğumdan iyi mi sanıyorum?",
+   "Kendine dürüst bakan, yolun ilk adımını atmıştır.",
+   "Bugün bir eksiğini, kendini suçlamadan kabul et."
+  ],
+  [
+   "68891134",
+   27,
+   "merhamet",
+   "Derviş bağrı baş gerek, gözü dolu yaş gerek;\nKoyundan yavaş gerek, sen derviş olamazsın.",
+   "En son ne zaman birine içim sızladı?",
+   "Yumuşaklık zayıflık değil, gönül terbiyesidir.",
+   "Bugün sert söyleyeceğin bir sözü yumuşat."
+  ],
+  [
+   "c8155712",
+   27,
+   "nefis",
+   "Dilin ile şakırsın, çok mâniler dokursun;\nVara yoğa kakırsın, sen derviş olamazsın.",
+   "Küçük şeylere ne kadar kızıyorum?",
+   "Güzel söz söylemek kolaydır; güzel karşılık vermek emek ister.",
+   "Bugün kızdığında üç nefes bekle."
+  ],
+  [
+   "aec338d6",
+   27,
+   "ilim",
+   "Doğruya varmayınca, mürşide ermeyince,\nHak nasîb etmeyince, sen derviş olamazsın.",
+   "Yalnız başıma çözemediğim ne var?",
+   "Emek bizden, rehber yoldan, nasip Hak’tandır.",
+   "Takıldığın bir konuda bugün yardım iste."
+  ],
+  [
+   "5249f43f",
+   27,
+   "ask",
+   "Derviş Yunus gel imdi, ummanlara dal imdi;\nUmmana dalmayınca sen derviş olamazsın.",
+   "Neyin yalnızca kıyısında duruyorum?",
+   "Derinlik, kıyıdan seyredilerek öğrenilmez.",
+   "Merak ettiğin bir kitaptan bugün on sayfa oku."
+  ],
+  [
+   "219532e6",
+   27,
+   "hakikat",
+   "Dinlemeden anladık, anlamadan eyledik;\nGerçek erin bu yolda yokluktur sermâyesi.",
+   "Neyi azaltsam hafiflerim?",
+   "Bu yolda biriktiren değil, bırakan zenginleşir.",
+   "Bugün övülmeyi beklemeden bir iş yap."
+  ],
+  [
+   "5c6c93c7",
+   27,
+   "ask",
+   "Biz sevdik âşık olduk, sevildik mâşuk olduk;\nHer dem yeni dirlikte, bizden kim usanası.",
+   "Sevdiklerime her gün yeniden bakıyor muyum?",
+   "Tazelenen sevgi eskimez.",
+   "Yanındaki birinde bugün yeni bir güzellik fark et."
+  ],
+  [
+   "603a3115",
+   27,
+   "tevazu",
+   "Yunus yoldan azuban yüksek yerde durmasın;\nSinle sırat görmeye, sevdiği dîdâr ise.",
+   "Beni yoldan çıkaran yükseklik hangisi?",
+   "Ayak yere basınca yol görünür.",
+   "Bugün bir övgüyü yanındakiyle paylaş."
+  ],
+  [
+   "26f56f62",
+   27,
+   "dunya",
+   "Bildik gelenler geçmiş, konanlar geri göçmüş;\nAşk şarabından içmiş, kim mânâ duyar ise.",
+   "Konduğum yeri kalıcı mı sanıyorum?",
+   "Misafir olduğunu bilen, evi güzel bırakır.",
+   "Bugün kullandığın bir yeri bulduğundan temiz bırak."
+  ],
+  [
+   "deb8aab0",
+   27,
+   "dunya",
+   "Benim bunda kararım yok, bunda gitmeye geldim;\nBezirgânım, metâım çok, alana satmağa geldim.",
+   "Bu dünyaya ne sunmaya geldim?",
+   "Gidici olmak, getirdiğini paylaşmaya engel değildir.",
+   "İyi bildiğin bir şeyi bugün birine öğret."
+  ],
+  [
+   "e3c1443e",
+   27,
+   "hakikat",
+   "Dost esrüğü deliliğim, âşıklar bilir neliğim;\nDevşürüben ikiliğim, birliğe bitmeye geldim.",
+   "İçimdeki iki ses nerede buluşur?",
+   "Dağınık gönlü toplayan, sevdiğine yönelmesidir.",
+   "Aklını dağıtan bir şeyi bugün bir saatliğine kapat."
+  ],
+  [
+   "a998754e",
+   27,
+   "ken",
+   "Bir dem gelir söyleyemez, bir sözü şerh eyleyemez;\nBir dem dilinden dür döker, dertlilere derman olur.",
+   "Suskun günlerime sabrım var mı?",
+   "Gönlün susma mevsimi de konuşma mevsimi kadar doğaldır.",
+   "Bugün söyleyemediğini bir kâğıda yaz."
+  ],
+  [
+   "031d44e6",
+   27,
+   "ken",
+   "Bir dem çıkar arş üzere, bir dem iner tahte’s-serâ;\nBir dem sanırsın katredir, bir dem taşar ummân olur.",
+   "Bugün içim daraldı mı, genişledi mi?",
+   "İnişler ve çıkışlar aynı gönlün nefes alışıdır.",
+   "Bugünkü hâlini tek kelimeyle yaz."
+  ],
+  [
+   "f79383fb",
+   27,
+   "ilim",
+   "Bir dem cehâlette kalır, hiç nesneyi bilmez olur;\nBir dem dalar hikmetlere, Câlînûs u Lokmân olur.",
+   "Bilmediğimi kabul ettiğim oluyor mu?",
+   "Bilmemek utanılacak bir durak değil, yolun parçasıdır.",
+   "Bugün bir soruya “bilmiyorum” demekten çekinme."
+  ],
+  [
+   "1b083fa1",
+   27,
+   "kalp",
+   "Bir dem varır mescitlere, yüz sürer anda yerlere;\nBir dem varır deyre girer, İncil okur ruhban olur.",
+   "Gönlüm bir gün içinde kaç yere uğruyor?",
+   "Gönül çok gezer; onu tanımak, gezdiği yerleri bilmektir.",
+   "Akşam, gönlünün bugün uğradığı üç yeri yaz."
+  ],
+  [
+   "4e1a2caf",
+   27,
+   "nefis",
+   "Bir dem gelir İsâ gibi ölmüşleri diri kılar;\nBir dem girer kibr evine, Fir‘avn ile Hâmân olur.",
+   "Bugün hangi kapıdan girdim?",
+   "Aynı gönülde diriltmek de kırmak da vardır; seçim her an yenilenir.",
+   "Bugün birinin umudunu canlandır."
+  ],
+  [
+   "bccea2d1",
+   27,
+   "ken",
+   "Bir dem döner Cebrâil’e, rahmet saçar her mahfile;\nBir dem gelir gümrâh olur, miskin Yunus hayrân olur.",
+   "Kendi değişimime şaşkınlıkla bakabiliyor muyum?",
+   "Kendini izleyen, kendini yargılamadan tanır.",
+   "Bugünkü bir tepkini, dışarıdan bakar gibi anlat."
+  ],
+  [
+   "afc51bec",
+   27,
+   "hakikat",
+   "Baştan ayağa değin Hak’tır ki seni tutmuş;\nHak’tan ayrı ne vardır, kalma gümân içinde.",
+   "Yalnız olduğumu ne zaman sanıyorum?",
+   "Bizi ayakta tutan, çoğu zaman fark etmediğimizdir.",
+   "Bugün aldığın bir nefesi şükürle fark et."
+  ],
+  [
+   "e2e2846f",
+   27,
+   "hakikat",
+   "Bir isen birliğe gel, ikiyi bırak elden;\nBütün mânâ bulasın sıdk u îmân içinde.",
+   "Sözümle hâlim nerede ayrılıyor?",
+   "Doğruluk, içimizle dışımızın aynı yere bakmasıdır.",
+   "Bugün söylediğin bir sözü mutlaka tut."
+  ],
+  [
+   "f44e2e9d",
+   27,
+   "kalp",
+   "Girdim gönül şehrine, daldım onun bahrine;\nAşk ile gider iken iz buldum can içinde.",
+   "İçimde en son ne buldum?",
+   "Uzaklarda aranan iz, çoğu kez içimizdedir.",
+   "Bugün beş dakika sessizce otur ve içine bak."
+  ],
+  [
+   "17e94fee",
+   27,
+   "tefekkur",
+   "Bu izimi izledim, sağım solum gözledim;\nÇok acâyibler gördüm, yoktur cihân içinde.",
+   "Kendimde beni şaşırtan ne var?",
+   "İçe doğru yürüyen, bitmeyen bir yola çıkar.",
+   "Kendinle ilgili bugün fark ettiğin bir şeyi yaz."
+  ],
+  [
+   "24abd6c4",
+   27,
+   "ilim",
+   "Yunus senin sözlerin mânâdır bilenlere;\nSöylenecek sözlerin devr-i zamân içinde.",
+   "Bir sözün ardındaki mânâyı arıyor muyum?",
+   "Söz kulağa, mânâ emek verene gelir.",
+   "Sevdiğin bir sözü bugün kendi cümlenle anlat."
+  ],
+  [
+   "26213143",
+   27,
+   "olum",
+   "Ölümden ne korkarsın, çünkü Hakk’a yararsın;\nBil ki ebedî varsın, ölmek fâsid işidir.",
+   "Ölümü düşününce içimden ne geçiyor?",
+   "Sahibini bilen, dönüşten ürkmez.",
+   "Seni ürküten bir düşünceyi bugün sevdiğin biriyle paylaş."
+  ],
+  [
+   "e28910d8",
+   27,
+   "olum",
+   "Kālû belâ denmeden, kadîmde bile idik;\nBiz bir uçar kuş idik, vücut can budağıdır.",
+   "Bedenime bir misafirhane gibi bakıyor muyum?",
+   "Dal kuşa konak olur; kuş ise dal değildir.",
+   "Bedenine bugün iyi gelecek bir şey yap."
+  ],
+  [
+   "13400c3b",
+   27,
+   "olum",
+   "Ecel geldi vâde erdi, bu ömrüm kadehi doldu;\nKimdir ki içmeden kaldı, Allah Sana sundum elim.",
+   "Ömrüm neyle doluyor?",
+   "Kadeh herkes için dolar; içindekini biz seçeriz.",
+   "Bugünü dolduran üç şeyi akşam yaz."
+  ],
+  [
+   "87234216",
+   27,
+   "sevgi",
+   "Severem ben Seni candan içeri;\nYolum vardır bu erkândan içeri.",
+   "Sevgim yüzeyde mi, derinde mi?",
+   "Görünen şeklin içinde bir de öz vardır.",
+   "Bugün bir ibadetini acele etmeden, tadını alarak yap."
+  ],
+  [
+   "a7b76d97",
+   27,
+   "hakikat",
+   "Beni sorma bana, benden değilem;\nSuretim boş yürür dondan içeri.",
+   "Görünüşümün içinde kim var?",
+   "Elbise yürür, taşıyan candır.",
+   "Bugün aynaya bakınca yüzünden önce hâlini sor."
+  ],
+  [
+   "5cc10d0d",
+   27,
+   "ask",
+   "Senin aşkın beni benden alıptır;\nNe şirin dert bu, dermandan içeri.",
+   "Tatlı bulduğum bir derdim var mı?",
+   "Kimi dert, insanı kendinden daha iyi bir yere götürür.",
+   "Değer verdiğin bir uğraşa bugün yorulsan da devam et."
+  ],
+  [
+   "f0720336",
+   27,
+   "hakikat",
+   "Şerîat, tarîkat yoldur varana;\nHakîkat, mârifet andan içeri.",
+   "Bildiğim yolda ne kadar yürüyorum?",
+   "Yol, konuşulmak için değil yürünmek içindir.",
+   "Bildiğin bir iyiliği bugün uygula."
+  ],
+  [
+   "6d1391c8",
+   27,
+   "insan",
+   "Yunus imdi söz yatından söyle sözü gâyetinden;\nKey sakın o şeh katından, seni ırağ ede bir söz.",
+   "Bir sözüm beni kimden uzaklaştırdı?",
+   "Söz yaklaştırır da uzaklaştırır da.",
+   "Bugün önemli bir sözü söylemeden önce bir kez daha düşün."
+  ],
+  [
+   "350470b4",
+   27,
+   "ilim",
+   "Ey sözlerin aslın bilen, gel de bu söz kandan gelir;\nSöz aslını anlamayan sanır bu söz benden gelir.",
+   "İyi bir fikrim olunca kime mal ediyorum?",
+   "Kaynağını bilen dere, kendini deniz sanmaz.",
+   "Sana ilham veren birini bugün adıyla an."
+  ],
+  [
+   "9d6b015d",
+   27,
+   "tevazu",
+   "Biz bir bahâne arada, ayruk da elden ne gele;\nHak çün emir eyler, cana bu keleci andan gelir.",
+   "Başarımda benim dışımda kimlerin payı var?",
+   "Vesile olduğunu bilmek, insanı hem hafif hem minnettar kılar.",
+   "Bir başarında emeği olan birine bugün teşekkür et."
+  ],
+  [
+   "0966d5aa",
+   27,
+   "huzur",
+   "Yunus bir dert ile âh et, kahr evinde neyler rahat;\nBu derde derman keffâret, bir âh ile sûzdan gelir.",
+   "Derdimi içime mi atıyorum?",
+   "Samimi bir iç döküş, kapalı kalan yükü hafifletir.",
+   "Bugün içindekini dua ederek ya da yazarak dök."
+  ],
+  [
+   "7afe4b21",
+   27,
+   "sevgi",
+   "Karlı dağların başında, salkım salkım olan bulut,\nSaçın çözüp benim için yaşın yaşın ağlar mısın.",
+   "Doğada bana dost gelen ne?",
+   "Gönlü dolu olana dağ da bulut da arkadaştır.",
+   "Bugün gökyüzüne bir dakika bak."
+  ],
+  [
+   "d711f426",
+   27,
+   "sabir",
+   "Harâmî gibi yoluma arkuri inen karlı dağ,\nBen yârimden ayrı düştüm, sen yolumu bağlar mısın.",
+   "Yolumu kesen dağ hangisi?",
+   "Engeli adıyla anmak, onu aşmanın başıdır.",
+   "Seni durduran bir engeli yaz; yanına bir geçit yaz."
+  ],
+  [
+   "f2d2128d",
+   27,
+   "kalp",
+   "Gönlünü derviş eyle, dost ile biliş eyle;\nAşk eri şol mânide derviş, içi boş değil.",
+   "Gönlüm kiminle tanış?",
+   "İnsanı kıyafeti değil, gönlünün tanıdığı belirler.",
+   "Bugün dışını değil, içini güzelleştirecek bir şey yap."
+  ],
+  [
+   "3a6f873a",
+   27,
+   "insan",
+   "Derviş bilir dervişi, Hak yoluna durmuşu;\nDervişler Hümâ kuşu, çaylak u baykuş değil.",
+   "Kimlerin yanında kendim gibiyim?",
+   "Benzer gönüller birbirini az sözle tanır.",
+   "Sana iyi gelen biriyle bugün görüş."
+  ],
+  [
+   "6942ee77",
+   27,
+   "sevgi",
+   "Şol cennetin ırmakları akar Allah deyu deyu;\nÇıkmış İslâm bülbülleri öter Allah deyu deyu.",
+   "Çevremdeki seslerde neyi duyuyorum?",
+   "Zikreden gönül, akan suda da bir ses bulur.",
+   "Bugün bir su sesini bir dakika dinle."
+  ],
+  [
+   "c1578deb",
+   27,
+   "ask",
+   "Hakk’a âşık olan kişi, akar gözlerinin yaşı;\nPür nûr olur içi dışı, söyler Allah deyu deyu.",
+   "İçim dışıma ne kadar yansıyor?",
+   "İçteki aydınlık, yüze ve söze de vurur.",
+   "Bugün karşılaştığın kişilere güler yüz göster."
+  ],
+  [
+   "92ff8c16",
+   27,
+   "tevekkul",
+   "Ne dilersen Hak’tan dile, kılavuzla gir bu yola;\nBülbül âşık olmuş güle, öter Allah deyu deyu.",
+   "Dileklerimi kime söylüyorum?",
+   "Dilemek, muhtaç olduğunu güzelce kabul etmektir.",
+   "Bugün bir dileğini duaya çevir."
+  ],
+  [
+   "bab79fd9",
+   27,
+   "tefekkur",
+   "Miskin Yûnus var yarına, koma bugünü yarına;\nYarın Hakk’ın dîvânına varam Allah deyu deyu.",
+   "Bugünün hangi işini yarına bırakıyorum?",
+   "Yarın, bugün yaptıklarımızdan kurulur.",
+   "Bugün bitirebileceğin küçük bir işi bitir."
+  ],
+  [
+   "3001a550",
+   28,
+   "sabir",
+   "Belâ yağmur gibi gökten yağarsa,\nBaşını âna tutmaktır adı aşk.",
+   "Zorluk gelince ilk tepkim ne?",
+   "Kaçılmayan zorluk, insanı büyütmeye başlar.",
+   "Kaçındığın bir konuşmayı bugün sakince yap."
+  ],
+  [
+   "1d3e9fc0",
+   28,
+   "ask",
+   "Bu âlem sanki oddan bir denizdir;\nÂna kendini atmaktır adı aşk.",
+   "Neyi göze almaktan çekiniyorum?",
+   "Sevgi hesap defteriyle yürümez.",
+   "Çekindiğin iyi bir işe bugün ilk adımı at."
+  ],
+  [
+   "e13a0099",
+   28,
+   "ask",
+   "Var Eşrefoğlu Rûmî, bil hakîkat;\nVücûdu fânî etmektir adı aşk.",
+   "Hangi “ben” beni yoruyor?",
+   "Benlik küçüldükçe sevgiye yer açılır.",
+   "Bugün bir sohbette kendinden hiç söz etmeden dinle."
+  ],
+  [
+   "1f2264a0",
+   28,
+   "sevgi",
+   "Sararıben solup döndüm hazâna;\nİlâhî, hazânımı daldan ayırma.",
+   "Solgun günlerimde neye tutunuyorum?",
+   "Sonbahar yaprağı da dalın yaprağıdır.",
+   "Yorgun olduğun bir günde bile bir dakikanı duaya ayır."
+  ],
+  [
+   "041db928",
+   28,
+   "vefa",
+   "Şeyhim güldür, ben anın yaprağıyam;\nİlâhî, yaprağım gülden ayırma.",
+   "Kime bağlı kalmak beni güzelleştiriyor?",
+   "Yaprak, güzelliğini gülden alır.",
+   "Sana emek veren bir büyüğünü bugün an ya da ara."
+  ],
+  [
+   "4a46115f",
+   28,
+   "ask",
+   "Ben ol Dost bahçesinin bülbülüyüm;\nİlâhî, bülbülü gülden ayırma.",
+   "Hangi bahçede sesim açılıyor?",
+   "Her gönlün öttüğü bir bahçe vardır.",
+   "Kendini iyi hissettiğin bir yere bugün uğra."
+  ],
+  [
+   "e98683cb",
+   28,
+   "nefis",
+   "Ey hevâsına tapan, tövbeye gel tövbeye;\nHakk’a tap, Hak’tan utan, tövbeye gel tövbeye.",
+   "Bugün isteklerimin peşinden mi gittim, değerlerimin mi?",
+   "İstek yön gösterir; ama dizgin bizde olmalıdır.",
+   "Bugün bir isteğini bir saat ertele."
+  ],
+  [
+   "d1e3a088",
+   28,
+   "temiz",
+   "Nice nefse uyasın, nice dünyâ kovasın;\nVakt ola usanasın, tövbeye gel tövbeye.",
+   "Neyi kovalamaktan yoruldum?",
+   "Yorgunluk bazen dönmek için güzel bir işarettir.",
+   "Seni yoran bir alışkanlığı bugün bir gün bırak."
+  ],
+  [
+   "ffd7f0da",
+   28,
+   "dunya",
+   "Ey miskin Âdemoğlu, usan tutma âlemi;\nEsmeden ölüm yeli, tövbeye gel tövbeye.",
+   "Neyi sıkı sıkı tutuyorum?",
+   "Avuç açılınca hem yük düşer hem yer açılır.",
+   "Tuttuğun bir kırgınlığı bugün bırakmayı dene."
+  ],
+  [
+   "67a99fd2",
+   28,
+   "temiz",
+   "Ölüm gelecek nâçâr, dilin tadını şeşer;\nErken işini başar, tövbeye gel tövbeye.",
+   "Vakti varken yapmak istediğim ne?",
+   "Erken başlayan, huzurla bitirir.",
+   "Bugünün en önemli işini sabaha al."
+  ],
+  [
+   "556749da",
+   29,
+   "tevekkul",
+   "Kalbin ana berk eyle, takdîrini derk eyle;\nTedbîrini terk eyle. Mevlâ görelim neyler, neylerse güzel eyler.",
+   "Her şeyi ben mi yönetmeliyim?",
+   "Elinden geleni yapan, gerisini güvenle bırakır.",
+   "Bugün bir işi yaptıktan sonra sonucunu düşünmeyi bırak."
+  ],
+  [
+   "25f6c5a1",
+   29,
+   "tevekkul",
+   "Bil Kādî-i Hâcât’ı, terk eyle mürâdâtı;\nKıl ana münâcâtı. Mevlâ görelim neyler, neylerse güzel eyler.",
+   "Duam bir liste mi, bir sohbet mi?",
+   "Yakarış, istemekten önce yakın olmaktır.",
+   "Bugün hiçbir şey istemeden, yalnız şükrederek dua et."
+  ],
+  [
+   "f859071d",
+   29,
+   "huzur",
+   "Hep işleri fâyıkdır, neylerse muvâkıfdır;\nBirbirine lâyıkdır. Mevlâ görelim neyler, neylerse güzel eyler.",
+   "Geriye bakınca hangi parçalar yerine oturdu?",
+   "Bütünü görmeyen, parçanın yerini bilemez.",
+   "Eskiden anlam veremediğin bir olaya bugün yeniden bak."
+  ],
+  [
+   "a87ccfa4",
+   29,
+   "sabir",
+   "Sen adli zulüm sanma, sabr it, sakın osanma;\nTeslîm ol oda yanma. Mevlâ görelim neyler, neylerse güzel eyler.",
+   "Sabrım nerede tükeniyor?",
+   "Sabır, beklerken içimizi yakmamaktır.",
+   "Beklediğin bir şey için bugün kendine zaman tanı."
+  ],
+  [
+   "6b411b9c",
+   29,
+   "sabir",
+   "Dime şu niçün şöyle, bak sonuna, sabr eyle;\nYerincedir ol öyle. Mevlâ görelim neyler, neylerse güzel eyler.",
+   "Hangi “niçin”e takılıp kaldım?",
+   "Her sorunun cevabı aynı gün gelmez.",
+   "Cevabını bulamadığın bir soruyu yaz ve bir ay sonrasına bırak."
+  ],
+  [
+   "e6e93d67",
+   29,
+   "merhamet",
+   "Hiç kimseye hor bakma, sen nefsine yan çıkma;\nİncitme gönül yıkma. Mevlâ görelim neyler, neylerse güzel eyler.",
+   "Kime farkında olmadan yukarıdan baktım?",
+   "Gönül yapmak, haklı çıkmaktan daha kalıcıdır.",
+   "Bugün az fark edilen birine selâm ver."
+  ],
+  [
+   "6fe30db1",
+   29,
+   "insan",
+   "Mü’min işi reng olmaz, ârif dili teng olmaz;\nÂkıl huyu ceng olmaz. Mevlâ görelim neyler, neylerse güzel eyler.",
+   "Tartışmayı seviyor muyum, çözümü mü?",
+   "Olgun insan, kavgayı büyütmeyecek kadar geniştir.",
+   "Bugün bir tartışmayı uzatmadan bitir."
+  ],
+  [
+   "af068554",
+   29,
+   "tevekkul",
+   "Hoş sabr-ı cemîlimdir, Allah ki vekîlimdir;\nTakdîr kefîlimdir. Mevlâ görelim neyler, neylerse güzel eyler.",
+   "Yükümü kime emanet ediyorum?",
+   "Vekiline güvenen, geceyi rahat geçirir.",
+   "Yatmadan önce bir kaygını duayla emanet et."
+  ],
+  [
+   "2993ae9b",
+   29,
+   "sevgi",
+   "Her dilde anın adı, her kuladır imdâdı;\nHer cânda anın yâdı. Mevlâ görelim neyler, neylerse güzel eyler.",
+   "Bugün O’nu kaç kez andım?",
+   "Diller ayrı, anılan birdir.",
+   "Günün içinde üç kez dur ve bir isimle an."
+  ],
+  [
+   "d231815b",
+   29,
+   "huzur",
+   "Nâçâr kalacak yerde, dermân ider ol derde;\nNâgâh açar ol perde. Mevlâ görelim neyler, neylerse güzel eyler.",
+   "Hangi darlıktan umulmadık biçimde çıktım?",
+   "Kapandı sandığımız yerde bir perde aralanabilir.",
+   "Geçmişte açılan bir kapıyı bugün hatırla ve yaz."
+  ],
+  [
+   "1f46fc90",
+   29,
+   "sabir",
+   "Her kuluna her anda, her anda o bir şânda;\nGeh kahr u geh ihsânda. Mevlâ görelim neyler, neylerse güzel eyler.",
+   "Bu günlerde hangi mevsimdeyim?",
+   "Darlık da genişlik de gelip geçen hâllerdir.",
+   "Zor bir güne “bu da geçer” diye not düş."
+  ],
+  [
+   "287fa033",
+   29,
+   "kalp",
+   "Geh kalbini boş eyler, geh aşkına düş eyler;\nGeh halkını hoş eyler. Mevlâ görelim neyler, neylerse güzel eyler.",
+   "Kalbim boş kalınca ne yapıyorum?",
+   "Boşluk, yeni bir gelişin hazırlığı olabilir.",
+   "İçindeki boşluğu bugün hemen doldurmadan izle."
+  ],
+  [
+   "e6cf9e01",
+   29,
+   "nefis",
+   "Az ye, az uyu, az iç, dil gülşenine gel göç;\nTen mezbelesinden geç. Mevlâ görelim neyler, neylerse güzel eyler.",
+   "Hangi fazlalık beni ağırlaştırıyor?",
+   "Azalan bedenin yükü, gönlün payını artırır.",
+   "Bugün bir öğünü biraz daha sade tut."
+  ],
+  [
+   "38f40011",
+   29,
+   "huzur",
+   "Bu nâs ile yorulma, kalbinden ırağ olma;\nNefsinle dahi kalma. Mevlâ görelim neyler, neylerse güzel eyler.",
+   "İnsanların dediği beni ne kadar yoruyor?",
+   "Kalabalıkta da kalbine yakın kalmak mümkündür.",
+   "Bugün kısa bir süre telefonsuz ve yalnız kal."
+  ],
+  [
+   "f77a5861",
+   29,
+   "huzur",
+   "Geçmişle geri kalma, hâl ile dahi olma;\nMüstakbele hem dalma. Mevlâ görelim neyler, neylerse güzel eyler.",
+   "Aklım şu an dünde mi, yarında mı?",
+   "Yaşanan tek an, içinde olduğumuz andır.",
+   "Şu an gördüğün beş şeyi say."
+  ],
+  [
+   "55362b5a",
+   29,
+   "tefekkur",
+   "Gel hayrete dal bir yol, koy gafleti hâzır ol;\nKendin unut, anı bul. Mevlâ görelim neyler, neylerse güzel eyler.",
+   "En son neye hayran kaldım?",
+   "Hayret, alıştığımız dünyayı yeniden gösterir.",
+   "Her gün geçtiğin yolda bugün yeni bir şey bul."
+  ],
+  [
+   "1feea79c",
+   29,
+   "ilim",
+   "Her sözde nasîhat var, her işde ganîmet var;\nHer nesnede zînet var. Mevlâ görelim neyler, neylerse güzel eyler.",
+   "Bugün hiç beklemediğim kimden bir şey öğrendim?",
+   "Öğrenmeye açık olana her şey ders verir.",
+   "Akşam, bugünün sana öğrettiği bir şeyi yaz."
+  ],
+  [
    "11d73d8f",
    32,
    "temiz",
@@ -3387,6 +4137,798 @@
    "Geçen yıllara üzülürken bugünü de kaçırıyor muyum?",
    "Akan suyu tutamayız; ama kenarına bir ağaç dikebiliriz.",
    "Bugün geçmiş için üzülmek yerine yarına kalacak küçük bir iş yap."
+  ],
+  [
+   "70a2c9fe",
+   32,
+   "hakikat",
+   "Aslından uzak düşen herkes, kavuştuğu zamanı yeniden arar.",
+   "İçimdeki özlem neyin özlemi?",
+   "Adını koyamadığımız özlem, çoğu zaman bir eve dönüş isteğidir.",
+   "Seni özüne yaklaştıran bir şeyi bugün yap."
+  ],
+  [
+   "0c9f3370",
+   32,
+   "ask",
+   "Ayrılıktan parça parça olmuş bir gönül isterim ki özlem derdini ona anlatayım.",
+   "Derdimi kime anlatabilirim?",
+   "Yarası olan, yarayı bilir.",
+   "Benzer bir acı yaşamış birini bugün dinle."
+  ],
+  [
+   "4783760f",
+   32,
+   "ask",
+   "Bir aşk yüzünden elbisesi yırtılan, hırstan ve bütün ayıplardan arınır.",
+   "Beni hırstan ne kurtarır?",
+   "Büyük bir sevgi, küçük istekleri sessizce susturur.",
+   "Bugün karşılığını beklemeden bir iş yap."
+  ],
+  [
+   "00a0849b",
+   32,
+   "dunya",
+   "Bağını çöz, özgür ol ey oğul; ne zamana dek gümüşün, altının esiri kalacaksın?",
+   "Hangi eşya bana sahip oldu?",
+   "Sahip olduğumuz şey, bırakamadığımız gün bizim sahibimiz olur.",
+   "İhtiyacın olmayan bir şeyi almaktan bugün vazgeç."
+  ],
+  [
+   "951151a9",
+   32,
+   "sukur",
+   "Denizi bir testiye döksen ne kadar alır? Bir günlük nasibi kadar.",
+   "Bugünkü nasibimi görüyor muyum?",
+   "Testinin kısmeti kendi boyuncadır; dolu testi de az değildir.",
+   "Bugün sana düşen üç güzelliği say."
+  ],
+  [
+   "efaf02a7",
+   32,
+   "sukur",
+   "Açgözlülerin göz testisi hiç dolmadı; sedef, kanaat etmedikçe inciyle dolmaz.",
+   "Gözüm neye doymuyor?",
+   "Kanaat eksilmek değil, dolmaya başlamaktır.",
+   "Bugün elindekiyle yetindiğin bir şey için şükret."
+  ],
+  [
+   "65943f27",
+   32,
+   "ilim",
+   "Ham olan, pişkinin hâlinden anlamaz; öyleyse sözü kısa kesmeli, vesselâm.",
+   "Anlaşılmadığımda nasıl davranıyorum?",
+   "Bazı şeyler anlatılmaz, yaşanınca bilinir.",
+   "Bugün anlatmak yerine örnek olmayı dene."
+  ],
+  [
+   "59f117d7",
+   32,
+   "vefa",
+   "Gül gidip gül bahçesi solunca, bülbülden macerayı artık dinleyemezsin.",
+   "Hangi güzelliği varken dinlemedim?",
+   "Mevsiminde dinlenmeyen hikâye geri gelmez.",
+   "Bir büyüğünden bugün bir hatırasını anlatmasını iste."
+  ],
+  [
+   "718f59e7",
+   32,
+   "temiz",
+   "Edepsiz yalnız kendine kötülük etmez; bütün ufuklara ateş salar.",
+   "Kabalığım kimlere sıçradı?",
+   "Bir kötü söz, söylendiği odadan uzağa gider.",
+   "Bugün gergin bir ortamı sakin bir sözle yumuşat."
+  ],
+  [
+   "69694c4b",
+   32,
+   "temiz",
+   "Bu gök edeple nurla doldu; melek de edeple tertemiz oldu.",
+   "İnceliğim çevremi nasıl aydınlatıyor?",
+   "Edep, görünmeyen bir ışık gibidir.",
+   "Bugün birinin sözünü kesmeden sonuna kadar dinle."
+  ],
+  [
+   "48ced204",
+   32,
+   "ask",
+   "Âşıklık gönlün inleyişinden belli olur; gönül hastalığı gibi hastalık yoktur.",
+   "Gönlüm bugün ne söylüyor?",
+   "Dil susar, gönül yine de anlatır.",
+   "Bugün içindeki duyguya bir ad ver."
+  ],
+  [
+   "f258d033",
+   32,
+   "ask",
+   "Âşığın derdi bütün dertlerden ayrıdır; aşk, Allah’ın sırlarını gösteren usturlaptır.",
+   "Sevgi bana neyi gösterdi?",
+   "Yıldızlara aletle, sırlara sevgiyle bakılır.",
+   "Sevginin sana öğrettiği bir şeyi bugün yaz."
+  ],
+  [
+   "0f943da6",
+   32,
+   "ask",
+   "Bir renk uğruna olan aşklar aşk değildir; sonunda utanç getirir.",
+   "Neyi görünüşü için seviyorum?",
+   "Renk solar; renge bağlanan sevgi de onunla solar.",
+   "Sevdiğin birinin huyundaki bir güzelliği bugün ona söyle."
+  ],
+  [
+   "5f46ea95",
+   32,
+   "nefis",
+   "Tavusun düşmanı kendi kanadı oldu; nice padişahı da kendi ihtişamı öldürdü.",
+   "Övündüğüm ne beni zorluyor?",
+   "Parladığımız yer, bazen en açık yerimizdir.",
+   "Bugün bir başarını anlatmadan geçir."
+  ],
+  [
+   "25d3840d",
+   32,
+   "tevekkul",
+   "“Tevekkülle birlikte devenin dizini de bağla.”\n(Mesnevî, bu öğüdü Hz. Peygamber’den aktarır.)",
+   "Tevekkül deyip bıraktığım bir iş var mı?",
+   "Önce ip, sonra gönül bağlanır.",
+   "Bir işin sana düşen payını bugün tamamla."
+  ],
+  [
+   "d0524f62",
+   32,
+   "tevekkul",
+   "Tevekkül edeceksen çalışırken et; ek, sonra Cebbâr olan Allah’a dayan.",
+   "Çalışmam ile güvenim dengede mi?",
+   "Ekilmeyen tarla için yağmur beklenmez.",
+   "Bugün umduğun bir şey için küçük bir tohum ek."
+  ],
+  [
+   "d8a75dad",
+   32,
+   "sukur",
+   "Gücün şükrü, gücünü artırır; nankörlük nimeti elinden çıkarır.",
+   "Gücümü kim için kullanıyorum?",
+   "Nimetin şükrü, onu yerinde kullanmaktır.",
+   "Gücünün yettiği bir konuda bugün birine yardım et."
+  ],
+  [
+   "16dcbcd3",
+   32,
+   "ilim",
+   "Danışmak insana anlayış ve uyanıklık verir; akıllar akla yardım eder.",
+   "Kime danışmaktan çekiniyorum?",
+   "İki göz bir yönü, dört göz iki yönü görür.",
+   "Vereceğin bir kararı bugün birine danış."
+  ],
+  [
+   "d68989d4",
+   32,
+   "tefekkur",
+   "Dünya da biz de her nefeste yenileniriz; ama dururken yenilendiğimizden haberimiz yoktur.",
+   "Dünden bugüne bende ne değişti?",
+   "Aynı kaldığını sanan da değişmektedir.",
+   "Bugün kendine dünkü gibi değil, yeni biri gibi bak."
+  ],
+  [
+   "bf4ad8c4",
+   32,
+   "tefekkur",
+   "Ömür, su gibi yeniden yeniden gelir; bedende ise sürekli tek bir şeymiş gibi görünür.",
+   "Akan zamanı fark ediyor muyum?",
+   "Irmak aynı görünür, su her an başkadır.",
+   "Bugünün bir ânını bütün dikkatinle yaşa."
+  ],
+  [
+   "fe4ea383",
+   32,
+   "insan",
+   "Nice Hintli ile Türk aynı dildendir; nice iki Türk de birbirine yabancı gibidir.",
+   "Bana benzemeyen kiminle anlaşıyorum?",
+   "Yakınlığı dil değil gönül kurar.",
+   "Senden farklı biriyle bugün kısa bir sohbet et."
+  ],
+  [
+   "a44778f5",
+   32,
+   "ken",
+   "Gözünün önüne mavi cam tutmuşsun; dünyayı bu yüzden mavi görüyorsun.",
+   "Dünyaya hangi camdan bakıyorum?",
+   "Bazen değişmesi gereken manzara değil, camdır.",
+   "Kötü bulduğun bir şeyin iyi yanını bugün ara."
+  ],
+  [
+   "58db958b",
+   32,
+   "merhamet",
+   "Sen kötüye kötülük edersen, aranızda ne fark kalır?",
+   "Bana yapılanın aynısını yaptım mı?",
+   "Karşılık vermemek, bazen en açık cevaptır.",
+   "Bugün kırıcı bir söze nazik bir karşılık ver."
+  ],
+  [
+   "0601dc9b",
+   32,
+   "insan",
+   "Bu dil hem çakmak taşı hem demir gibidir; dilden sıçrayan da ateş gibidir.",
+   "Sözlerim ısıtıyor mu, yakıyor mu?",
+   "Aynı kıvılcım ocak da yakar, orman da.",
+   "Öfkeliyken yazdığın mesajı bugün göndermeden beklet."
+  ],
+  [
+   "30be1e4e",
+   32,
+   "insan",
+   "Bir söz bir âlemi yıkar; ölü tilkileri aslan eder.",
+   "Bir sözüm kimi ayağa kaldırabilir?",
+   "Sözün ağırlığı uzunluğunda değildir.",
+   "Cesarete ihtiyacı olan birine bugün iki cümle söyle."
+  ],
+  [
+   "32049b45",
+   32,
+   "insan",
+   "Dilden ansızın çıkan söz, yaydan fırlamış ok gibidir; yolundan geri dönmez.",
+   "Geri almak istediğim söz hangisi?",
+   "Ok atılmadan önce yön verilir.",
+   "Gecikmiş bir özrü bugün dile."
+  ],
+  [
+   "976bd07d",
+   32,
+   "nefis",
+   "Can çocuğunu şeytanın sütünden kes; sonra onu meleklere yoldaş et.",
+   "Ruhum neyle besleniyor?",
+   "İç dünyamız da yediğine göre büyür.",
+   "Sana iyi gelmeyen bir yayını bugün izleme."
+  ],
+  [
+   "064c61c0",
+   32,
+   "temiz",
+   "İlim ve hikmet helâl lokmadan doğar; aşk ve incelik de helâl lokmadan gelir.",
+   "Kazancım içime rahatlık veriyor mu?",
+   "Lokmanın temizliği, düşüncenin toprağıdır.",
+   "Bugün hakkın olmayan küçük bir şeyi sahibine ver."
+  ],
+  [
+   "4f3a73d8",
+   32,
+   "temiz",
+   "Bir lokmadan haset ve hile doğuyor, bilgisizlik ve gaflet çıkıyorsa onu haram bil.",
+   "Beni hasede götüren ne?",
+   "Kaynağı, meyvesine bakarak da tanırız.",
+   "Kıskandığın birine bugün içinden hayır dile."
+  ],
+  [
+   "3fe36005",
+   32,
+   "tevazu",
+   "Yıllarca gönül tırmalayan taş oldun; bir süre de dene, toprak ol.",
+   "Nerede taş gibi sertim?",
+   "Gül taşta değil toprakta biter.",
+   "Bugün bir konuda ısrarından vazgeç."
+  ],
+  [
+   "b6cf581e",
+   32,
+   "tevazu",
+   "Güzelliğini mezada çıkarana yüzlerce kötü hâl yönelir.",
+   "Kendimi ne kadar sergiliyorum?",
+   "Her göze açılan kapıdan her rüzgâr girer.",
+   "Bugün paylaşmak istediğin bir şeyi kendine sakla."
+  ],
+  [
+   "97c10585",
+   32,
+   "nefis",
+   "Kendini olgun sanmaktan beter bir hastalık senin canında yoktur.",
+   "Hangi konuda “ben oldum” diyorum?",
+   "Olduğunu sanan durur, eksik bilen yürür.",
+   "İyi bildiğin bir konuda bugün yeni bir şey öğren."
+  ],
+  [
+   "e08c92e4",
+   32,
+   "merhamet",
+   "Nerede akan su varsa orada yeşillik olur; nerede akan gözyaşı varsa orada rahmet olur.",
+   "Gözyaşımdan utanıyor muyum?",
+   "Yaş, kuruyan toprağa iyi gelir.",
+   "Ağlayan birine bugün öğüt vermeden eşlik et."
+  ],
+  [
+   "30c69813",
+   32,
+   "dunya",
+   "Kuş yukarıda uçar, gölgesi yerde koşar; bilgisiz kişi gölgeyi avlamaya kalkar.",
+   "Hangi gölgenin peşindeyim?",
+   "Gölgeyi kovalayan yorulur; kuş ise yukarıdadır.",
+   "Vaktini alan bir gölgeyi bugün bırak."
+  ],
+  [
+   "904fe751",
+   32,
+   "temiz",
+   "Aşağılık kişi, saf birini aldatmak için dervişlerin sözünü çalar.",
+   "Sözüme uygun yaşıyor muyum?",
+   "Güzel söz ödünç alınabilir, güzel hâl alınamaz.",
+   "Paylaştığın bir güzel sözü bugün önce kendin uygula."
+  ],
+  [
+   "01f950c5",
+   32,
+   "nefis",
+   "Allah’ım, yüz binlerce tuzak ve yem var; bizse aç ve çaresiz kuşlar gibiyiz.",
+   "Beni hangi yem çekiyor?",
+   "Tuzağı tanımak, ondan sakınmanın yarısıdır.",
+   "Seni sık sık oyalayan bir şeyi bugün fark et."
+  ],
+  [
+   "87ef9987",
+   33,
+   "ask",
+   "Ey Mûsâ, edep bilenler başkadır; canı, ruhu yanmış âşıklar başka.",
+   "Farklı bir samimiyeti yargıladım mı?",
+   "Aynı kapıya herkes kendi diliyle gelir.",
+   "Bugün birinin ibadetini ya da duasını yargılamadan dinle."
+  ],
+  [
+   "ae1a3174",
+   33,
+   "ask",
+   "Aşkın yolu bütün dinlerden ayrıdır; âşıkların yolu da mezhebi de Allah’tır.",
+   "Gönlümün merkezinde ne var?",
+   "Seven, her şeyi sevdiğine göre ölçer.",
+   "Bugün bir işi yalnız Allah rızası için yap."
+  ],
+  [
+   "7f1ffa60",
+   33,
+   "merhamet",
+   "Ben kâr edeyim diye emretmedim; kullara cömertlik edeyim diye emrettim.",
+   "İbadeti yük mü, ikram mı görüyorum?",
+   "Verilen emir, veren için değil, alan için bir iyiliktir.",
+   "Bugün bir ibadetini sana verilmiş bir hediye gibi yap."
+  ],
+  [
+   "bc767aaf",
+   33,
+   "ask",
+   "Bu sözler, bu mecazlar ne zamana dek? Yanış isterim yanış; o yanışla uyuş.",
+   "Sözüm içimin sıcaklığını taşıyor mu?",
+   "Süslü cümleden önce sıcak bir gönül duyulur.",
+   "Bugün duanı kendi sade cümlelerinle et."
+  ],
+  [
+   "e8810055",
+   33,
+   "nefis",
+   "Oku kırma, öfkeni kır; öfkeli göz sütü kan görür.",
+   "Kızdığım şey gerçekten suçlu mu?",
+   "Öfke, gördüğümüz şeyin rengini değiştirir.",
+   "Öfkelendiğinde bugün karar vermeyi ertele."
+  ],
+  [
+   "bac0a559",
+   33,
+   "tefekkur",
+   "Hak, geceler içinde gizlenmiş Kadir Gecesi gibidir; can her geceyi denesin diye.",
+   "Sıradan günlerde neyi arıyorum?",
+   "Kıymetli olan, sıradan görünenin içinde saklanabilir.",
+   "Bu gece uyumadan önce birkaç dakikanı duaya ver."
+  ],
+  [
+   "c897ae2f",
+   33,
+   "sabir",
+   "Zahmet bir hazinedir, içinde rahmetler vardır; kabuk soyulunca öz tazelenir.",
+   "Hangi zorluk bana bir şey kazandırdı?",
+   "Kabuğu soyulan meyvenin tadı ortaya çıkar.",
+   "Geçmiş bir sıkıntının sana kattığını bugün yaz."
+  ],
+  [
+   "be89b204",
+   34,
+   "insan",
+   "Katılık ve taassup hamlıktır; insan ana karnında kaldıkça işi kan içmektir.",
+   "Hangi fikrimde katılaştım?",
+   "Olgunlaşan meyve dala sıkı sıkı yapışmaz.",
+   "Katılmadığın bir görüşü bugün sonuna kadar dinle."
+  ],
+  [
+   "b358e4fd",
+   34,
+   "dunya",
+   "Ey cömertler, bu dünya ağaç gibidir; bizse üstündeki yarı ham meyveler.",
+   "Dala neden bu kadar sıkı tutunuyorum?",
+   "Ham meyve dala yapışır, olgun meyve kolay ayrılır.",
+   "Bırakmakta zorlandığın küçük bir şeyi bugün bırak."
+  ],
+  [
+   "ec7d8a47",
+   34,
+   "olum",
+   "Cansızlıktan öldüm, bitki oldum; bitkilikten öldüm, hayvanlığa yükseldim; hayvanlıktan öldüm, insan oldum. Öyleyse neden korkayım, ölmekle ne zaman eksildim?",
+   "Hangi bitiş beni aslında büyüttü?",
+   "Her ayrılış, bir başka hâlin kapısıdır.",
+   "Biten bir dönemin sana açtığı kapıyı bugün yaz."
+  ],
+  [
+   "6bf50976",
+   35,
+   "insan",
+   "Ey Yûsufların kürkünü yırtan, bu ağır uykudan kurt olarak kalkarsın.",
+   "İncittiğim masum biri oldu mu?",
+   "Yaptığımız, bir süre sonra huyumuz olur.",
+   "Hakkını yediğin biri varsa bugün gönlünü al."
+  ],
+  [
+   "4933ad74",
+   36,
+   "insan",
+   "Kurt seni paralarsa bunu kendinden bil; yıl boyunca dokuduğunu giy, yıl boyunca ektiğini biç.",
+   "Bugün biçtiğimi ne zaman ektim?",
+   "Hayat, çoğu zaman kendi dokuduğumuz kumaştır.",
+   "Yarın görmek istediğin bir şeyin tohumunu bugün ek."
+  ],
+  [
+   "52f0e1a6",
+   36,
+   "huzur",
+   "Ey genç, bu beden bir misafirhanedir; her sabah koşarak yeni bir misafir gelir.",
+   "Bugün gönlüme hangi duygu misafir oldu?",
+   "Duygular ev sahibi değil, misafirdir.",
+   "Bugünkü duygunu kovmadan karşıla ve adını yaz."
+  ],
+  [
+   "a54fa40c",
+   36,
+   "huzur",
+   "Sakın “Bu, boynuma kaldı” deme; çünkü o misafir hemen yokluğa uçup gider.",
+   "Hangi sıkıntıyı kalıcı sanıyorum?",
+   "En uzun gece bile misafirdir.",
+   "Geçmişte geçip giden bir sıkıntını bugün hatırla."
+  ],
+  [
+   "aa77c1e8",
+   50,
+   "insan",
+   "Yerde ve gökte ne kadar zerre varsa, her biri kendi cinsini kehribar gibi çeker.",
+   "Çevreme neyi çekiyorum?",
+   "Kime yakınsak, ona benzemeye başlarız.",
+   "Sana iyi örnek olan biriyle bugün vakit geçir."
+  ],
+  [
+   "a9c7c258",
+   37,
+   "insan",
+   "“Bulunmaz, biz aradık” dediler; “O bulunmayan yok mu, benim istediğim odur” dedi.",
+   "Zor diye vazgeçtiğim iyi şey ne?",
+   "Az bulunması, aramaya değmediğini göstermez.",
+   "Vazgeçtiğin güzel bir isteği bugün yeniden yokla."
+  ],
+  [
+   "c6ea2169",
+   37,
+   "sevgi",
+   "Azar azar mestler topluluğu geliyor; azar azar aşka kapılanlar geliyor.",
+   "Güzel işlere sabırla yer açıyor muyum?",
+   "Büyük buluşmalar tek tek gelenlerle olur.",
+   "Bugün bir kişiyi güzel bir işe davet et."
+  ],
+  [
+   "1b7c6976",
+   37,
+   "huzur",
+   "Sıkıntıdan söz etme, hazineden söz et; bundan haberin yoksa üzülme, hiçbir şey söyleme.",
+   "Bugün en çok neyi konuştum?",
+   "Dilimiz neye dönerse gönlümüz oraya bakar.",
+   "Bir saat boyunca şikâyet etmeden konuş."
+  ],
+  [
+   "6d736a71",
+   37,
+   "ask",
+   "Ey âşık, hileyi bırak, divane ol; ateşin gönlüne gir, pervane ol.",
+   "Sevgimde ne kadar hesap var?",
+   "Pervane, uzaktan bakarak ışığı tanıyamaz.",
+   "Bugün sevdiğin birine hesapsız bir iyilik yap."
+  ],
+  [
+   "6a00868b",
+   37,
+   "hakikat",
+   "Hem kendine yabancı ol hem evini yık; sonra gel, âşıklarla aynı evde otur.",
+   "Eski hangi alışkanlığım yeniye yer bırakmıyor?",
+   "Yeni bir ev için bazen eski duvar iner.",
+   "Seni sınırlayan bir alışkanlığı bugün değiştir."
+  ],
+  [
+   "8835ae3e",
+   37,
+   "sevgi",
+   "Canların baharı geldi; ey taze dal, raksa gel!",
+   "İçimde ne yeşeriyor?",
+   "Bahar çağırınca dal nazlanmaz.",
+   "Bugün seni sevindiren bir şeye vakit ayır."
+  ],
+  [
+   "5abdfda0",
+   37,
+   "sevgi",
+   "Yâr da Sensin, mağara da Sensin; ey Efendim, beni koru.",
+   "Sıkışınca nereye sığınıyorum?",
+   "Güvenilen dost, insana mağara gibi sığınak olur.",
+   "Bugün kendini emanette hissettiren bir duayı oku."
+  ],
+  [
+   "76f540a7",
+   37,
+   "olum",
+   "Hangi tohum yere düştü de bitmedi? İnsan tohumu için neden böyle bir şüphen var?",
+   "Kaybettiğimi sandığım ne yeniden filizlendi?",
+   "Toprağa giren her şey yok olmaz.",
+   "Bugün bir tohum ek ya da bir çiçeği sula."
+  ],
+  [
+   "449f1398",
+   37,
+   "olum",
+   "Hangi kova kuyuya indi de dolu çıkmadı? Can Yûsuf’u kuyudan neden feryat etsin?",
+   "İndiğim hangi kuyudan dolu çıktım?",
+   "Kovanın dolması için inmesi gerekir.",
+   "Zor bir dönemin sana öğrettiğini bugün birine anlat."
+  ],
+  [
+   "2d418776",
+   37,
+   "kalp",
+   "Gönül O’nun önünde iki elini bağlayıp durdu; padişahın eli bağış saçsın diye.",
+   "Gönlüm namazda nerede duruyor?",
+   "Beden saf tutarken gönül de çağrılır.",
+   "Bugün bir namazında yalnız gönlünü toplamaya çalış."
+  ],
+  [
+   "622ac0bc",
+   37,
+   "ask",
+   "Âşıklardan kaçan kişi, sonunda pişman olur.",
+   "Hangi güzel dostluktan uzak durdum?",
+   "Sıcak bir meclisten kaçan, üşüyerek döner.",
+   "Uzaklaştığın iyi bir arkadaşını bugün ara."
+  ],
+  [
+   "fab2d570",
+   51,
+   "ilim",
+   "Yaratılıştan maksat Hakk’a ibadettir; mârifetsiz ibadet ise boştur.",
+   "İbadetimin anlamını biliyor muyum?",
+   "Bilerek yapılan az, bilmeden yapılan çoktan iyidir.",
+   "Okuduğun bir duanın anlamını bugün öğren."
+  ],
+  [
+   "437d8413",
+   51,
+   "merhamet",
+   "Ayıp örten ol, ayıp arayan olma.",
+   "Bugün bir kusuru örttüm mü, büyüttüm mü?",
+   "Örtülen kusur, düzelmek için fırsat bulur.",
+   "Birinin hatasını bugün başkasına anlatma."
+  ],
+  [
+   "bd0fbff2",
+   51,
+   "insan",
+   "Birinin iyiliğini söylemiyorsan, hiç olmazsa kötülüğünü de söyleme.",
+   "Yokluğunda kimi konuştum?",
+   "Susmak da bazen bir iyiliktir.",
+   "Bugün orada olmayan biri için yalnız güzel söz söyle."
+  ],
+  [
+   "be0e1c75",
+   51,
+   "tevekkul",
+   "Gönlünü halka bağlama, yorulursun; gönlünü Allah’a bağla, kurtulursun.",
+   "Beklentim beni kimden yoruyor?",
+   "Beklenti azaldıkça ilişki hafifler.",
+   "Bugün bir kişiden beklentini bir adım azalt."
+  ],
+  [
+   "c50d5380",
+   51,
+   "temiz",
+   "Girersen kapı açıktır; girmezsen Hak muhtaç değildir.",
+   "Açık olan hangi kapının önünde duruyorum?",
+   "Kapı açık bekler; eşiği geçmek bize düşer.",
+   "Bugün kısa da olsa içten bir tövbe et."
+  ],
+  [
+   "2f349a87",
+   51,
+   "hakikat",
+   "Kendinden kesilince dosta ulaştın; gördüğünü de gördün.",
+   "Dostla aramda ben mi duruyorum?",
+   "Aradaki en uzun mesafe bazen kendimiziz.",
+   "Bugün bir konuda önce karşındakini düşün."
+  ],
+  [
+   "bd795ecc",
+   51,
+   "tevazu",
+   "Sağlam testiyi elden ele taşırlar, kırığı ise omuzda.",
+   "Kırıklığım bana hangi yakınlığı getirdi?",
+   "Kırılan yerimiz, taşındığımız yer de olabilir.",
+   "Bugün zayıf olduğun bir konuda destek iste."
+  ],
+  [
+   "d1bba693",
+   51,
+   "sukur",
+   "Varsa sevin, yoksa ara. Gül ol, diken olma; yâr ol, ağyâr olma.",
+   "Bugün gül müydüm, diken mi?",
+   "Sevinmek de aramak da güzeldir; yakınmak ikisini de unutturur.",
+   "Bugün bulunduğun yere bir güzellik kat."
+  ],
+  [
+   "addb94ca",
+   51,
+   "insan",
+   "Ehil arkadaşı can dostu bil; ehil olmayanı yalnız ekmek arkadaşı.",
+   "Arkadaşlarım bana ne katıyor?",
+   "Kimi sofrayı, kimi hayatı paylaşır.",
+   "Can dostun olan birine bugün değerini söyle."
+  ],
+  [
+   "9f252ce1",
+   51,
+   "tefekkur",
+   "En güzel nimet hayattır; Allah’ı anmadan geçen hayat ise ölüm gibidir.",
+   "Günümün neresinde O’nu hatırlıyorum?",
+   "Hatırlamak, geçen vakte can katar.",
+   "Bugün işe başlarken besmeleyi düşünerek çek."
+  ],
+  [
+   "e10f8715",
+   51,
+   "huzur",
+   "Geçen dünü hiç anma, gelmemiş yarın için feryat etme; ânını hoş tut, ömrünü yele verme.",
+   "Aklım hangi günde yaşıyor?",
+   "Dün bitti, yarın gelmedi; elimizde bugün var.",
+   "Bugünden keyif aldığın bir ânı akşam yaz."
+  ],
+  [
+   "ef455cd4",
+   51,
+   "olum",
+   "Dünya bırakılacak bir konaktır; insan da ölüm için gelmiştir.",
+   "Bu konakta ne bırakacağım?",
+   "Kısa kalınan yerde yük az, iz güzel olmalıdır.",
+   "Arkanda kalmasını istediğin bir iyiliğe bugün başla."
+  ],
+  [
+   "f105fbac",
+   51,
+   "merhamet",
+   "Sakın kimseyi incitme ki işin sonunda çaresiz kalmayasın.",
+   "İncittiğim biri aklıma geliyor mu?",
+   "Başkasının yükünü artırmayan, kendi yolunu hafifletir.",
+   "Bugün kimseyi kırmamaya özellikle dikkat et."
+  ],
+  [
+   "77f16f31",
+   51,
+   "tefekkur",
+   "Hesabını bugün yap, yarına ne gerek var?",
+   "Bugün kendime ne sorardım?",
+   "Akşam sorulan küçük bir soru, yıllık pişmanlığı azaltır.",
+   "Yatmadan önce günün için üç cümle yaz."
+  ],
+  [
+   "ee9fbba1",
+   51,
+   "dunya",
+   "Bu geçici dünya bir geçittir; akıllı kişi geçitte durup kalmaz.",
+   "Hangi geçitte takılıp kaldım?",
+   "Geçit, geçmek için vardır.",
+   "Seni oyalayan bir kırgınlığı bugün geride bırak."
+  ],
+  [
+   "20c078b6",
+   51,
+   "temiz",
+   "Doğruluk kurtuluştur.",
+   "Nerede doğruyu yarım söyledim?",
+   "Doğru söz ağır gelir, ama yük bırakmaz.",
+   "Bugün küçük bir konuda bile tam doğruyu söyle."
+  ],
+  [
+   "f89aee72",
+   51,
+   "sevgi",
+   "Kendinden önce başkasını düşünmek dostluktur.",
+   "Kimin için kendi payımdan verdim?",
+   "Dostluk, biraz da payını bölmektir.",
+   "Bugün sıranı ya da payını birine ver."
+  ],
+  [
+   "467eaf70",
+   41,
+   "sukur",
+   "Gece karanlık, yer taşlık, ben mest; kadeh elimden düştü de kırılmadı. Koruyan güzel korudu; yoksa nice kadeh düşmeden kırılır.",
+   "Farkında olmadan nelerden korundum?",
+   "Başımıza gelmeyenler de nimettir.",
+   "Atlattığın bir tehlike için bugün şükret."
+  ],
+  [
+   "e7084915",
+   41,
+   "dunya",
+   "Bir çiftçi bu ovada ağlayarak lâle ekiyor ve diyordu ki: Ne yazık, ekip bırakıp gitmek gerek.",
+   "Kimin için ekiyorum?",
+   "Biçemeyeceğini bilerek ekmek, en güzel iyiliklerdendir.",
+   "Bugün meyvesini başkasının göreceği bir iş yap."
+  ],
+  [
+   "40ffd42a",
+   41,
+   "nefis",
+   "Gözle gönlün elinden feryat! Göz neyi görse gönül onu anar.",
+   "Gözüm gönlüme ne taşıyor?",
+   "Gönlün gündemini çoğu zaman göz belirler.",
+   "Bugün bir süre ekranı kapat ve gözünü dinlendir."
+  ],
+  [
+   "7f60d4f4",
+   41,
+   "ask",
+   "Ne mutlu teni candan ayırmayanlara; onlar cânândan başka can da ten de bilmezler.",
+   "Neyle uğraşırken kendimi unutuyorum?",
+   "Gönül verilen işte yorgunluk da unutulur.",
+   "Seni kendinden geçiren bir uğraşa bugün vakit ayır."
+  ],
+  [
+   "21150351",
+   41,
+   "sabir",
+   "Yıllarca, aylarca O’nun derdiyle dost olurlar; kendi dertlerine derman aramazlar.",
+   "Derdimle barışabilir miyim?",
+   "Bazı dertler çözülmeden önce kabul ister.",
+   "Bugün bir derdini çözmeye değil, anlamaya çalış."
+  ],
+  [
+   "4657057a",
+   41,
+   "tevekkul",
+   "Allah’ım, gönlümün feryadına yetiş; kimsesizlerin kimsesi Sensin, ben kimsesiz kaldım.",
+   "Kendimi yalnız hissedince ne yapıyorum?",
+   "Kimsesiz hissettiğimiz an, duaya en yakın andır.",
+   "Yalnız kalan birine bugün bir selâm gönder."
+  ],
+  [
+   "c62c5f1f",
+   41,
+   "nefis",
+   "Haydi, dağlarda dalgın otlama; dalgın otlayan, dalgınken oku yer.",
+   "Dalgınlığım bana neye mal oldu?",
+   "Uyanıklık, korkmak değil fark etmektir.",
+   "Bugün bir işi, başka şey düşünmeden yap."
+  ],
+  [
+   "a8487cfe",
+   41,
+   "olum",
+   "Aslan da olsan, bey de olsan, karınca da olsan sonunda mezardan geçeceksin; ey gönül, kendi canına acı.",
+   "Kendime ne kadar iyi davranıyorum?",
+   "Sonu bir olanların arasında büyüklük yarışı boştur.",
+   "Bugün kendine iyi gelecek bir şey yap."
+  ],
+  [
+   "e24f2813",
+   41,
+   "dunya",
+   "Mezarlıktan geçtim; zenginin de yoksulun da kabrini gördüm. Ne yoksul kefensiz gömülmüş, ne zengin bir kefenden fazlasını götürmüş.",
+   "Biriktirdiklerimin ne kadarı bana lâzım?",
+   "Son yolculukta herkesin bavulu aynıdır.",
+   "Fazlan olan bir şeyi bugün ihtiyacı olana ver."
   ]
  ]
 }

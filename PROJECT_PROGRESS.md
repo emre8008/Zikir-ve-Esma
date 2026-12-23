@@ -16,11 +16,12 @@
 | + | 5.0.0-b3: gerçek ney, sade ekranlar, tasavvufî modlar | bitti, yayında |
 | + | 5.0.0-b4: Gönül Sözleri | bitti, yayında |
 | + | 5.0.0-b5: 26 yeni söz | bitti, yayında değil |
+| + | 5.0.0-b6: kitap gibi Kur'an, yeni menü, renkli okunuş, temalar, modlar, kendi ney kaydı, 170 söz | bitti, yayında değil |
 | 14 | Yayın | 5.0.0-b4 yayında; kullanıcı telefonda kayıtlarının durduğunu bildirdi |
 
 Yayında olan: 5.0.0-b4 (2026-12-23, kullanıcı onayıyla).
 ## Kaldığımız yer
-b3 ve b4 (Gönül Sözleri) 2026-12-23'te kullanıcı onayıyla `main`e birleştirildi. b4 yayında ve canlı sitede denendi. b5 geliştirme dalında; push kullanıcı onayı bekler. Sıradaki: b5 push ve birleştirme onayı, kullanıcının telefonda denemesi ve bulunan sorunların düzeltilmesi; sonra 5.0.0 son sürümü (yine onayla).
+b3 ve b4 (Gönül Sözleri) 2026-12-23'te kullanıcı onayıyla `main`e birleştirildi. b4 yayında ve canlı sitede denendi. b5 ve b6 yalnızca yerelde commit edildi; push kullanıcı onayı bekler. Sıradaki: push ve birleştirme onayı, GitHub testleri, yayın, kullanıcının telefonda denemesi (özellikle kendi ney dosyasını seçme) ve bulunan sorunların düzeltilmesi; sonra 5.0.0 son sürümü (yine onayla).
 ## "DEVAM ET" yazılınca
 Bu dosyayı oku → `git status` ve dalı denetle → PROJECT_TODO.md > KALP → işi sürdür.
 ## Değişmeyen kurallar

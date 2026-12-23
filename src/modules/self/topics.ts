@@ -1,3 +1,4 @@
+import { kendimSekme } from "./tabs.ts";
 import { $, S, persist } from "../../core/state.js";
 import { defter, ekle } from "../../core/journal.ts";
 import { mk } from "../../ui/dom.js";
@@ -24,6 +25,7 @@ export function renderSelf(): void {
   h.append(
     mk("h1", "lg", "Kendini Tanı"),
     mk("p", "cap", "Kendini sorgula, anla, geliş."),
+    kendimSekme("self"),
     soruKarti(),
     secT("Günlüğüm ve değerlendirmeler"),
     grp(

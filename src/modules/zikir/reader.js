@@ -102,11 +102,11 @@ export function renderReader(reset) {
   if (reset) b.scrollTop = 0;
   $("rstar").textContent = S.fav[x.id] ? "★" : "☆";
   $("rstar").style.color = S.fav[x.id] ? "var(--gold)" : "";
-  $("rring").innerHTML = RING + '<div class="rnum"><b></b><span class="of"></span><span class="rem"></span></div>';
+  $("rring").innerHTML = RING + '<div class="rnum"><b></b> <span class="of"></span> <span class="rem"></span></div>';
   paint();
   applySym();
 }
-export const NUM = '<div class="rnum"><b></b><span class="of"></span><span class="rem"></span></div>';
+export const NUM = '<div class="rnum"><b></b> <span class="of"></span> <span class="rem"></span></div>';
 export function paint() {
   const x = cur(),
     n = S.today[x.id] || 0,
@@ -491,7 +491,7 @@ export function initReader() {
     });
   /* Focus */
   $("fring").innerHTML =
-    RING + '<div class="rnum" style="position:relative"><b></b><span class="of"></span><span class="rem"></span></div>';
+    RING + '<div class="rnum" style="position:relative"><b></b> <span class="of"></span> <span class="rem"></span></div>';
   applySym();
   $("rfocus").onclick = () => {
     setFocusText();

@@ -3,7 +3,8 @@
 - [x] Kimlik, menü, ana sayfa, Kendini Tanı, Düşün, günlük, değerlendirmeler, seanslar, yedek, testler, belgeler
 - [ ] Gerçek telefonda deneme: kurulum, simge, yazma, yedek, takvim hatırlatması
 - [x] Kullanıcı onayıyla `main`e birleştirme ve yayın (5.0.0-b2)
-- [x] Gönül Sözleri (5.0.0-b5): 333 kaynaklı söz + 11 doğrulanamayan
+- [x] Gönül Sözleri (5.0.0-b6): 503 kaynaklı söz + 11 doğrulanamayan
+- [ ] Gerçek iPhone'da kendi ney dosyasını seçme ve çalma (yalnızca Chromium'da denendi)
 - [ ] Gönül Sözleri: metnine ulaşılamayan kişiler için kaynak: Vefa Sultan, Şems, Hacı Bektaş, Hüdâyî, Yesevî, Konevî (Vikikaynak araması 2026-12-23'te yoğunluk yüzünden tamamlanamadı). Ekleme: `tools/sozler/*.txt` → `denetle.py` → `node tools/sozler/uret.mjs`
 - [ ] Farsçadan yapılan çevirilerin bilen birine okutulması
 - [ ] Günlük için isteğe bağlı kilit (tarayıcıda gerçek koruma şifreleme ister; şifre unutulursa yazılar açılamaz, önce kullanıcı kararı)

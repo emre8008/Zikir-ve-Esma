@@ -80,29 +80,33 @@ function sureCiz(h: HTMLElement, no: number): void {
   ay.onclick = ayarSheet;
   ust.append(mk("h1", "lg", s.ad + " Sûresi"), ay);
   h.append(ust, mk("p", "cap", `${no}. sûre · nüzûl sırası ${s.nuzul} · ${s.ayet.length} âyet`));
-  s.bas.forEach((x, i) => h.append(mk("p", i ? "kan kbas2" : "kbas", x)));
+  const kitap = mk("div", "kitap" + (S.kGor === "ikisi" ? "" : " akis"));
+  s.bas.forEach((x, i) => kitap.append(mk("p", i ? "kan kbas2" : "kbas", x)));
   s.ayet.forEach((v, i) => {
     const a = i + 1,
       im = yerImleri(no, a),
       d = mk("article", "ayet" + (a <= okunan(no) ? " okundu" : "")),
-      b = mk("button", "ano", (S.kFav[no + ":" + a] ? "★ " : "") + (im.length ? "🔖 " : "") + a),
+      b = mk("button", "ano"),
       nt = notu(no, a);
+    b.append(mk("span", "", (S.kFav[no + ":" + a] ? "★ " : "") + (im.length ? "🔖 " : "") + a));
     d.dataset.a = String(a);
     b.setAttribute(
       "aria-label",
       `${a}. âyet${im.length ? ", yer imi: " + im.map((y) => y.ad).join(", ") : ""}, seçenekler`,
     );
     b.onclick = () => ayetSheet(no, a);
-    d.append(b);
     if (S.kGor !== "anlam") d.append(mk("p", "kok", v[0]));
     if (S.kGor !== "okunus") d.append(anlam(v[1]));
+    // Numara, kitaptaki gibi metnin başında durur
+    (d.querySelector("p") as HTMLElement).prepend(b);
     if (nt) {
       const n = mk("div", "notum");
       n.append(mk("b", "", "Benim notum"), mk("p", "", nt));
       d.append(n);
     }
-    h.append(d);
+    kitap.append(d, " ");
   });
+  h.append(kitap);
   const tamam = okunan(no) >= s.ayet.length,
     alt = mk("div", "kalt");
   const bt = mk("button", "full", tamam ? "✓ Bu sûre okundu" : "Sûreyi okudum");
@@ -186,6 +190,7 @@ function ayarSheet(): void {
         slr("Okunuş", "fsTr", 0, 3, applyTheme, (v: number) => BOY[v]),
         slr("Anlam", "fsMe", 0, 3, applyTheme, (v: number) => BOY[v]),
       ),
+      foot("Yalnız okunuş ya da yalnız anlam seçilince metin kitaptaki gibi kesintisiz akar."),
       foot("Yazı boyutu zikir okuma ekranıyla ortaktır."),
       grp(srow("Gece okuma", swc("kGece", geceUygula), "Siyah zemin, yumuşak yazı")),
     );
@@ -209,6 +214,7 @@ function yeriKaydet(): void {
     e = L.find((x) => x.offsetTop + x.offsetHeight > ust) || L.at(-1);
   if (!e) return;
   const a = +(e.dataset.a || 1);
+  ($("cnt2") as HTMLElement).textContent = `${sure(no).ad} · ${a} / ${L.length}`;
   if (S.kSon && S.kSon.s === no && S.kSon.a === a) return;
   S.kSon = { s: no, a, ts: Date.now() };
   save();

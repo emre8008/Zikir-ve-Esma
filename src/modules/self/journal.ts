@@ -167,7 +167,7 @@ function renderGunluk(h: HTMLElement): string {
   h.append(
     govde,
     foot(
-      "Telefon değiştirirsen ya da tarayıcı verisini silersen yazıların gider. Arada bir yedek al: Profil › Ayarlar › Veriler.",
+      "Telefon değiştirirsen ya da tarayıcı verisini silersen yazıların gider. Arada bir yedek al: Menü › Ayarlar › Veriler.",
     ),
   );
   return "Günlüğüm";

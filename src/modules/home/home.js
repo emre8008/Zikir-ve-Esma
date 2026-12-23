@@ -71,7 +71,13 @@ export function renderToday() {
   h.innerHTML = "";
   const bas = mk("div", "evbas");
   bas.innerHTML = KALP;
-  bas.append(mk("h1", "lg", "Kalp"));
+  const tar = mk("div", "evtar");
+  tar.append(
+    mk("h1", "sr", "Ana Sayfa"),
+    mk("b", "", new Date().toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" })),
+    mk("p", "cap", bugunHicri() || ""),
+  );
+  bas.append(tar);
   const ney = mk("button", "neyd", S.ney ? "♫ Ney" : "♫ Kapalı");
   ney.setAttribute("aria-label", "Arka planda ney");
   ney.setAttribute("aria-pressed", String(S.ney));
@@ -83,19 +89,9 @@ export function renderToday() {
     void neyGuncelle();
   };
   bas.append(ney);
-  h.append(
-    bas,
-    mk(
-      "p",
-      "cap",
-      [new Date().toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" }), bugunHicri()]
-        .filter(Boolean)
-        .join(" · "),
-    ),
-  );
+  h.append(bas);
   if (S.evSoz) h.append(gonulKarti());
-  if (S.evSoru) h.append(soruKarti());
-  if (S.evDus) h.append(dusunceKarti());
+  if (S.evHiz) h.append(hizliErisim(renderToday));
   const us = [];
   if (S.evNamaz) us.push(namazSatiri());
   if (S.ibAc)
@@ -141,6 +137,7 @@ export function renderToday() {
     bn.append(tx, go, cl);
     h.append(bn);
   }
+  if (S.evSoru) h.append(soruKarti());
   const tot = todayTotal(),
     done = I.filter((x) => {
       const T = target(x);
@@ -174,7 +171,6 @@ export function renderToday() {
       mk("div", "sec", "Kendin için"),
       grp(...kisiselSatirlar().map(([a, b, v]) => lnk(a, b, () => openCat(v)))),
     );
-  if (S.evHiz) h.append(hizliErisim(renderToday));
   const fav = I.filter((x) => S.fav[x.id]);
   if (fav.length) h.append(mk("div", "sec", "Favori zikirlerim"), miniler(fav.slice(0, 8)));
   const RT_DEF = [
@@ -254,6 +250,7 @@ export function renderToday() {
   };
   h.append(fazla);
   if (ACIK) {
+    if (S.evDus) h.append(dusunceKarti());
     if (S.evRutin) h.append(mk("div", "sec", "Rutinler"), rg);
     if (S.evAyet) h.append(gununAyetiKarti());
     const cand = I.filter((x) => x.n > 0 && x.c !== "e" && first(x.t).length < 80),

@@ -157,10 +157,6 @@ export function renderLib() {
     sg.append(fb, ...["kor", ...Object.keys(KONU)].map(collCard));
     vg.append(...Object.keys(VAKIT).map(collCard));
     body.append(
-      grp(
-        lnk("📖 Kur’an", "114 sûre, okunuş ve anlam", () => goTab("quran")),
-        lnk("🕌 Namaz vakitleri ve kıble", "81 il ve ilçeleri", () => goTab("prayer")),
-      ),
       ...seanslar(),
       mk("div", "sec", "Vakte göre"),
       vg,

@@ -85,7 +85,7 @@ export let S = {
   sUi: true,
   font: "serif",
   lh: "1.55",
-  ital: true,
+  ital: false,
   arnum: false,
   smart: true,
   slot: {},

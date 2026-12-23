@@ -1,3 +1,4 @@
+import { neyDosyaSil } from "../services/ney-kendi.ts";
 import { arsivSil, birlestir, temizKayitlar } from "./history.ts";
 import { isaretBirlestir, temizIsaret } from "./worship.ts";
 import { I } from "../content/library.js";
@@ -16,7 +17,22 @@ export const ENUM = {
   autoLock: [0, 15, 30, 60],
   hand: ["right", "left"],
   uiz: [100, 115, 130],
-  theme: ["emerald", "cream", "light", "dark", "amoled", "gece", "huzur", "nakis", "teknoloji", "auto"],
+  theme: [
+    "emerald",
+    "cream",
+    "light",
+    "dark",
+    "amoled",
+    "gece",
+    "huzur",
+    "nakis",
+    "gul",
+    "firuze",
+    "ceviz",
+    "erguvan",
+    "teknoloji",
+    "auto",
+  ],
   paper: ["c", "w"],
   gstyle: ["clear", "tint"],
   lh: ["1.35", "1.55", "1.8"],
@@ -528,7 +544,7 @@ export async function wipeAll() {
   } catch (e) {}
   try {
     // Veritabanı yanıt vermezse yenileme takılı kalmasın
-    await Promise.race([arsivSil(), new Promise((r) => setTimeout(r, 3000))]);
+    await Promise.race([Promise.allSettled([arsivSil(), neyDosyaSil()]), new Promise((r) => setTimeout(r, 3000))]);
   } catch (e) {}
   location.reload();
 }
