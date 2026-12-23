@@ -17,6 +17,7 @@ import {
   yeniHatim,
   yuzde,
 } from "./progress.ts";
+import { tekrar, tekrarAdi, tekrarSheet } from "./repeat.ts";
 import { sureAc } from "./reader.ts";
 
 const say = (n: number): string => n.toLocaleString(NL());
@@ -159,7 +160,8 @@ function sonuclar(h: HTMLElement): void {
 }
 function liste(h: HTMLElement): void {
   const fav = Object.keys(S.kFav).length,
-    nt = Object.keys(S.kNot).length;
+    nt = Object.keys(S.kNot).length,
+    tk = tekrar();
   h.append(
     grp(
       lnk(
@@ -170,6 +172,9 @@ function liste(h: HTMLElement): void {
           (planGun() ? ` · bitiş ${tarih(S.kPlan)}` : ""),
         hatimSheet,
       ),
+      ...(tk && sure(tk.s)?.ayet[tk.b - 1]
+        ? [lnk("Âyet tekrarı", `${tekrarAdi(tk)} · ${tk.n} / ${tk.h}`, tekrarSheet)]
+        : []),
       lnk("Favori âyetler", fav ? fav + " âyet" : "Henüz yok", () => openCat("q:fav")),
       lnk("Yer imleri", S.kYer.length ? S.kYer.map((y) => y.ad).join(", ") : "Birkaç yerden birden oku", () =>
         openCat("q:yer"),

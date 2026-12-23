@@ -1,6 +1,6 @@
 import { sesDeposu } from "./ses-deposu.ts";
 
-/* Bir zikrin kişisel ses kaydını çalma ve kaydetme. Aynı anda tek ses çalar. */
+/* Bir zikrin ("b1") ya da sûrenin ("q:36") kişisel ses kaydını çalma ve kaydetme. Aynı anda tek ses çalar. */
 export const ZSES = sesDeposu("kalp_ses");
 /** Tekrar seçenekleri; 0 durdurulana kadar */
 export const TEKRARLAR = [1, 3, 7, 33, 0];
@@ -10,12 +10,13 @@ let e: HTMLAudioElement | null = null,
   kimin = "",
   tur = 0,
   tekrar = 1,
+  aralik: { b: number; s: number } | null = null,
   is = 0,
   haber: () => void = () => {},
   durum: () => void = () => {};
 export const zikirSesiCaliyor = (): boolean => !!e && !e.paused;
 export const calanZikir = (): string => kimin;
-export const zikirSesi = () => ({ sn: e?.currentTime || 0, sure: e?.duration || 0, tur, tekrar });
+export const zikirSesi = () => ({ sn: e?.currentTime || 0, sure: e?.duration || 0, tur, tekrar, aralik });
 /** Ekrandaki denetimler buradan haber alır */
 export const sesDinle = (f: () => void): void => void (haber = f);
 /** Ney, zikir sesi çalarken susar */
@@ -26,7 +27,27 @@ const degisti = (): void => {
 };
 export function sesTekrar(n: number): void {
   tekrar = n;
-  if (e) e.loop = n === 0;
+  if (e) e.loop = n === 0 && !aralik;
+}
+/** Yalnızca iki nokta arasını çalar; null tamamını */
+export function sesAralik(x: { b: number; s: number } | null): void {
+  aralik = x;
+  tur = 1;
+  sesTekrar(tekrar);
+  if (e && x && (e.currentTime < x.b || e.currentTime > x.s)) e.currentTime = x.b;
+  haber();
+}
+function turBitti(a: HTMLAudioElement): void {
+  const bas = aralik?.b || 0;
+  if (tekrar && tur >= tekrar) {
+    tur = 1;
+    a.pause();
+    a.currentTime = bas;
+    return degisti();
+  }
+  tur++;
+  a.currentTime = bas;
+  if (a.paused) a.play().catch(degisti);
 }
 export function sesKapat(): void {
   is++;
@@ -39,6 +60,7 @@ export function sesKapat(): void {
   }
   kimin = "";
   tur = 0;
+  aralik = null;
   degisti();
 }
 export async function sesCal(id: string, ad: string): Promise<void> {
@@ -54,17 +76,11 @@ export async function sesCal(id: string, ad: string): Promise<void> {
   tur = 1;
   a.loop = tekrar === 0;
   a.onplay = a.onpause = degisti;
-  a.ontimeupdate = () => haber();
-  a.onended = () => {
-    if (tekrar && tur >= tekrar) {
-      tur = 1;
-      a.currentTime = 0;
-      return degisti();
-    }
-    tur++;
-    a.currentTime = 0;
-    a.play().catch(degisti);
+  a.ontimeupdate = () => {
+    if (aralik && !a.paused && a.currentTime >= aralik.s) turBitti(a);
+    haber();
   };
+  a.onended = () => turBitti(a);
   if ("mediaSession" in navigator) {
     const m = navigator.mediaSession;
     m.metadata = new MediaMetadata({ title: ad.slice(0, 80), artist: "Kalp" });

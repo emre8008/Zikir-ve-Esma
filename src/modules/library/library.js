@@ -1,3 +1,4 @@
+import { sesliBirakKuran } from "../zikir/audio.ts";
 import { neyGuncelle } from "../../services/ney.ts";
 import { grp, lnk } from "../../ui/controls.js";
 import { kullan } from "../../core/usage.ts";
@@ -199,6 +200,7 @@ export function openCat(c, el) {
 }
 export function closeCat(force) {
   queueMicrotask(neyGuncelle);
+  if (force || !CATSTACK.length) sesliBirakKuran();
   if (!force && CATSTACK.length) {
     assignCATV(CATSTACK.pop());
     renderCat();
@@ -215,6 +217,7 @@ export function renderCat() {
   const c = CATV,
     h = $("catb");
   geceUygula();
+  if (!/^q:\d/.test(c || "")) sesliBirakKuran();
   if (c === "sifa") {
     renderSifa();
     return;

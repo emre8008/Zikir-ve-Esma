@@ -8,6 +8,8 @@ import { openCat, renderCat } from "../library/library.js";
 import { ayetMetni, ESER, sure } from "./text.ts";
 import { okunan, okundu } from "./progress.ts";
 import { metinle, renderFavAyet, renderQuran } from "./quran.ts";
+import { tekrarBaslat } from "./repeat.ts";
+import { sesliBirakKuran, sesliBolum } from "../zikir/audio.ts";
 import { notSheet, notu, renderDefter, renderYerImleri, yerImiSheet, yerImleri } from "./notebook.ts";
 
 const BOY = ["Küçük", "Orta", "Büyük", "Çok büyük"];
@@ -101,6 +103,8 @@ function sureCiz(h: HTMLElement, no: number): void {
   ust.append(mk("h1", "lg", s.ad + " Sûresi"), ay);
   h.append(ust, mk("p", "cap", `${no}. sûre · nüzûl sırası ${s.nuzul} · ${s.ayet.length} âyet`));
   h.append(gorunum(gorunumDegisti));
+  sesliBirakKuran("q:" + no);
+  h.append(sesliBolum("q:" + no, s.ad + " Sûresi"));
   const kitap = mk("div", "kitap" + (S.kGor === "ikisi" ? "" : " akis"));
   s.bas.forEach((x, i) => kitap.append(mk("p", i ? "kan kbas2" : "kbas", x)));
   s.ayet.forEach((v, i) => {
@@ -169,6 +173,7 @@ export function ayetSheet(s: number, a: number): void {
           yenile();
         }),
         act(notu(s, a) ? "Notumu düzenle" : "Not yaz", () => notSheet(s, a)),
+        act("Tekrar ederek oku…", () => tekrarBaslat(s, a)),
         act("Yer imi koy", () => yerImiSheet(s, a)),
         ...(a > okunan(s) ? [act("Buraya kadar okudum", () => isaretle(s, a))] : []),
         act("Kopyala", () => {

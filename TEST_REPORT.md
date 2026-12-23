@@ -10,6 +10,7 @@
 | 5.0.0-b5: 26 yeni söz (Chromium, yerel) | 83/83 |
 | 5.0.0-b6: kitap görünümü, menü, renkler, temalar, modlar, kendi ney kaydı, 170 söz (Chromium, yerel) | 88/88; axe 15 ekran, 9 tema: 0 bulgu; yayındaki b4'ten geçiş kayıpsız, internetsiz açılış geçti; 320 px'te taşma yok. Safari motoru (WebKit) ve gerçek iPhone denenmedi |
 | 5.0.0-b7: hızlı açılış, hatim planı, Ana Sayfa sırası, pusula, sesli zikir, kısayollar (Chromium, yerel) | 98/98; axe 9 ekran, 9 tema: 0 bulgu; b4'ten geçiş kayıpsız; 320 px'te taşma yok. Mikrofon yapay sesle, pusula benzetimle denendi; WebKit ve gerçek telefon denenmedi |
+| 5.0.0-b8: âyet tekrarı, sûreye kendi sesi (Chromium, yerel) | 101/101; axe yeni ekranlar, 9 tema: 0 bulgu; b4'ten geçiş kayıpsız; WebKit ve gerçek telefon denenmedi |
 | 5.0.0-b3 WebKit (GitHub) | 78/80: ney hazırlığı 5 sn sınırını aştı (sınır ilk çalış için 20 sn yapıldı); sayma testinde düğmeye basma 15 sn'de olmadı, b4'te değişiklik yapılmadan geçti; nedeni kesinleşmedi |
 | Tip ve eksik ad denetimi | temiz |
 | `axe-core` WCAG 2.2 A/AA, 24 yeni ya da değişen ekran, 3 tema | 0 bulgu (geçişli zemindeki yazıyı ölçemez; o yüzden görüntülere de bakıldı) |

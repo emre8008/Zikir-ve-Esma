@@ -1,21 +1,18 @@
 # İlerleme (son güncelleme: 2026-12-23)
 ## AŞAMA 3: ürün seviyesi (kullanıcı isteği, 2026-12-23)
-Durum (5.0.0-b7): 3.1-3.5 ve 3.7 bitti, yalnızca yerelde commit edildi. Kalan 3.6 (sesli Kur'an) kullanıcı kararı ve doğrulanmış kayıt bekliyor. Push açık onay ister. Aşağıdaki tablo ve ölçümler analiz anına (b6) aittir.
-b7 ölçümleri: 98/98 test; axe 9 ekran, 9 tema 0 bulgu; ikinci açılış sunucu 4 sn gecikse de 0,1-0,2 sn; yayındaki b4'ten geçiş kayıpsız. WebKit ve gerçek telefon denenmedi.
+Durum (5.0.0-b8, 2026-12-23): 3.1-3.5, 3.7 ve âyet tekrarı bitti; hepsi yalnızca yerelde commit edildi. Kullanıcı "DEVAM" deyince sıradaki ilk bitmemiş adımdan sürdür. Push açık onay ister.
 
 | Alan | Tamamlandı | Kısmen | Eksik | Desteklenmiyor |
 |---|---|---|---|---|
-| Kur'an | kaldığı yer, okuma hedefi, çevrimdışı metin | hatim planı (bitiş tarihi yok), okunuş/anlam geçişi ("Aa" içinde; Arapça yok) | sesli dinleme, âyet tekrarı | |
-| Namaz ve kıble | konum, vakitler (yaklaşık hesap), kıble, dini günler | bildirim (telefon takvimiyle) | pusula kalibrasyonu yönergesi | sunucusuz vakit bildirimi |
-| Kişiselleştirme | zikir programı, günlük hedef, tercihler | kişisel ana ekran (yalnızca aç/kapat) | ekran sıralaması | |
-| Ses | | oynatma denetimi (yalnızca ney), dosya boyutu, arka planda çalma (iPhone'da denenmeli) | sesli zikir, sesli Kur'an, tekrar dinleme | |
-| Çoklu cihaz | yedek ve geri yükleme, gizlilik | çakışma önleme (sekmeler ve yedek birleştirme) | hesap, eşitleme (beklemede; `sunucu/kurulum.sql` hazır) | |
-| Widget | uygulama içi hızlı erişim, günlük özet, sıradaki namaz | simgeye basılı tutma kısayolu (Android'de mümkün, yok) | | ana ekran widget'ı |
-| Kalite | güvenlik, erişilebilirlik, veri bütünlüğü, hata yönetimi, otomatik test | performans, açılış hızı, mobil uyum (gerçek telefon denenmedi) | | |
+| Kur'an | âyet tekrarı, kaldığı yer, hatim planı, okuma hedefi, çevrimdışı metin | sesli dinleme (yalnızca kişinin kendi dosyası), okunuş/anlam geçişi (Arapça yok) | hazır kıraat, Arapça metin (izinli kaynak gerekir) | |
+| Namaz ve kıble | konum, vakitler (yaklaşık hesap), kıble, pusula uyarısı, dini günler | bildirim (telefon takvimiyle) | | sunucusuz vakit bildirimi |
+| Kişiselleştirme | ana ekran, sıralama, programlar, hedefler, tercihler | | | |
+| Ses | sesli zikir, tekrar, denetimler | sesli Kur'an; arka planda çalma (telefonda denenmeli); dosya boyutu (60 MB sınırı var, sıkıştırma yok) | | |
+| Çoklu cihaz | yedek, gizlilik | çakışma önleme (sekmeler ve yedek birleştirme) | hesap, eşitleme (kullanıcı kararıyla beklemede) | |
+| Hızlı erişim | uygulama içi kısayollar, günlük özet, sıradaki namaz, Android simge kısayolu | | | ana ekran widget'ı |
+| Kalite | güvenlik, erişilebilirlik, veri bütünlüğü, hata yönetimi, otomatik test, ikinci açılış hızı | ilk açılış (yavaş ağda ~2 sn), mobil uyum (gerçek telefon ve WebKit denenmedi) | | |
 
-Ölçümler (b6, Chromium, 2026-12-23): 88/88 test; tip denetimi temiz; `npm audit` 0. İlk açılış (4 kat yavaş işlemci, 1,6 Mbit, 150 ms): ilk çizim 1,9 sn, 267 KB.
-Bulgu: `sw.js` önce ağı beklediği için ikinci açılış sunucu gecikmesi kadar uzuyor (0 / 1 / 4 sn gecikmede 0,1 / 1,1 / 4,1 sn).
-Bulgu: açılış sayfası seçeneklerinde Kur'an yok; `reminder-ics.ts` içindeki "Kalp › Zikir › Kur'an" notu yeni menüye uymuyor.
+Ölçümler (b8, Chromium): 101/101 test; axe yeni ekranlarda 9 temada 0 bulgu; ikinci açılış (b7) sunucu 4 sn gecikse de 0,1-0,2 sn; yayındaki b4'ten geçiş kayıpsız.
 
 Sıra:
 - [x] 3.1 Açılış: önce telefondaki kopya, güncelleme arkada
@@ -23,8 +20,11 @@ Sıra:
 - [x] 3.3 Ana Sayfa sıralaması
 - [x] 3.4 Pusula: doğruluk uyarısı ve kalibrasyon yönergesi
 - [x] 3.5 Sesli zikir: kişinin kendi ses kaydı ya da dosyası, tekrar sayısı, denetimler (cihazda kalır)
-- [ ] 3.6 Sesli Kur'an ve âyet tekrarı: önce kayıt kaynağı ve okuyan kişi doğrulanmalı, kullanıcı kararı gerekir
+- [x] 3.6a Âyet tekrarı ve sûreye kendi ses dosyası
+- [ ] 3.6b Hazır kıraat: önce kayıt kaynağı ve okuyan kişi doğrulanmalı, kullanıcı kararı gerekir
 - [x] 3.7 Android simge kısayolları
+- [ ] 3.8 Push onayından sonra GitHub'da WebKit testleri, yayın, gerçek telefonda deneme
+- [ ] 3.9 İlk açılışı hafifletme: dua ve söz metinlerini ana dosyadan ayırma
 - Beklemede: hesap ve eşitleme (kullanıcı: "Şimdilik dursun para harcamayalım"), widget (mağaza uygulaması gerekir)
 
 Ses kaynağı araştırması: QuranicAudio yalnızca kişisel kullanıma izin veriyor; alquran.cloud ses haklarının sahiplerinde olduğunu yazıyor. Aday: Wikimedia Commons'ta Aaqib Azeez'in "kendi eseri" dediği CC0 Bakara kaydı (arama özetinden; tüm sûreler ve hak sahipliği doğrulanmadı). Internet Archive'daki "kamu malı" etiketleri yükleyenin beyanı, tek başına yeterli değil.

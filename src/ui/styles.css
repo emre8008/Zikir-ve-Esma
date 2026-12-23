@@ -1736,7 +1736,8 @@ body {
   --paper: #fff;
 }
 [data-theme="emerald"] .paper,
-[data-theme="emerald"] #p-cat:not(.gece) .kitap {
+[data-theme="emerald"] #p-cat:not(.gece) .kitap,
+[data-theme="emerald"] .tekm {
   --ink: #17302b;
   --mute: #5b6b66;
   --mute2: #8a9893;
@@ -4625,8 +4626,8 @@ h1.lg {
 .sesli .gunsec button:not(.on) {
   color: var(--ink);
 }
-[data-theme="emerald"] .sesli .btn,
-[data-theme="emerald"] .sesli .gunsec button.on {
+[data-theme="emerald"] .paper .sesli .btn,
+[data-theme="emerald"] .paper .sesli .gunsec button.on {
   color: #fff;
 }
 .gunsec + .group {
@@ -4639,4 +4640,8 @@ h1.lg {
   border-radius: 10px;
   background: var(--fill);
   color: inherit;
+}
+.tekm {
+  max-height: 42vh;
+  overflow: auto;
 }

@@ -164,6 +164,9 @@ export let S = {
   vOnce: 10,
   /** @type {{ s: number, a: number, ts: number } | null} */
   kSon: null,
+  /** sürmekte olan âyet tekrarı
+   * @type {{ s: number, a: number, b: number, n: number, h: number } | null} */
+  kTek: null,
   /** @type {Record<string, number>} */
   kIl: {},
   kHat: 0,

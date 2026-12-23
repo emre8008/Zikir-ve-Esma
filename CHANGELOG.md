@@ -1,4 +1,7 @@
 # Değişiklik Günlüğü
+## 5.0.0-b8 (yayınlanmadı)
+- Âyet tekrarı: 1-10 âyet, 3-40 kez, metni gizleyip ezberden okuma; kaldığın sayı saklanır
+- Sûrelere kendi ses dosyanı ya da kaydını ekleme, bölüm tekrarı; hazır kıraat yok (izinli kayıt bekleniyor)
 ## 5.0.0-b7 (yayınlanmadı)
 - Hızlı açılış: uygulama önce telefondaki kopyadan açılır, yeni sürüm arkada iner ve "Yenile" ile gelir; yarım kalmış yayın kurulmaz
 - Kur'an: bitiş tarihli hatim planı ve günlük pay; okunuş/anlam düğmesi sayfada ve üst çubukta, geçişte âyet yerinde kalır; açılış sayfası olarak Kur'an seçilebilir

@@ -185,21 +185,21 @@ function kendiNey() {
   void ciz();
   return g;
 }
-/** Zikirlere eklenen kişisel sesler; tek tek silme zikrin kendi sayfasındadır */
+/** Zikirlere ve sûrelere eklenen kişisel sesler; tek tek silme zikrin kendi sayfasındadır */
 function zikirSesleri() {
   const g = mk("div");
   ZSES.say().then(
     (n) => {
       if (!n) return;
       g.append(
-        secT("Zikir seslerim"),
+        secT("Zikir ve sûre seslerim"),
         grp(
           srow("Bu telefondaki sesler", mk("span", "rsub", n + " kayıt")),
           act(
             "Hepsini sil…",
             () =>
               confirmSheet(
-                "Zikir seslerinin hepsi silinsin mi?",
+                "Zikir ve sûre seslerinin hepsi silinsin mi?",
                 n + " kayıt bu telefondan silinir ve geri alınamaz. Sayıların ve zikirlerin durur.",
                 "Sil",
                 async () => {
@@ -1201,6 +1201,7 @@ export const SUBS = {
     "Sürüm geçmişi",
     (h) => {
       const L = [
+          ["5.0.0-b8", "Âyet tekrarı; sûrelere kendi ses dosyanı ekleme ve bölüm tekrarı"],
           ["5.0.0-b7", "Hızlı açılış, bitiş tarihli hatim planı, Ana Sayfa sırası, sesli zikir, pusula uyarısı"],
           ["5.0.0-b6", "Kitap gibi Kur’an, yeni menü, renkli okunuş, yeni temalar ve modlar, kendi ney kaydın"],
           ["5.0.0-b5", "Gönül Sözleri: Geylânî, Halid-i Bağdâdî ve Niyazi Mısrî’den 26 yeni söz"],

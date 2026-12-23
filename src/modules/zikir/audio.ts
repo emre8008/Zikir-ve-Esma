@@ -15,6 +15,7 @@ import {
   sesDuraklat,
   sesGit,
   sesKapat,
+  sesAralik,
   sesTekrar,
   TEKRARLAR,
   zikirSesi,
@@ -25,12 +26,17 @@ import {
 /* Zikir ekranındaki "Sesli zikir" bölümü: kişinin kendi kaydı ya da telefonundan seçtiği dosya */
 let acik = false,
   sayac = 0;
+const sureMi = (id: string): boolean => id.startsWith("q:");
 const dk = (s: number): string => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
 
 /** Ekrandan çıkınca ya da başka zikre geçince: ses durur, süren kayıt saklanır */
 export function sesliBirak(yeni = ""): void {
   if (calanZikir() && calanZikir() !== yeni) sesKapat();
   if (kaydediyor() && kaydediyor() !== yeni) void kayitTamam();
+}
+/** Sûreden çıkınca ya da başka sûreye geçince; zikir ekranının sesine dokunmaz */
+export function sesliBirakKuran(yeni = ""): void {
+  if (sureMi(calanZikir()) || sureMi(kaydediyor())) sesliBirak(yeni);
 }
 async function kayitTamam(): Promise<void> {
   clearInterval(sayac);
@@ -44,7 +50,7 @@ async function kayitTamam(): Promise<void> {
 export function sesliBolum(id: string, ad: string): HTMLElement {
   const d = mk("details", "more sesli"),
     g = mk("div");
-  d.append(mk("summary", "", "Sesli zikir"), g);
+  d.append(mk("summary", "", sureMi(id) ? "Sesli dinle" : "Sesli zikir"), g);
   (d as HTMLDetailsElement).open = acik || kaydediyor() === id || calanZikir() === id;
   d.addEventListener("toggle", () => {
     acik = (d as HTMLDetailsElement).open;
@@ -83,7 +89,7 @@ async function ciz(id: string, ad: string, g: HTMLElement): Promise<void> {
   i.type = "file";
   i.accept = "audio/*,.mp3,.m4a,.wav,.aac";
   i.hidden = true;
-  i.setAttribute("aria-label", "Zikir sesi dosyası");
+  i.setAttribute("aria-label", sureMi(id) ? "Sûre sesi dosyası" : "Zikir sesi dosyası");
   i.onchange = async () => {
     const f = i.files?.[0];
     if (!f) return;
@@ -127,7 +133,11 @@ async function ciz(id: string, ad: string, g: HTMLElement): Promise<void> {
     ...(var_ ? [oynatici(id, ad)] : []),
     grp(...L),
     foot(
-      "Ses yalnızca bu telefonda durur; yedeğe girmez, hiçbir yere gönderilmez. Dinlemek zikir sayını artırmaz." +
+      (sureMi(id)
+        ? "Uygulamada hazır kıraat yoktur; telefonundaki bir dosyayı ya da kendi sesini kullanabilirsin. "
+        : "") +
+        "Ses yalnızca bu telefonda durur; yedeğe girmez, hiçbir yere gönderilmez." +
+        (sureMi(id) ? "" : " Dinlemek zikir sayını artırmaz.") +
         (kayitVar() ? " Mikrofon yalnızca kayıt sırasında açılır." : ""),
     ),
   );
@@ -180,10 +190,41 @@ function oynatici(id: string, ad: string): HTMLElement {
     s.addEventListener("sec", on);
     s.append(x);
   });
+  const ar = mk("div");
+  let bas = -1;
+  const arCiz = (): void => {
+    const benim = calanZikir() === id,
+      { aralik: x } = zikirSesi();
+    if (x && benim)
+      return ar.replaceChildren(
+        grp(
+          act(`Bölüm: ${dk(x.b)} – ${dk(x.s)} · tamamını çal`, () => {
+            sesAralik(null);
+            arCiz();
+          }),
+        ),
+      );
+    ar.replaceChildren(
+      grp(
+        act(bas < 0 ? "Bölüm tekrarı: başlangıcı işaretle" : `Başlangıç ${dk(bas)} · bitişi işaretle`, () => {
+          if (calanZikir() !== id) return toast("Önce sesi başlat");
+          const t = zikirSesi().sn;
+          if (bas < 0) bas = t;
+          else if (t - bas < 1) return toast("Bitiş, başlangıçtan sonra olmalı");
+          else {
+            sesAralik({ b: bas, s: t });
+            bas = -1;
+          }
+          arCiz();
+        }),
+      ),
+    );
+  };
+  arCiz();
   sesDinle(() => k.isConnected && yaz());
   yaz();
   const r = mk("div", "sesr");
   r.append(b, c, t);
-  k.append(r, s);
+  k.append(r, s, ar);
   return k;
 }

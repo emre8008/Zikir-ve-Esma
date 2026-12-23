@@ -212,6 +212,18 @@ export function sanitize(o) {
             ? { f: v.f, i: v.i, g: v.g }
             : null;
         break;
+      case "kTek":
+        out[k] =
+          isObj(v) && ayetMi(v.s, v.a) && ayetMi(v.s, v.b) && +v.b >= +v.a && +v.b - +v.a < 10
+            ? {
+                s: +v.s,
+                a: +v.a,
+                b: +v.b,
+                n: Math.floor(sNum(v.n, 0, 9999, 0)),
+                h: Math.floor(sNum(v.h, 1, 1000, 7)),
+              }
+            : null;
+        break;
       case "kPlan":
         out[k] = typeof v === "string" && DATE_RE.test(v) && Number.isFinite(Date.parse(v)) ? v : "";
         break;
