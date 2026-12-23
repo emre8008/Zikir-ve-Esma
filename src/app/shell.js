@@ -78,9 +78,12 @@ export async function checkUpdate() {
       return;
     }
     toast("Denetleniyor…");
+    let yeni = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => (yeni = true), { once: true });
     await r.update();
     setTimeout(() => {
-      if (r.waiting || r.installing) toastUndo("Yeni sürüm hazır.", () => location.reload(), "Yenile");
+      if (r.installing) toast("Yeni sürüm iniyor…");
+      else if (yeni || r.waiting) toastUndo("Yeni sürüm hazır.", () => location.reload(), "Yenile");
       else toast("Güncel: Kalp " + VER);
     }, 1500);
   } catch (e) {

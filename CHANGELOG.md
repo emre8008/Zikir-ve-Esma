@@ -1,12 +1,37 @@
 # Değişiklik Günlüğü
-## 5.0.0-b4 (yayınlanmadı)
+## 5.0.0-b9 (yayınlanmadı)
+- İlk açılışta dosyalar inerken boş ekran yerine kalp görünür
+
+## 5.0.0-b8 (yayınlanmadı)
+- Âyet tekrarı: 1-10 âyet, 3-40 kez, metni gizleyip ezberden okuma; kaldığın sayı saklanır
+- Sûrelere kendi ses dosyanı ya da kaydını ekleme, bölüm tekrarı; hazır kıraat yok (izinli kayıt bekleniyor)
+## 5.0.0-b7 (yayınlanmadı)
+- Hızlı açılış: uygulama önce telefondaki kopyadan açılır, yeni sürüm arkada iner ve "Yenile" ile gelir; yarım kalmış yayın kurulmaz
+- Kur'an: bitiş tarihli hatim planı ve günlük pay; okunuş/anlam düğmesi sayfada ve üst çubukta, geçişte âyet yerinde kalır; açılış sayfası olarak Kur'an seçilebilir
+- Ana Sayfa bölümlerinin sırası değiştirilebilir
+- Pusula: iPhone'un bildirdiği sapma yüksekse uyarı ve ayar yönergesi; ayarsız pusulayla yön gösterilmez
+- Sesli zikir: kendi sesini kaydetme ya da dosya seçme, 1, 3, 7, 33 kez ya da sürekli çalma; yalnızca telefonda durur, sayıyı artırmaz
+- Android'de simgeye basılı tutunca Kur'an, Zikir, Serbest sayaç, Namaz vakitleri
+## 5.0.0-b6 (yayınlanmadı)
+- Kur'an kitap gibi: tek sayfa, küçük âyet numaraları metnin içinde; yalnız okunuş ya da yalnız anlam seçilince metin kesintisiz akar; başlıkta "sûre · âyet / toplam"
+- Okunuş ve anlam her temada ayrı renkte; okunuş artık düz yazı (italik ayarlardan açılabilir)
+- Yeni alt menü: Ana Sayfa, Kur'an, Zikir, Kendim (Kendini Tanı ve Düşün), Menü. Menü ekranı büyük simgeli düğmelerden oluşur
+- Ana Sayfa: "Kalp" yazısı kalktı, tarih geldi; hızlı erişim yukarı alındı; günün düşüncesi "Daha fazla göster" altında
+- Dört yeni tema (Gülistan, Firuze, Ceviz, Erguvan) ve dört yeni mod (Mütâlaa, Firuze, Kandil, Erguvan); hazır modlar yenilendi, kişinin değiştirdikleri aynen kaldı; Dergâh'taki nakış inceltildi
+- Kendi ney kaydın: Ayarlar › Ses'ten telefondaki bir ses dosyası seçilebilir; yalnızca cihazda durur
+- Gönül Sözleri: 170 yeni söz; 503 kaynaklı söz
+- Düzeltme: kapalı alt pencere ekranın dibinde boş bir çubuk olarak görünüyordu
+## 5.0.0-b5 (yayınlanmadı)
+- Gönül Sözleri: Abdülkadir Geylânî (10), Halid-i Bağdâdî (12) ve Niyâzî-i Mısrî (4) eklendi; 333 kaynaklı söz
+
+## 5.0.0-b4 (yayınlandı: 2026-12-23)
 - Gönül Sözleri: 307 kaynaklı söz, 19 konu; kişiye ve konuya göre arama, favori, paylaşma, kopyalama, önceki/sonraki
 - Her sözde "Bugün kendine sor", "Bugünün tefekkürü", "Bugünün adımı" ve kişinin kendi notu (günlüğe ve yedeğe girer)
 - Açılışta ve Ana Sayfa'ya dönünce yeni söz; son 30 söz yinelenmez; günün sözü gün boyu sabit; internetsiz çalışır
 - Açılış ekranında günün düşüncesi ve sorusunun yerini gönül sözü aldı; ikisi de Ana Sayfa'da duruyor
 - Sahibi doğrulanamayan 11 yaygın söz ayrı listede ve "atfedilir" diye işaretli
 
-## 5.0.0-b3 (yayınlanmadı)
+## 5.0.0-b3 (b4 ile yayınlandı)
 - Ney: üretilen ses kaldırıldı, gerçek ney icrası kondu (xserra, Freesound, CC BY 4.0)
 - Daha sade ekranlar: konular açılır gruplarda, yazılar büyük ve ferah, uzun bölümler dokununca açılır, satır başı simgeleri kalktı
 - İstatistikte dört ana sayı; kalanı "Ayrıntılar" altında

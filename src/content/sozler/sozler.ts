@@ -39,10 +39,7 @@ export const KATEGORI: Record<string, string> = {
 };
 export const DURUM: Record<Durum, [string, string]> = {
   e: ["Eserden", "Söz, adı geçen eserin metninde bulundu. Yazma nüshalar arasında küçük farklar olabilir."],
-  r: [
-    "Rivayet",
-    "Söz, sonradan yazılan bu eserde ona nispet edilerek aktarılır; kendi kaleminden çıktığı kesin değildir.",
-  ],
+  r: ["Rivayet", "Söz, bu eserde ona nispet edilerek aktarılır; kendi kaleminden çıktığı kesin değildir."],
   d: ["Doğrulanamadı", "Söz bu adla yaygındır; ancak ona ait olduğunu gösteren bir kaynak bulunamadı."],
 };
 const KAYNAK = VERI.kaynaklar as { kim: string; eser: string; d: Durum; c?: number }[];

@@ -1,7 +1,9 @@
+import { neyDosyaSil } from "../services/ney-kendi.ts";
 import { arsivSil, birlestir, temizKayitlar } from "./history.ts";
 import { isaretBirlestir, temizIsaret } from "./worship.ts";
 import { I } from "../content/library.js";
 import { DEF_S, KBAK, KEY, KMIR, KPREV, RECOVERED, S, _pt, assignNOSAVE, assignRECOVERED, day } from "./state.js";
+import { ZSES } from "../services/zikir-sesi.ts";
 import { CLOUD, cloudT } from "../services/cloud.js";
 import { ENDS, MILES, TICKS, toast } from "../ui/feedback.js";
 import { PALS, applyGlass, applyTheme, wake } from "../ui/theme.js";
@@ -16,7 +18,22 @@ export const ENUM = {
   autoLock: [0, 15, 30, 60],
   hand: ["right", "left"],
   uiz: [100, 115, 130],
-  theme: ["emerald", "cream", "light", "dark", "amoled", "gece", "huzur", "nakis", "teknoloji", "auto"],
+  theme: [
+    "emerald",
+    "cream",
+    "light",
+    "dark",
+    "amoled",
+    "gece",
+    "huzur",
+    "nakis",
+    "gul",
+    "firuze",
+    "ceviz",
+    "erguvan",
+    "teknoloji",
+    "auto",
+  ],
   paper: ["c", "w"],
   gstyle: ["clear", "tint"],
   lh: ["1.35", "1.55", "1.8"],
@@ -194,6 +211,26 @@ export function sanitize(o) {
           isObj(v) && ID_RE.test(v.f || "") && ID_RE.test(v.i || "") && DATE_RE.test(v.g || "")
             ? { f: v.f, i: v.i, g: v.g }
             : null;
+        break;
+      case "kTek":
+        out[k] =
+          isObj(v) && ayetMi(v.s, v.a) && ayetMi(v.s, v.b) && +v.b >= +v.a && +v.b - +v.a < 10
+            ? {
+                s: +v.s,
+                a: +v.a,
+                b: +v.b,
+                n: Math.floor(sNum(v.n, 0, 9999, 0)),
+                h: Math.floor(sNum(v.h, 1, 1000, 7)),
+              }
+            : null;
+        break;
+      case "kPlan":
+        out[k] = typeof v === "string" && DATE_RE.test(v) && Number.isFinite(Date.parse(v)) ? v : "";
+        break;
+      case "evSira":
+        out[k] = [...new Set(Array.isArray(v) ? v : [])]
+          .filter((x) => typeof x === "string" && /^[a-z]{1,10}$/.test(x))
+          .slice(0, 30);
         break;
       case "hizS":
         out[k] = [...new Set(Array.isArray(v) ? v : [])]
@@ -528,7 +565,10 @@ export async function wipeAll() {
   } catch (e) {}
   try {
     // Veritabanı yanıt vermezse yenileme takılı kalmasın
-    await Promise.race([arsivSil(), new Promise((r) => setTimeout(r, 3000))]);
+    await Promise.race([
+      Promise.allSettled([arsivSil(), neyDosyaSil(), ZSES.hepsiniSil()]),
+      new Promise((r) => setTimeout(r, 3000)),
+    ]);
   } catch (e) {}
   location.reload();
 }

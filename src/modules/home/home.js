@@ -18,6 +18,7 @@ import { openItem } from "../zikir/reader.js";
 import { neyGuncelle } from "../../services/ney.ts";
 import { dusunceKarti, kisiselSatirlar, soruKarti } from "../self/daily.ts";
 import { gonulKarti } from "../self/gonul.ts";
+import { evSirasi } from "./order.ts";
 import { hizliErisim } from "./shortcuts.ts";
 
 function miniler(L) {
@@ -71,7 +72,13 @@ export function renderToday() {
   h.innerHTML = "";
   const bas = mk("div", "evbas");
   bas.innerHTML = KALP;
-  bas.append(mk("h1", "lg", "Kalp"));
+  const tar = mk("div", "evtar");
+  tar.append(
+    mk("h1", "sr", "Ana Sayfa"),
+    mk("b", "", new Date().toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" })),
+    mk("p", "cap", bugunHicri() || ""),
+  );
+  bas.append(tar);
   const ney = mk("button", "neyd", S.ney ? "♫ Ney" : "♫ Kapalı");
   ney.setAttribute("aria-label", "Arka planda ney");
   ney.setAttribute("aria-pressed", String(S.ney));
@@ -83,19 +90,11 @@ export function renderToday() {
     void neyGuncelle();
   };
   bas.append(ney);
-  h.append(
-    bas,
-    mk(
-      "p",
-      "cap",
-      [new Date().toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" }), bugunHicri()]
-        .filter(Boolean)
-        .join(" · "),
-    ),
-  );
-  if (S.evSoz) h.append(gonulKarti());
-  if (S.evSoru) h.append(soruKarti());
-  if (S.evDus) h.append(dusunceKarti());
+  h.append(bas);
+  const B = {},
+    koy = (id, ...n) => (B[id] ??= []).push(...n);
+  if (S.evSoz) koy("soz", gonulKarti());
+  if (S.evHiz) koy("hiz", hizliErisim(renderToday));
   const us = [];
   if (S.evNamaz) us.push(namazSatiri());
   if (S.ibAc)
@@ -107,7 +106,7 @@ export function renderToday() {
     );
   const yg = yaklasanGun();
   if (yg) us.push(lnk("🌙 " + yg.ad, yg.ne, () => openCat("gunler")));
-  if (us.length) h.append(grp(...us));
+  if (us.length) koy("namaz", grp(...us));
   if (S.resume && RES && S.last && get(S.last.id)) {
     const x = get(S.last.id),
       n = S.today[x.id] || 0,
@@ -139,8 +138,9 @@ export function renderToday() {
       renderToday();
     };
     bn.append(tx, go, cl);
-    h.append(bn);
+    koy("devam", bn);
   }
+  if (S.evSoru) koy("soru", soruKarti());
   const tot = todayTotal(),
     done = I.filter((x) => {
       const T = target(x);
@@ -163,20 +163,20 @@ export function renderToday() {
       st.append(d);
     });
     c1.append(rw, st);
-    h.append(c1);
+    koy("zikir", c1);
     const hizli = mk("button", "btn", "Serbest sayaç");
     hizli.style.cssText = "width:100%;margin:0 0 4px";
     hizli.onclick = () => goTab("count");
-    h.append(hizli);
+    koy("zikir", hizli);
   }
   if (S.evKisi)
-    h.append(
+    koy(
+      "kisi",
       mk("div", "sec", "Kendin için"),
       grp(...kisiselSatirlar().map(([a, b, v]) => lnk(a, b, () => openCat(v)))),
     );
-  if (S.evHiz) h.append(hizliErisim(renderToday));
   const fav = I.filter((x) => S.fav[x.id]);
-  if (fav.length) h.append(mk("div", "sec", "Favori zikirlerim"), miniler(fav.slice(0, 8)));
+  if (fav.length) koy("fav", mk("div", "sec", "Favori zikirlerim"), miniler(fav.slice(0, 8)));
   const RT_DEF = [
       ["sabah", "Sabah", "🌅", ["i1", "i2", "t4", "a2", "h16", "h18", "a11"]],
       ["aksam", "Akşam", "🌙", ["i1", "i2", "a2", "h16", "h18", "a11", "s7", "x7"]],
@@ -201,9 +201,9 @@ export function renderToday() {
     rg.append(b);
   });
   const prog = programKartlari();
-  if (prog) h.append(mk("div", "sec", "Bugünkü programım"), prog);
+  if (prog) koy("prog", mk("div", "sec", "Bugünkü programım"), prog);
   if (S.progs.length) {
-    h.append(mk("div", "sec", "Süreçlerim"));
+    koy("prog", mk("div", "sec", "Süreçlerim"));
     const g = mk("div", "group");
     S.progs.forEach((p) => {
       const x = get(p.item);
@@ -241,9 +241,10 @@ export function renderToday() {
       b.onclick = () => progMenu(p);
       g.append(b);
     });
-    h.append(g);
+    koy("prog", g);
   }
-  if (HADIS_VAR && S.evHadis) h.append(gununHadisKarti());
+  if (HADIS_VAR && S.evHadis) koy("hadis", gununHadisKarti());
+  for (const id of evSirasi()) if (B[id]) h.append(...B[id]);
   const fazla = mk("button", "full", ACIK ? "Daha az göster" : "Daha fazla göster");
   fazla.setAttribute("aria-expanded", String(ACIK));
   fazla.onclick = () => {
@@ -254,6 +255,7 @@ export function renderToday() {
   };
   h.append(fazla);
   if (ACIK) {
+    if (S.evDus) h.append(dusunceKarti());
     if (S.evRutin) h.append(mk("div", "sec", "Rutinler"), rg);
     if (S.evAyet) h.append(gununAyetiKarti());
     const cand = I.filter((x) => x.n > 0 && x.c !== "e" && first(x.t).length < 80),

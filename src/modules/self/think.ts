@@ -1,3 +1,4 @@
+import { kendimSekme } from "./tabs.ts";
 import { $, S } from "../../core/state.js";
 import { defter, ekle, guncelle } from "../../core/journal.ts";
 import { mk } from "../../ui/dom.js";
@@ -21,6 +22,7 @@ export function renderThink(): void {
   h.append(
     mk("h1", "lg", "Düşün"),
     mk("p", "cap", "Bir soru, bir yazı, bir söz."),
+    kendimSekme("think"),
     grp(lnk("Gönül Sözleri", `Allah dostlarından ${GONUL.length} kaynaklı söz`, () => openCat("d:gonul"))),
     dusunceKarti(),
     secT("Düşünce kütüphanesi"),

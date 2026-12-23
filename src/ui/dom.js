@@ -30,24 +30,24 @@ export const ICONS = {
   self: '<path d="M12 20S4 15 4 9.500A4.300 4.300 0 0 1 12 7.300 4.300 4.300 0 0 1 20 9.500C20 15 12 20 12 20z"/>',
   think:
     '<path d="M9.500 18.500h5M10.500 21h3"/><path d="M8.800 15.500C7.200 14.400 6 12.600 6 10.200a6 6 0 0 1 12 0c0 2.400-1.200 4.200-2.800 5.300z"/>',
-  more: '<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.8-4 3.800-6 7.500-6s6.700 2 7.500 6"/>',
+  more: '<rect x="4" y="4" width="6.500" height="6.500" rx="2"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="2"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="2"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="2"/>',
 };
 export const TABS = [
   ["today", "Ana Sayfa"],
-  ["self", "Kendini Tanı"],
-  ["think", "Düşün"],
+  ["quran", "Kur’an"],
   ["lib", "Zikir"],
-  ["more", "Profil"],
+  ["self", "Kendim"],
+  ["more", "Menü"],
 ];
 /* Alt menüde düğmesi olmayan ekranlar ve ait oldukları sekme */
-export const PARENT = { count: "lib", quran: "lib", prayer: "lib", stats: "more", set: "more" };
+export const PARENT = { count: "lib", think: "self", prayer: "more", stats: "more", set: "more" };
 export const isPage = (k) => Object.hasOwn(PARENT, k) || TABS.some((t) => t[0] === k);
-const ALT = { quran: "Kur’an", prayer: "Namaz", count: "Sayaç", stats: "İstatistik", set: "Ayarlar" };
+const ALT = { think: "Düşün", prayer: "Namaz", count: "Sayaç", stats: "İstatistik", set: "Ayarlar" };
 export const tabTitle = (k) => ALT[k] || (TABS.find((t) => t[0] === k) || ["", ""])[1];
 /** Uygulamanın kalbi: logo, açılış ve başlıkta aynı çizim (public/icon.svg ile aynı yol) */
 export const KALP =
   '<svg class="kalp" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 70C41 62 21 53 21 33C21 22 28 15 36 15C43 15 48 19 50 26C52 19 57 15 64 15C72 15 79 22 79 33C79 53 59 62 50 70Z"/><path class="ince" d="M50 26C44 28 39 33 39 39C39 46 45 50 51 49C57 48 60 42 57 37C54 33 48 35 48 39C48 42 51 43 53 41M39 39C35 37 31 32 31 26M57 37C63 36 68 31 69 25M50 70C50 62 60 58 66 48"/><path class="dal" d="M50 70C49 78 51 84 48 94M50 82C56 74 64 74 69 76C64 82 57 85 50 82ZM49 87C43 80 36 80 31 83C36 88 43 90 49 87Z"/></svg>';
-export const VER = "5.0.0-b4";
+export const VER = "5.0.0-b9";
 export let WEL = false,
   HID = 0;
 export let RES = true;

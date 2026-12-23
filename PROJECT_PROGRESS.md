@@ -1,4 +1,34 @@
 # İlerleme (son güncelleme: 2026-12-23)
+## AŞAMA 3: ürün seviyesi (kullanıcı isteği, 2026-12-23)
+Durum (5.0.0-b8, 2026-12-23): 3.1-3.5, 3.7 ve âyet tekrarı bitti; b5-b8 kullanıcı onayıyla `feature/kalp-5.0.0` dalına gönderildi. GitHub'da Chromium geçti, WebKit'te 1 test kaldı; test düzeltmesi ve b9 yerelde, push onayı bekliyor. `main` birleştirmesi testlerin geçmesine bağlı. Kullanıcı "DEVAM" deyince sıradaki ilk bitmemiş adımdan sürdür. Push açık onay ister.
+
+| Alan | Tamamlandı | Kısmen | Eksik | Desteklenmiyor |
+|---|---|---|---|---|
+| Kur'an | âyet tekrarı, kaldığı yer, hatim planı, okuma hedefi, çevrimdışı metin | sesli dinleme (yalnızca kişinin kendi dosyası), okunuş/anlam geçişi (Arapça yok) | hazır kıraat, Arapça metin (izinli kaynak gerekir) | |
+| Namaz ve kıble | konum, vakitler (yaklaşık hesap), kıble, pusula uyarısı, dini günler | bildirim (telefon takvimiyle) | | sunucusuz vakit bildirimi |
+| Kişiselleştirme | ana ekran, sıralama, programlar, hedefler, tercihler | | | |
+| Ses | sesli zikir, tekrar, denetimler | sesli Kur'an; arka planda çalma (telefonda denenmeli); dosya boyutu (60 MB sınırı var, sıkıştırma yok) | | |
+| Çoklu cihaz | yedek, gizlilik | çakışma önleme (sekmeler ve yedek birleştirme) | hesap, eşitleme (kullanıcı kararıyla beklemede) | |
+| Hızlı erişim | uygulama içi kısayollar, günlük özet, sıradaki namaz, Android simge kısayolu | | | ana ekran widget'ı |
+| Kalite | güvenlik, erişilebilirlik, veri bütünlüğü, hata yönetimi, otomatik test, ikinci açılış hızı | ilk açılış (yavaş ağda ~2 sn), mobil uyum (gerçek telefon ve WebKit denenmedi) | | |
+
+Ölçümler (b8, Chromium): 101/101 test; axe yeni ekranlarda 9 temada 0 bulgu; ikinci açılış (b7) sunucu 4 sn gecikse de 0,1-0,2 sn; yayındaki b4'ten geçiş kayıpsız.
+
+Sıra:
+- [x] 3.1 Açılış: önce telefondaki kopya, güncelleme arkada
+- [x] 3.2 Kur'an: hatim bitiş tarihi ve günlük pay; okunuş/anlam düğmesi sayfanın üstünde; açılış sayfasında Kur'an
+- [x] 3.3 Ana Sayfa sıralaması
+- [x] 3.4 Pusula: doğruluk uyarısı ve kalibrasyon yönergesi
+- [x] 3.5 Sesli zikir: kişinin kendi ses kaydı ya da dosyası, tekrar sayısı, denetimler (cihazda kalır)
+- [x] 3.6a Âyet tekrarı ve sûreye kendi ses dosyası
+- [ ] 3.6b Hazır kıraat: önce kayıt kaynağı ve okuyan kişi doğrulanmalı, kullanıcı kararı gerekir
+- [x] 3.7 Android simge kısayolları
+- [ ] 3.8 Push onayından sonra GitHub'da WebKit testleri, yayın, gerçek telefonda deneme
+- [x] 3.9 İlk açılış (b9): dosyalar inerken kalp görünür (yavaş ağda ~1. sn; önceden ~1,9 sn boş ekran). Uygulamanın hazır olma süresi değişmedi (~2 sn). Dua ve söz metinleri (260 KB'ın ~113 KB'ı) ana sayfada hemen gerektiği için ayrılmadı
+- Beklemede: hesap ve eşitleme (kullanıcı: "Şimdilik dursun para harcamayalım"), widget (mağaza uygulaması gerekir)
+
+Ses kaynağı araştırması: QuranicAudio yalnızca kişisel kullanıma izin veriyor; alquran.cloud ses haklarının sahiplerinde olduğunu yazıyor. Aday: Wikimedia Commons'ta Aaqib Azeez'in "kendi eseri" dediği CC0 Bakara kaydı (arama özetinden; tüm sûreler ve hak sahipliği doğrulanmadı). Internet Archive'daki "kamu malı" etiketleri yükleyenin beyanı, tek başına yeterli değil.
+
 ## KALP 5.0.0 — dal: `feature/kalp-5.0.0`
 | # | Aşama | Durum |
 |---|---|---|
@@ -13,13 +43,15 @@
 | 11 | Veri güvenliği ve PWA | bitti |
 | 12 | Testler | bilgisayarda bitti; gerçek telefonda yapılmadı |
 | 13 | Belgeler | bitti |
-| + | 5.0.0-b3: gerçek ney, sade ekranlar, tasavvufî modlar | bitti, yayında değil |
-| + | 5.0.0-b4: Gönül Sözleri | bitti, yayında değil |
-| 14 | Yayın | 5.0.0-b2 yayında; gerçek telefon denemesi bekleniyor |
+| + | 5.0.0-b3: gerçek ney, sade ekranlar, tasavvufî modlar | bitti, yayında |
+| + | 5.0.0-b4: Gönül Sözleri | bitti, yayında |
+| + | 5.0.0-b5: 26 yeni söz | bitti, yayında değil |
+| + | 5.0.0-b6: kitap gibi Kur'an, yeni menü, renkli okunuş, temalar, modlar, kendi ney kaydı, 170 söz | bitti, yayında değil |
+| 14 | Yayın | 5.0.0-b4 yayında; kullanıcı telefonda kayıtlarının durduğunu bildirdi |
 
-Yayında olan: 5.0.0-b2 (2026-12-23, kullanıcı onayıyla).
+Yayında olan: 5.0.0-b4 (2026-12-23, kullanıcı onayıyla).
 ## Kaldığımız yer
-b3 ve b4 (Gönül Sözleri) 2026-12-23'te kullanıcı onayıyla `main`e birleştirildi. Sıradaki: kullanıcının Yayınla akışını başlatması, kullanıcının telefonda denemesi ve bulunan sorunların düzeltilmesi; sonra 5.0.0 son sürümü (yine onayla).
+b3 ve b4 (Gönül Sözleri) 2026-12-23'te kullanıcı onayıyla `main`e birleştirildi. b4 yayında ve canlı sitede denendi. b5 ve b6 yalnızca yerelde commit edildi; push kullanıcı onayı bekler. Sıradaki: push ve birleştirme onayı, GitHub testleri, yayın, kullanıcının telefonda denemesi (özellikle kendi ney dosyasını seçme) ve bulunan sorunların düzeltilmesi; sonra 5.0.0 son sürümü (yine onayla).
 ## "DEVAM ET" yazılınca
 Bu dosyayı oku → `git status` ve dalı denetle → PROJECT_TODO.md > KALP → işi sürdür.
 ## Değişmeyen kurallar

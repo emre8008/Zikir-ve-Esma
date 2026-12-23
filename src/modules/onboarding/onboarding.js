@@ -102,7 +102,7 @@ export function onb1(b) {
     mk("p", "onbp", "İstediğin zaman Ayarlar’dan değiştirebilirsin."),
   );
   const g = mk("div", "tgrid");
-  THEMES.filter((t) => ["cream", "emerald", "light", "dark", "gece", "huzur"].includes(t[0])).forEach(
+  THEMES.filter((t) => ["cream", "huzur", "gul", "firuze", "nakis", "gece", "ceviz", "dark"].includes(t[0])).forEach(
     ([k, n, d, bg]) => {
       const c = mk("button", "tcard" + (S.theme === k ? " on" : "")),
         sw = mk("i", "tsw2");

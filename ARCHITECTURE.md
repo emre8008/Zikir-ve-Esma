@@ -11,7 +11,7 @@ Vite + ES modülleri; arayüz çatısı yok. Eski kod JavaScript, yeni kod TypeS
 - `src/content/kisisel` konu, yazı, soru ve söz metinleri; bilimsel kaynaklar `kaynaklar.ts`
 
 ## Ekranlar
-Menü `src/ui/dom.js` > `TABS`; menüde düğmesi olmayanlar `PARENT` ile bir sekmeye bağlanır (Kur'an, Namaz, Sayaç → Zikir; İstatistik, Ayarlar → Profil).
+Menü `src/ui/dom.js` > `TABS`; menüde düğmesi olmayanlar `PARENT` ile bir sekmeye bağlanır (Sayaç → Zikir; Düşün → Kendim; Namaz, İstatistik, Ayarlar → Menü).
 Kişisel sayfalar `openCat("d:...")` ile açılır: `konu:<id>`, `yazi:<id>`, `dusun:<id>`, `soru`, `soz`, `gunluk`, `yaz:<tür>`, `duz:<id>`, `oku:<id>`, `hafta`, `ay`; Gönül Sözleri: `gonul`, `soz1`, `sozara`, `sozfav`, `soznot`, `sozatif`.
 
 ## Kayıtlar (tarayıcı deposu)
