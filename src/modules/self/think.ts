@@ -1,7 +1,7 @@
 import { $, S } from "../../core/state.js";
 import { defter, ekle, guncelle } from "../../core/journal.ts";
 import { mk } from "../../ui/dom.js";
-import { foot, grp, lnk, secT } from "../../ui/controls.js";
+import { acilir, foot, grp, lnk, secT } from "../../ui/controls.js";
 import { toast } from "../../ui/feedback.js";
 import { refresh } from "../../app/navigation.js";
 import { openCat } from "../library/library.js";
@@ -22,12 +22,12 @@ export function renderThink(): void {
     mk("p", "cap", "Bir soru, bir yazı, bir söz."),
     dusunceKarti(),
     secT("Düşünce kütüphanesi"),
-    grp(...YAZILAR.map((y) => lnk(`${y.im} ${y.ad}`, "", () => openCat("d:yazi:" + y.id)))),
+    grp(...YAZILAR.map((y) => lnk(y.ad, "", () => openCat("d:yazi:" + y.id)))),
     secT("Sözler ve düşünceler"),
     grp(
       lnk("🕯️ Kaynaklı sözler", `${SOZLER.length} söz ve hikâye, eseriyle`, () => sozAc("kaynak")),
       lnk("🗂️ Geçmiş düşünceler", "Son 30 gün", () => sozAc("son")),
-      lnk("★ Favorilerim", Object.keys(S.dFav).length + " düşünce", () => sozAc("fav")),
+      lnk("Favorilerim", Object.keys(S.dFav).length + " düşünce", () => sozAc("fav")),
     ),
     foot("Yalnızca eserdeki yeri doğrulanabilen sözler eklenir. Uygulamanın kendi yazdığı cümleler ayrıca belirtilir."),
   );
@@ -39,10 +39,8 @@ export function renderYazi(h: HTMLElement, id: string): string | null {
   h.append(
     mk("h1", "lg", y.ad),
     ...y.metin.map(paragraf),
-    secT("Örnek"),
-    mk("p", "dornek", y.ornek),
-    secT("Başka bir açıdan"),
-    paragraf(y.bakis),
+    acilir("Örnek", [mk("p", "dornek", y.ornek)]),
+    acilir("Başka bir açıdan", [paragraf(y.bakis)]),
     secT("Düşün"),
     ...y.soru.map((q) => mk("p", "dsor", q)),
     yaziFormu({
@@ -54,8 +52,7 @@ export function renderYazi(h: HTMLElement, id: string): string | null {
   const c = mk("div", "card dkart dadim");
   c.append(mk("b", "", "Bugün dene"), mk("p", "", y.oneri));
   h.append(c, ...kaynaklar(y.kaynak));
-  if (konu)
-    h.append(secT("İlgili konu"), grp(lnk(`${konu.im} ${konu.ad}`, konu.ozet, () => openCat("d:konu:" + konu.id))));
+  if (konu) h.append(secT("İlgili konu"), grp(lnk(konu.ad, konu.ozet, () => openCat("d:konu:" + konu.id))));
   notlar(h, "yazi:" + id);
   return "Düşünce yazısı";
 }

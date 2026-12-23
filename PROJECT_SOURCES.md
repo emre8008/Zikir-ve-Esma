@@ -50,3 +50,4 @@ kaynak adı, bağlantı, alındığı tarih, tür, telif/kullanım durumu, doğr
 - 11 söz `dusunceler.ts` > `SOZLER`: Yunus Emre (2), Platon Savunma 38a, Hacı Bayram-ı Velî, Epiktetos 5, Mesnevî 3:1259 (hikâye özeti), Laozi 33, Marcus Aurelius 6.6, Seneca (2), Gazâlî Kimyâ-yı Saâdet. Yerleri arama sonuçlarındaki metinlerle doğrulandı; kitap sitelerinin çoğu bu ortamdan açılamadı. Çeviriler uygulamaya aittir (telifli çeviri kopyalanmadı).
 - EKLENMEDİ: "İncinsen de incitme" (Hacı Bektaş; Makâlât'ta yeri gösterilemedi) ve "Ya olduğun gibi görün" (Mevlânâ; eserlerinde yeri doğrulanamadı).
 - Konulardaki 16 âyet bağlantısı uygulamadaki Kur'an metninden okunarak konuyla karşılaştırıldı.
+- Ney kaydı: Freesound 115614 "Segah-Ney.wav" (xserra), CC BY 4.0; sayfadaki lisans bağlantısı 2026-12-23'te denetlendi.

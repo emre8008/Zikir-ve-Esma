@@ -85,7 +85,75 @@ export const DEF = {
   bes: true,
   arnum: false,
 };
+/** Hazır modlar: [kimlik, ad, simge, ayarlar, açıklama] */
 export const SEEDS = [
+  [
+    "t_sukun",
+    "Sükûn",
+    "🤍",
+    { theme: "cream", gl: 15, lh: "1.8", sEnd: "bell", sTick: "off" },
+    "Sade ve krem; her gün için",
+  ],
+  [
+    "t_seher",
+    "Seher",
+    "🌅",
+    { theme: "huzur", paper: "w", gl: 20, sTick: "off", sEnd: "bird" },
+    "Aydınlık ve ferah; sabah için",
+  ],
+  [
+    "t_dergah",
+    "Dergâh",
+    "🕯️",
+    { theme: "nakis", gl: 30, sTick: "bead", sEnd: "harp" },
+    "Geleneksel nakış, zümrüt ve altın",
+  ],
+  ["t_sema", "Semâ", "🌀", { theme: "gece", gl: 30, sTick: "off", sEnd: "gong", vol: 50 }, "Gece laciverti ve altın"],
+  ["t_gulistan", "Gülistan", "🌹", { pal: "bordo", sTick: "soft", sEnd: "harp" }, "Gül kırmızısı"],
+  ["t_yesil", "Muhabbet", "🌿", { pal: "zumrut", sTick: "soft", sEnd: "chime" }, "Zümrüt ve mat altın"],
+  [
+    "t_murakabe",
+    "Murâkabe",
+    "🪷",
+    {
+      theme: "huzur",
+      paper: "w",
+      gl: 10,
+      fs: 2,
+      fsTr: 2,
+      fsAr: 2,
+      fsMe: 2,
+      lh: "1.8",
+      vib: false,
+      sTick: "off",
+      sEnd: "gong",
+      sUi: false,
+      vol: 35,
+      fxEnd: "off",
+      wake: true,
+    },
+    "Büyük yazı, az ses; odaklanmak için",
+  ],
+  [
+    "t_halvet",
+    "Halvet",
+    "🌑",
+    {
+      theme: "amoled",
+      gl: 40,
+      vib: false,
+      sTick: "off",
+      sEnd: "off",
+      sMile: "off",
+      sUi: false,
+      fxEnd: "off",
+      wake: true,
+    },
+    "Siyah ve sessiz; gece için",
+  ],
+];
+/* 5.0.0 öncesinin hazır modları: yalnızca kişi hiç değiştirmediyse listeden kaldırılır */
+export const ESKI = [
   ["s_zumrut", "Zümrüt", "🌿", {}],
   [
     "s_gece",
@@ -125,9 +193,24 @@ export const SEEDS = [
 export function seedModes() {
   const have = new Set(S.seeded || (S.modesSeeded ? S.modes.filter((m) => m.id[0] === "s").map((m) => m.id) : []));
   let ch = false;
+  const dokunulmamis = (m) => {
+    const e = ESKI.find((x) => x[0] === m.id);
+    if (!e || m.auto || m.id === S.modeId || m.id === S.bootMode || m.name !== e[1] || m.icon !== e[2]) return false;
+    const o = { ...DEF, ...e[3] };
+    return Object.keys(m.s).every((k) => JSON.stringify(m.s[k]) === JSON.stringify(o[k]));
+  };
+  if (!have.has("t_sukun")) {
+    S.modes = S.modes.filter((m) => !dokunulmamis(m));
+    // Eskiler yeniden eklenmesin
+    ESKI.forEach((e) => have.add(e[0]));
+  }
   SEEDS.forEach(([id, name, icon, o]) => {
     if (!have.has(id)) {
-      S.modes.push({ id, name, icon, s: Object.assign(JSON.parse(JSON.stringify(DEF)), o), auto: null });
+      S.modes.splice(
+        SEEDS.findIndex((x) => x[0] === id),
+        0,
+        { id, name, icon, s: Object.assign(JSON.parse(JSON.stringify(DEF)), o), auto: null },
+      );
       have.add(id);
       ch = true;
     }
@@ -226,7 +309,7 @@ export function codeSheet() {
 export function importSheet() {
   importDataSheet();
 }
-export const ICONS8 = ["🌿", "🌙", "🌅", "🎯", "☀️", "🖤", "💎", "🔥", "🌸", "🌊"];
+export const ICONS8 = ["🌹", "🕯️", "🤍", "🌀", "🌿", "🌙", "🌅", "🪷", "📿", "🌑"];
 export function saveModeSheet() {
   let ico = "🌿";
   sheet("Ayarları mod olarak kaydet", (a) => {
@@ -385,6 +468,8 @@ export function modeTile(m) {
       s2.accent || { gece: "#d9b86f", huzur: "#2f6f55", nakis: "#e0bb6c", teknoloji: "#6ee7f0" }[s2.theme] || "#127a68";
     sub = THN[s2.theme];
   }
+  const hazir = SEEDS.find((x) => x[0] === m.id && x[1] === m.name);
+  if (hazir) sub = hazir[4];
   if (m.auto) sub += " · " + m.auto.from + "–" + m.auto.to;
   pv.style.background = bg;
   pv.append(mk("b", "", m.icon), dot);

@@ -4099,9 +4099,12 @@ h1.lg + .group {
 }
 .dpar,
 .dkart p,
+.dbakis p,
 .dsor {
-  line-height: 1.6;
-  margin: 0 0 14px;
+  font-size: var(--f17);
+  line-height: 1.7;
+  margin: 0 0 16px;
+  max-width: 40em;
 }
 .dkart p:last-child {
   margin: 6px 0 0;
@@ -4121,7 +4124,8 @@ h1.lg + .group {
 }
 .dornek,
 .dsor {
-  line-height: 1.6;
+  font-size: var(--f17);
+  line-height: 1.7;
   margin: 0 0 12px;
   padding-left: 14px;
   border-left: 3px solid var(--line);
@@ -4208,4 +4212,53 @@ h1.lg + .group {
   color: var(--ink);
   font-size: var(--f15);
   font-weight: 600;
+}
+/* Okunurluk: sakin başlıklar, açılır bölümler, tam görünen mod açıklamaları */
+h1.lg {
+  font-family: ui-serif, "New York", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.acilir {
+  border-bottom: 1px solid var(--line);
+}
+.acilir > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  font-size: var(--f17);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.acilir > summary::-webkit-details-marker {
+  display: none;
+}
+.acilir > summary::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border: solid var(--mute);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.acilir[open] > summary::after {
+  transform: rotate(-135deg);
+}
+.acilir > .group {
+  margin: 4px 0 16px;
+}
+.sg + .acilir {
+  margin: 0 0 18px;
+}
+.dbakis b {
+  display: block;
+  margin-bottom: 4px;
+}
+.mw .fcnt {
+  white-space: normal;
 }

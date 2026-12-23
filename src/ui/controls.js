@@ -129,10 +129,21 @@ export function slr2(label, obj, prop, min, max) {
   r.append(hd, i);
   return r;
 }
+/** Listeler sade dursun: satır başındaki simge gösterilmez */
+export const sade = (t) => t.replace(/^(?:\p{Extended_Pictographic}\uFE0F?\u200D?)+\s+/u, "");
+/** Dokununca açılan bölüm */
+export function acilir(baslik, icerik, acik, degisti) {
+  const d = mk("details", "acilir"),
+    s = mk("summary", "", baslik);
+  d.open = !!acik;
+  d.append(s, ...icerik);
+  if (degisti) d.addEventListener("toggle", () => degisti(d.open));
+  return d;
+}
 export function lnk(label, sub, fn) {
   const b = mk("button", "row"),
     m = mk("div", "rm");
-  m.append(mk("div", "", label));
+  m.append(mk("div", "", sade(label)));
   if (sub) m.append(mk("div", "rsub", sub));
   b.append(m);
   const r = mk("div", "rr");
