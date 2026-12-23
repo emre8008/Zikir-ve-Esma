@@ -4645,3 +4645,21 @@ h1.lg {
   max-height: 42vh;
   overflow: auto;
 }
+
+/* İlk açılışta dosyalar inerken görünür. Hızlı açılışta göz kırpmasın diye biraz bekler. */
+#yukle {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  animation: yukle 0.4s 0.25s forwards;
+}
+@keyframes yukle {
+  to {
+    opacity: 1;
+  }
+}
+body:has(#yukle) #tabbar {
+  visibility: hidden;
+}

@@ -33,3 +33,4 @@ initFreeCounter();
 initSettings();
 initReader();
 initPwa();
+document.getElementById("yukle")?.remove();

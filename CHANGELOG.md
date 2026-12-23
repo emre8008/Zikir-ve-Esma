@@ -1,4 +1,7 @@
 # Değişiklik Günlüğü
+## 5.0.0-b9 (yayınlanmadı)
+- İlk açılışta dosyalar inerken boş ekran yerine kalp görünür
+
 ## 5.0.0-b8 (yayınlanmadı)
 - Âyet tekrarı: 1-10 âyet, 3-40 kez, metni gizleyip ezberden okuma; kaldığın sayı saklanır
 - Sûrelere kendi ses dosyanı ya da kaydını ekleme, bölüm tekrarı; hazır kıraat yok (izinli kayıt bekleniyor)

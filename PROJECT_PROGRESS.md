@@ -1,6 +1,6 @@
 # İlerleme (son güncelleme: 2026-12-23)
 ## AŞAMA 3: ürün seviyesi (kullanıcı isteği, 2026-12-23)
-Durum (5.0.0-b8, 2026-12-23): 3.1-3.5, 3.7 ve âyet tekrarı bitti; hepsi yalnızca yerelde commit edildi. Kullanıcı "DEVAM" deyince sıradaki ilk bitmemiş adımdan sürdür. Push açık onay ister.
+Durum (5.0.0-b8, 2026-12-23): 3.1-3.5, 3.7 ve âyet tekrarı bitti; b5-b8 kullanıcı onayıyla `feature/kalp-5.0.0` dalına gönderildi. GitHub'da Chromium geçti, WebKit'te 1 test kaldı; test düzeltmesi ve b9 yerelde, push onayı bekliyor. `main` birleştirmesi testlerin geçmesine bağlı. Kullanıcı "DEVAM" deyince sıradaki ilk bitmemiş adımdan sürdür. Push açık onay ister.
 
 | Alan | Tamamlandı | Kısmen | Eksik | Desteklenmiyor |
 |---|---|---|---|---|
@@ -24,7 +24,7 @@ Sıra:
 - [ ] 3.6b Hazır kıraat: önce kayıt kaynağı ve okuyan kişi doğrulanmalı, kullanıcı kararı gerekir
 - [x] 3.7 Android simge kısayolları
 - [ ] 3.8 Push onayından sonra GitHub'da WebKit testleri, yayın, gerçek telefonda deneme
-- [ ] 3.9 İlk açılışı hafifletme: dua ve söz metinlerini ana dosyadan ayırma
+- [x] 3.9 İlk açılış (b9): dosyalar inerken kalp görünür (yavaş ağda ~1. sn; önceden ~1,9 sn boş ekran). Uygulamanın hazır olma süresi değişmedi (~2 sn). Dua ve söz metinleri (260 KB'ın ~113 KB'ı) ana sayfada hemen gerektiği için ayrılmadı
 - Beklemede: hesap ve eşitleme (kullanıcı: "Şimdilik dursun para harcamayalım"), widget (mağaza uygulaması gerekir)
 
 Ses kaynağı araştırması: QuranicAudio yalnızca kişisel kullanıma izin veriyor; alquran.cloud ses haklarının sahiplerinde olduğunu yazıyor. Aday: Wikimedia Commons'ta Aaqib Azeez'in "kendi eseri" dediği CC0 Bakara kaydı (arama özetinden; tüm sûreler ve hak sahipliği doğrulanmadı). Internet Archive'daki "kamu malı" etiketleri yükleyenin beyanı, tek başına yeterli değil.

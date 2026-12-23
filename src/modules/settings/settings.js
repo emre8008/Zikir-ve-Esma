@@ -1201,6 +1201,7 @@ export const SUBS = {
     "Sürüm geçmişi",
     (h) => {
       const L = [
+          ["5.0.0-b9", "İlk açılışta boş ekran yerine kalp"],
           ["5.0.0-b8", "Âyet tekrarı; sûrelere kendi ses dosyanı ekleme ve bölüm tekrarı"],
           ["5.0.0-b7", "Hızlı açılış, bitiş tarihli hatim planı, Ana Sayfa sırası, sesli zikir, pusula uyarısı"],
           ["5.0.0-b6", "Kitap gibi Kur’an, yeni menü, renkli okunuş, yeni temalar ve modlar, kendi ney kaydın"],

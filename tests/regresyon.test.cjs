@@ -665,6 +665,9 @@ T('sûreye kendi sesi: bölüm tekrarı işaretlenen yerde döner; sûreden çı
   await p.evaluate(()=>{sureAc(112)});await p.getByRole('button',{name:/Dinle/}).click();await bekle(p,()=>zikirSesiCaliyor());await p.evaluate(()=>sureAc(113));assert.equal(await p.evaluate(()=>zikirSesiCaliyor()),false)});
 
 T('âyet tekrarı ve sûre sesi dar ekran ve büyük yazıda taşmaz',async({sayfa})=>{const p=await sayfa();await p.goto('/');assert.deepEqual(await p.evaluate(async()=>{await kuranYukle();S.uiz=130;S.fsTr=3;S.fsMe=3;applyAll();const K=[],w=ms=>new Promise(r=>setTimeout(r,ms)),bak=(q,ad)=>{for(const e of document.querySelectorAll(q))if(e.scrollWidth>e.clientWidth+1)K.push(ad)};await ZSES.koy('q:2',{ad:'x',tur:'audio/wav',veri:new ArrayBuffer(9)});goTab('quran');sureAc(2);document.querySelector('.sesli').open=true;await w(400);bak('#catb,.sesli .gunsec button','ses');tekrarBaslat(2,282);await w(400);bak('#asheet,.tekm,#asheet .gunsec button','tekrar');return K}),[])},{ctx:{viewport:{width:320,height:568}}});
+
+T('ilk açılış: dosyalar inerken kalp görünür, uygulama hazır olunca kalkar',async({sayfa,st})=>{const p=await sayfa();const js=fs.readFileSync(path.join(ROOT,'index.html'),'utf8').match(/assets\/[^"]+\.js/)[0];await p.route('**/'+js,async r=>{await new Promise(x=>setTimeout(x,2500));await r.continue()});
+  await p.goto('/',{waitUntil:'commit'});await bekle(p,()=>{const e=document.querySelector('#yukle');return e&&+getComputedStyle(e).opacity===1&&e.querySelector('img').naturalWidth>0},2400);await p.locator('#today .evtar').waitFor();await bekle(p,()=>!document.querySelector('#yukle'))},{ctx:{serviceWorkers:'block'}});
 });
 
 T('gönül sözleri: arşiv kuralları, son 30 yinelenmez, günün sözü sabit',async({sayfa})=>{
