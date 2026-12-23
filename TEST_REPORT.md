@@ -13,6 +13,7 @@
 | 5.0.0-b8: âyet tekrarı, sûreye kendi sesi (Chromium, yerel) | 101/101; axe yeni ekranlar, 9 tema: 0 bulgu; b4'ten geçiş kayıpsız; WebKit ve gerçek telefon denenmedi |
 | 5.0.0-b8 GitHub (f7b1df9) | Chromium geçti; WebKit 92/93: o ortamda MediaRecorder görünmedi, kayıt düğmesi çıkmadı. Test, kaydedici yoksa benzetimle sınayacak biçimde düzeltildi; yerelde 102/102. Gerçek iPhone kaydı denenmedi |
 | 5.0.0-b9: ilk açılış ekranı (Chromium, yerel) | 103/103 |
+| 5.0.0-b9 GitHub ve canlı site | Chromium ve WebKit 103/103; canlı sitede menü, Kur'an, âyet tekrarı, kısayol, çevrimdışı açılış geçti, hata yok |
 | 5.0.0-b3 WebKit (GitHub) | 78/80: ney hazırlığı 5 sn sınırını aştı (sınır ilk çalış için 20 sn yapıldı); sayma testinde düğmeye basma 15 sn'de olmadı, b4'te değişiklik yapılmadan geçti; nedeni kesinleşmedi |
 | Tip ve eksik ad denetimi | temiz |
 | `axe-core` WCAG 2.2 A/AA, 24 yeni ya da değişen ekran, 3 tema | 0 bulgu (geçişli zemindeki yazıyı ölçemez; o yüzden görüntülere de bakıldı) |

@@ -1,6 +1,6 @@
 # İlerleme (son güncelleme: 2026-12-23)
 ## AŞAMA 3: ürün seviyesi (kullanıcı isteği, 2026-12-23)
-Durum (5.0.0-b8, 2026-12-23): 3.1-3.5, 3.7 ve âyet tekrarı bitti; b5-b8 kullanıcı onayıyla `feature/kalp-5.0.0` dalına gönderildi. GitHub'da Chromium geçti, WebKit'te 1 test kaldı; test düzeltmesi ve b9 yerelde, push onayı bekliyor. `main` birleştirmesi testlerin geçmesine bağlı. Kullanıcı "DEVAM" deyince sıradaki ilk bitmemiş adımdan sürdür. Push açık onay ister.
+Durum (5.0.0-b8, 2026-12-23): 3.1-3.5, 3.7 ve âyet tekrarı bitti; 5.0.0-b9 yayında (2026-12-23) ve canlı sitede denendi; GitHub'da Chromium ve WebKit 103/103. Kullanıcı "DEVAM" deyince sıradaki ilk bitmemiş adımdan sürdür. Testler geçerse push, `main` birleştirmesi ve yayın için sorulmaz (kullanıcı, 2026-12-23).
 
 | Alan | Tamamlandı | Kısmen | Eksik | Desteklenmiyor |
 |---|---|---|---|---|
@@ -23,7 +23,7 @@ Sıra:
 - [x] 3.6a Âyet tekrarı ve sûreye kendi ses dosyası
 - [ ] 3.6b Hazır kıraat: önce kayıt kaynağı ve okuyan kişi doğrulanmalı, kullanıcı kararı gerekir
 - [x] 3.7 Android simge kısayolları
-- [ ] 3.8 Push onayından sonra GitHub'da WebKit testleri, yayın, gerçek telefonda deneme
+- [ ] 3.8 GitHub'da WebKit testleri ve yayın bitti; gerçek telefonda deneme kaldı
 - [x] 3.9 İlk açılış (b9): dosyalar inerken kalp görünür (yavaş ağda ~1. sn; önceden ~1,9 sn boş ekran). Uygulamanın hazır olma süresi değişmedi (~2 sn). Dua ve söz metinleri (260 KB'ın ~113 KB'ı) ana sayfada hemen gerektiği için ayrılmadı
 - Beklemede: hesap ve eşitleme (kullanıcı: "Şimdilik dursun para harcamayalım"), widget (mağaza uygulaması gerekir)
 
@@ -49,13 +49,13 @@ Ses kaynağı araştırması: QuranicAudio yalnızca kişisel kullanıma izin ve
 | + | 5.0.0-b6: kitap gibi Kur'an, yeni menü, renkli okunuş, temalar, modlar, kendi ney kaydı, 170 söz | bitti, yayında değil |
 | 14 | Yayın | 5.0.0-b4 yayında; kullanıcı telefonda kayıtlarının durduğunu bildirdi |
 
-Yayında olan: 5.0.0-b4 (2026-12-23, kullanıcı onayıyla).
+Yayında olan: 5.0.0-b9 (2026-12-23).
 ## Kaldığımız yer
-b3 ve b4 (Gönül Sözleri) 2026-12-23'te kullanıcı onayıyla `main`e birleştirildi. b4 yayında ve canlı sitede denendi. b5 ve b6 yalnızca yerelde commit edildi; push kullanıcı onayı bekler. Sıradaki: push ve birleştirme onayı, GitHub testleri, yayın, kullanıcının telefonda denemesi (özellikle kendi ney dosyasını seçme) ve bulunan sorunların düzeltilmesi; sonra 5.0.0 son sürümü (yine onayla).
+b9 yayında. Kalan: gerçek telefonda deneme (ses kaydı, kilitli ekranda ses, pusula), izinli kıraat ve Arapça metin. Ayrıntı: dosyanın başındaki Aşama 3.
 ## "DEVAM ET" yazılınca
 Bu dosyayı oku → `git status` ve dalı denetle → PROJECT_TODO.md > KALP → işi sürdür.
 ## Değişmeyen kurallar
-`main`e birleştirme, yayın, veri silme ve ücretli hizmet ayrı onay ister. Kaynağı doğrulanmayan söz, âyet, hadis eklenmez.
+Veri silme ve ücretli hizmet ayrı onay ister. Testleri geçen sürüm sorulmadan yayınlanır. Kaynağı doğrulanmayan söz, âyet, hadis eklenmez.
 
 ---
 # 4.x kaydı

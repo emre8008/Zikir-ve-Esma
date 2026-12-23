@@ -46,3 +46,4 @@
 - 2026-12-23 Teknik: service worker artık önce önbellekten açar. Kurulumda dosyalar sunucuya sorularak alınır ve sayfanın sürümle uyuştuğu denetlenir; uyuşmazsa eski sürüm sürer.
 - 2026-12-23 Teknik: zikir sesleri `kalp_ses` veritabanında durur, yedeğe girmez. Dinlemek zikir sayısını artırmaz. Mikrofon yalnızca kayıt düğmesiyle açılır, kayıt bitince bırakılır.
 - 2026-12-23 Teknik: hatim planı (`S.kPlan`) varken günlük pay kalan âyetlerden hesaplanır; gün geçerse yargısız bir cümleyle yeni gün önerilir.
+- 2026-12-23 Kullanıcı: "Yayınladım testler başarıyla bana sorma kendin yayınlayabilirsin". Testleri geçen sürümler için push, birleştirme ve yayın onayı artık sorulmaz; veri silme ve ücretli hizmet onayı sürer.
