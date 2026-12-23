@@ -1,5 +1,5 @@
 # Değişiklik Günlüğü
-## 5.0.0-b2 (yayınlanmadı)
+## 5.0.0-b2 (yayınlandı: 2026-12-23)
 - Simge: gonca gül biçiminde, ince çizgili kırmızı kalp ve altın dal; koyu temalarda açık tonlar
 - Arka planda hafif ney sesi (uygulamada üretilir, kayıt değildir); Ana Sayfa’dan ve ayarlardan kapanır, Kur’an okurken ve uygulama arka plandayken susar
 

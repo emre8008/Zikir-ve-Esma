@@ -2,7 +2,7 @@
 ## KALP 5.0.0
 - [x] Kimlik, menü, ana sayfa, Kendini Tanı, Düşün, günlük, değerlendirmeler, seanslar, yedek, testler, belgeler
 - [ ] Gerçek telefonda deneme: kurulum, simge, yazma, yedek, takvim hatırlatması
-- [ ] Kullanıcı onayıyla `main`e birleştirme ve yayın
+- [x] Kullanıcı onayıyla `main`e birleştirme ve yayın (5.0.0-b2)
 - [ ] Doğrulanabilen yeni sözler (Hacı Bektaş ve Mevlânâ'ya atfedilen iki söz kaynağı bulunamadığı için eklenmedi)
 - [ ] Günlük için isteğe bağlı kilit (tarayıcıda gerçek koruma şifreleme ister; şifre unutulursa yazılar açılamaz, önce kullanıcı kararı)
 ## Aşama 2 (onaylandı)

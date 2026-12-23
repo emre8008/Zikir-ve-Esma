@@ -13,11 +13,11 @@
 | 11 | Veri güvenliği ve PWA | bitti |
 | 12 | Testler | bilgisayarda bitti; gerçek telefonda yapılmadı |
 | 13 | Belgeler | bitti |
-| 14 | Yayın hazırlığı | `main`e birleştirme ve yayın için kullanıcı onayı bekleniyor |
+| 14 | Yayın | 5.0.0-b2 yayında; gerçek telefon denemesi bekleniyor |
 
-5.0.0-b1 `main`e birleştirildi (2026-12-22, kullanıcı onayı). 5.0.0-b2 (gül kalp simgesi, ney sesi) bu dalda; birleştirme onayı bekliyor.
+Yayında olan: 5.0.0-b2 (2026-12-23, kullanıcı onayıyla).
 ## Kaldığımız yer
-Kod ve belgeler tamam. Sıradaki: kullanıcının telefonda denemesi, bulunan sorunların düzeltilmesi, onayla `main`e birleştirme, sonra Actions > Yayınla.
+Kod ve belgeler tamam. Sıradaki: kullanıcının telefonda denemesi ve bulunan sorunların düzeltilmesi; sonra 5.0.0 son sürümü (yine onayla).
 ## "DEVAM ET" yazılınca
 Bu dosyayı oku → `git status` ve dalı denetle → PROJECT_TODO.md > KALP → işi sürdür.
 ## Değişmeyen kurallar
