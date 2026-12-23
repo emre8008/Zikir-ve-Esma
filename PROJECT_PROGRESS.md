@@ -19,7 +19,7 @@
 
 Yayında olan: 5.0.0-b2 (2026-12-23, kullanıcı onayıyla).
 ## Kaldığımız yer
-b3 dalda; b4 (Gönül Sözleri) yerel commit, GitHub'a push kullanıcı onayı bekler. Sıradaki: b4 push, onayla `main` ve yayın, kullanıcının telefonda denemesi ve bulunan sorunların düzeltilmesi; sonra 5.0.0 son sürümü (yine onayla).
+b3 ve b4 (Gönül Sözleri) 2026-12-23'te kullanıcı onayıyla `main`e birleştirildi. Sıradaki: kullanıcının Yayınla akışını başlatması, kullanıcının telefonda denemesi ve bulunan sorunların düzeltilmesi; sonra 5.0.0 son sürümü (yine onayla).
 ## "DEVAM ET" yazılınca
 Bu dosyayı oku → `git status` ve dalı denetle → PROJECT_TODO.md > KALP → işi sürdür.
 ## Değişmeyen kurallar
