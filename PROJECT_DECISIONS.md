@@ -31,3 +31,4 @@
 - 2026-12-22 Teknik: yazı içermeyen eski yedek "Yerine koy" ile yüklenince günlük silinmez.
 - 2026-12-22 Teknik: zikir seansı yeni bir kayıt türü değil, mevcut klasörlerin sıralı kullanımıdır; eski klasörler olduğu gibi seans olur.
 - 2026-12-22 Teknik: günün sorusu tarihten hesaplanır; 104 gün boyunca yinelenmez, internet gerekmez.
+- 2026-12-22 Kullanıcı: kalp simgesi kırmızı, ince, naif, tasavvufî ve yaratıcı olsun; arka planda hafif ney çalsın. Uygulama: gonca gül biçiminde ince kırmızı kalp, altın dal. İzinli kayıt olmadığı için ney sesi üretilir (`src/services/ney.ts`, uşşak dizisi). Uygulamanın kalan renkleri zümrüt ve altın kalır.

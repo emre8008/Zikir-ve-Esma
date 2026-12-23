@@ -15,7 +15,7 @@
 | 13 | Belgeler | bitti |
 | 14 | Yayın hazırlığı | `main`e birleştirme ve yayın için kullanıcı onayı bekleniyor |
 
-Yayında olan: 4.1.0-b6. Bu dal, yayınlanmamış 4.1.0-b7 ve b8'i de içerir.
+5.0.0-b1 `main`e birleştirildi (2026-12-22, kullanıcı onayı). 5.0.0-b2 (gül kalp simgesi, ney sesi) bu dalda; birleştirme onayı bekliyor.
 ## Kaldığımız yer
 Kod ve belgeler tamam. Sıradaki: kullanıcının telefonda denemesi, bulunan sorunların düzeltilmesi, onayla `main`e birleştirme, sonra Actions > Yayınla.
 ## "DEVAM ET" yazılınca

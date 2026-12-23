@@ -3,7 +3,8 @@
 
 | Denetim | Sonuç |
 |---|---|
-| Tarayıcı testleri (Chromium, yerel) | 77/77 |
+| Tarayıcı testleri (Chromium, yerel; WebKit, GitHub) | 77/77 |
+| 5.0.0-b2: ney ve yeni simge (Chromium, yerel) | 79/79; neyin kulağa nasıl geldiği dinlenerek denenmedi |
 | Tip ve eksik ad denetimi | temiz |
 | `axe-core` WCAG 2.2 A/AA, 24 yeni ya da değişen ekran, 3 tema | 0 bulgu (geçişli zemindeki yazıyı ölçemez; o yüzden görüntülere de bakıldı) |
 | 4.1.0-b6'dan (yayındaki) ve 4.0.0-a2'den geçiş | sayı, favori, not, klasör, yer, tema aynı |

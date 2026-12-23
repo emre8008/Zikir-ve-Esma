@@ -141,6 +141,7 @@ export function applyTheme() {
       (DARKT.includes(S.theme) && S.theme !== "emerald") ||
       (S.theme === "auto" && matchMedia("(prefers-color-scheme: dark)").matches),
     m = document.querySelector('meta[name="theme-color"]');
+  r.toggleAttribute("data-koyu", dark || S.theme === "emerald");
   if (m) m.content = mc || TCOL[S.theme] || (dark ? "#000000" : "#f2f2f7");
   if (S.hc) {
     st.setProperty("--ca", S.theme === "emerald" ? ".34" : ".96");
