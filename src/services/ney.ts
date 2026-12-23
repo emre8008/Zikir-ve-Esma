@@ -1,6 +1,7 @@
 import { S } from "../core/state.js";
 import { CATV, TAB } from "../ui/dom.js";
 import { ac } from "../ui/feedback.js";
+import { kaydediyor, sesDurumu, zikirSesiCaliyor } from "./zikir-sesi.ts";
 import { neyDosyaOku } from "./ney-kendi.ts";
 
 /* Arka planda hafif ney. Gerçek icra: "Segah-Ney.wav", Freesound 115614, xserra, CC BY 4.0 (public/lisanslar.txt).
@@ -52,7 +53,13 @@ export const neyCaliyor = (): boolean => !!calan;
 const seviye = (): number => (S.neyV / 100) ** 1.4 * 0.9;
 /** Kur'an okunurken susar; uygulama arka plandayken de çalmaz */
 const uygun = (): boolean =>
-  S.ney && dokunuldu && !document.hidden && TAB !== "quran" && !/^(q:|sifa$)/.test(String(CATV));
+  S.ney &&
+  !zikirSesiCaliyor() &&
+  !kaydediyor() &&
+  dokunuldu &&
+  !document.hidden &&
+  TAB !== "quran" &&
+  !/^(q:|sifa$)/.test(String(CATV));
 
 /** Kişinin seçtiği kayıt. Uzun dosyalar belleğe açılmaz, akarak çalınır. */
 async function kendiKaydi(a: AudioContext): Promise<{ e: HTMLAudioElement; k: AudioNode } | null> {
@@ -153,5 +160,6 @@ export function initNey(): void {
     void neyGuncelle();
   };
   for (const o of ["click", "keydown"]) document.addEventListener(o, ilk, { once: true, capture: true });
+  sesDurumu(() => void neyGuncelle());
   document.addEventListener("visibilitychange", () => void neyGuncelle());
 }

@@ -1,4 +1,5 @@
 import { seansYeri } from "./session.ts";
+import { sesliBirak, sesliBolum } from "./audio.ts";
 import { kaynakKutusu } from "../library/source.ts";
 import { anlik, geriKoy } from "../../core/history.ts";
 import { CATS, NOTE } from "../../content/library.js";
@@ -33,6 +34,7 @@ export function openItem(id, ctx, rt) {
 }
 export function closeReader() {
   $("p-read").classList.remove("on");
+  sesliBirak();
   clearTimeout(ALT);
   setLock(false);
   closeSheet();
@@ -94,6 +96,8 @@ export function renderReader(reset) {
       p.append(m);
     }
   } else ex.forEach((e) => p.append(e));
+  sesliBirak(x.id);
+  p.append(sesliBolum(x.id, first(x.t)));
   const kay = kaynakKutusu(x.id);
   if (kay) p.append(kay);
   const b = $("rbody");
@@ -491,7 +495,8 @@ export function initReader() {
     });
   /* Focus */
   $("fring").innerHTML =
-    RING + '<div class="rnum" style="position:relative"><b></b> <span class="of"></span> <span class="rem"></span></div>';
+    RING +
+    '<div class="rnum" style="position:relative"><b></b> <span class="of"></span> <span class="rem"></span></div>';
   applySym();
   $("rfocus").onclick = () => {
     setFocusText();

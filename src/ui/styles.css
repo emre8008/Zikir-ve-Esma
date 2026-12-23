@@ -4577,3 +4577,66 @@ h1.lg {
 #think > .seg {
   margin: 4px 0 16px;
 }
+
+/* ===== Sesli zikir, Kur'an görünüm seçimi, hatim günü ===== */
+.sesr {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 8px 0 12px;
+}
+.sesr input[type="range"] {
+  flex: 1 1 90px;
+  min-width: 0;
+}
+.sesli .group {
+  margin-top: 12px;
+}
+.sesk {
+  margin: 10px 0;
+  font-weight: 600;
+}
+.kgor {
+  margin: 0 0 14px;
+}
+.tarihs {
+  flex-wrap: wrap;
+}
+.tarihs input {
+  width: auto;
+  margin: 0;
+}
+#kgec {
+  position: absolute;
+  right: 10px;
+  width: var(--tap);
+  min-width: 0;
+  padding: 0;
+  justify-content: center;
+}
+#p-cat .nav:has(#kgec:not([hidden])) #cnt2 {
+  left: 60%;
+  max-width: 36%;
+}
+.sesli .group {
+  background: none;
+}
+.sesli .gunsec button:not(.on) {
+  color: var(--ink);
+}
+[data-theme="emerald"] .sesli .btn,
+[data-theme="emerald"] .sesli .gunsec button.on {
+  color: #fff;
+}
+.gunsec + .group {
+  margin-top: 10px;
+}
+.tarihs input {
+  font: inherit;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--fill);
+  color: inherit;
+}

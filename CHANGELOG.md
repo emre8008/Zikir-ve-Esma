@@ -1,4 +1,11 @@
 # Değişiklik Günlüğü
+## 5.0.0-b7 (yayınlanmadı)
+- Hızlı açılış: uygulama önce telefondaki kopyadan açılır, yeni sürüm arkada iner ve "Yenile" ile gelir; yarım kalmış yayın kurulmaz
+- Kur'an: bitiş tarihli hatim planı ve günlük pay; okunuş/anlam düğmesi sayfada ve üst çubukta, geçişte âyet yerinde kalır; açılış sayfası olarak Kur'an seçilebilir
+- Ana Sayfa bölümlerinin sırası değiştirilebilir
+- Pusula: iPhone'un bildirdiği sapma yüksekse uyarı ve ayar yönergesi; ayarsız pusulayla yön gösterilmez
+- Sesli zikir: kendi sesini kaydetme ya da dosya seçme, 1, 3, 7, 33 kez ya da sürekli çalma; yalnızca telefonda durur, sayıyı artırmaz
+- Android'de simgeye basılı tutunca Kur'an, Zikir, Serbest sayaç, Namaz vakitleri
 ## 5.0.0-b6 (yayınlanmadı)
 - Kur'an kitap gibi: tek sayfa, küçük âyet numaraları metnin içinde; yalnız okunuş ya da yalnız anlam seçilince metin kesintisiz akar; başlıkta "sûre · âyet / toplam"
 - Okunuş ve anlam her temada ayrı renkte; okunuş artık düz yazı (italik ayarlardan açılabilir)

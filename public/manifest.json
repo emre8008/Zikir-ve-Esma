@@ -28,5 +28,51 @@
       "purpose": "maskable"
     }
   ],
-  "description": "Kendini tanıma, düşünme ve zikir uygulaması"
+  "description": "Kendini tanıma, düşünme ve zikir uygulaması",
+  "shortcuts": [
+    {
+      "name": "Kur’an oku",
+      "url": "./?ac=quran",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Zikir",
+      "url": "./?ac=lib",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Serbest sayaç",
+      "url": "./?ac=count",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Namaz vakitleri",
+      "url": "./?ac=prayer",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
 }

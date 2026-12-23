@@ -22,7 +22,7 @@ export const HAZIR: [string, string, string, number][] = [
   ["hafta", "Haftalık değerlendirme", "Kalp › Kendim", 7],
   ["ayet", "Günün âyeti", "Kalp › Ana Sayfa", 0],
   ["dua", "Dua vakti", "Kalp › Zikir", 0],
-  ["kuran", "Kur’an okuma", "Kalp › Zikir › Kur’an", 0],
+  ["kuran", "Kur’an okuma", "Kalp › Kur’an", 0],
   ["hedef", "Günlük ibadet hedefi", "Kalp › Ana Sayfa", 0],
   ["cuma", "Hayırlı cumalar", "Kalp › Ana Sayfa", 5],
 ];

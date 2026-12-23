@@ -1,6 +1,7 @@
 # İlerleme (son güncelleme: 2026-12-23)
 ## AŞAMA 3: ürün seviyesi (kullanıcı isteği, 2026-12-23)
-Durum: analiz bitti, özellik kodu yazılmadı. Kullanıcı "DEVAM" deyince aşağıdaki sıranın ilk bitmemiş adımından sürdür. Push açık onay ister.
+Durum (5.0.0-b7): 3.1-3.5 ve 3.7 bitti, yalnızca yerelde commit edildi. Kalan 3.6 (sesli Kur'an) kullanıcı kararı ve doğrulanmış kayıt bekliyor. Push açık onay ister. Aşağıdaki tablo ve ölçümler analiz anına (b6) aittir.
+b7 ölçümleri: 98/98 test; axe 9 ekran, 9 tema 0 bulgu; ikinci açılış sunucu 4 sn gecikse de 0,1-0,2 sn; yayındaki b4'ten geçiş kayıpsız. WebKit ve gerçek telefon denenmedi.
 
 | Alan | Tamamlandı | Kısmen | Eksik | Desteklenmiyor |
 |---|---|---|---|---|
@@ -17,13 +18,13 @@ Bulgu: `sw.js` önce ağı beklediği için ikinci açılış sunucu gecikmesi k
 Bulgu: açılış sayfası seçeneklerinde Kur'an yok; `reminder-ics.ts` içindeki "Kalp › Zikir › Kur'an" notu yeni menüye uymuyor.
 
 Sıra:
-- [ ] 3.1 Açılış: önce telefondaki kopya, güncelleme arkada
-- [ ] 3.2 Kur'an: hatim bitiş tarihi ve günlük pay; okunuş/anlam düğmesi sayfanın üstünde; açılış sayfasında Kur'an
-- [ ] 3.3 Ana Sayfa sıralaması
-- [ ] 3.4 Pusula: doğruluk uyarısı ve kalibrasyon yönergesi
-- [ ] 3.5 Sesli zikir: kişinin kendi ses kaydı ya da dosyası, tekrar sayısı, denetimler (cihazda kalır)
+- [x] 3.1 Açılış: önce telefondaki kopya, güncelleme arkada
+- [x] 3.2 Kur'an: hatim bitiş tarihi ve günlük pay; okunuş/anlam düğmesi sayfanın üstünde; açılış sayfasında Kur'an
+- [x] 3.3 Ana Sayfa sıralaması
+- [x] 3.4 Pusula: doğruluk uyarısı ve kalibrasyon yönergesi
+- [x] 3.5 Sesli zikir: kişinin kendi ses kaydı ya da dosyası, tekrar sayısı, denetimler (cihazda kalır)
 - [ ] 3.6 Sesli Kur'an ve âyet tekrarı: önce kayıt kaynağı ve okuyan kişi doğrulanmalı, kullanıcı kararı gerekir
-- [ ] 3.7 Android simge kısayolları
+- [x] 3.7 Android simge kısayolları
 - Beklemede: hesap ve eşitleme (kullanıcı: "Şimdilik dursun para harcamayalım"), widget (mağaza uygulaması gerekir)
 
 Ses kaynağı araştırması: QuranicAudio yalnızca kişisel kullanıma izin veriyor; alquran.cloud ses haklarının sahiplerinde olduğunu yazıyor. Aday: Wikimedia Commons'ta Aaqib Azeez'in "kendi eseri" dediği CC0 Bakara kaydı (arama özetinden; tüm sûreler ve hak sahipliği doğrulanmadı). Internet Archive'daki "kamu malı" etiketleri yükleyenin beyanı, tek başına yeterli değil.

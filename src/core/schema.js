@@ -3,6 +3,7 @@ import { arsivSil, birlestir, temizKayitlar } from "./history.ts";
 import { isaretBirlestir, temizIsaret } from "./worship.ts";
 import { I } from "../content/library.js";
 import { DEF_S, KBAK, KEY, KMIR, KPREV, RECOVERED, S, _pt, assignNOSAVE, assignRECOVERED, day } from "./state.js";
+import { ZSES } from "../services/zikir-sesi.ts";
 import { CLOUD, cloudT } from "../services/cloud.js";
 import { ENDS, MILES, TICKS, toast } from "../ui/feedback.js";
 import { PALS, applyGlass, applyTheme, wake } from "../ui/theme.js";
@@ -210,6 +211,14 @@ export function sanitize(o) {
           isObj(v) && ID_RE.test(v.f || "") && ID_RE.test(v.i || "") && DATE_RE.test(v.g || "")
             ? { f: v.f, i: v.i, g: v.g }
             : null;
+        break;
+      case "kPlan":
+        out[k] = typeof v === "string" && DATE_RE.test(v) && Number.isFinite(Date.parse(v)) ? v : "";
+        break;
+      case "evSira":
+        out[k] = [...new Set(Array.isArray(v) ? v : [])]
+          .filter((x) => typeof x === "string" && /^[a-z]{1,10}$/.test(x))
+          .slice(0, 30);
         break;
       case "hizS":
         out[k] = [...new Set(Array.isArray(v) ? v : [])]
@@ -544,7 +553,10 @@ export async function wipeAll() {
   } catch (e) {}
   try {
     // Veritabanı yanıt vermezse yenileme takılı kalmasın
-    await Promise.race([Promise.allSettled([arsivSil(), neyDosyaSil()]), new Promise((r) => setTimeout(r, 3000))]);
+    await Promise.race([
+      Promise.allSettled([arsivSil(), neyDosyaSil(), ZSES.hepsiniSil()]),
+      new Promise((r) => setTimeout(r, 3000)),
+    ]);
   } catch (e) {}
   location.reload();
 }

@@ -19,6 +19,16 @@ export function pwaSetup() {
       if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         const had = !!navigator.serviceWorker.controller;
         addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+        // Uygulama günlerce kapanmadan durabilir: geri dönünce en çok saatte bir yeni sürüme bakılır
+        let son = Date.now();
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden || Date.now() - son < 3600e3) return;
+          son = Date.now();
+          navigator.serviceWorker
+            .getRegistration()
+            .then((r) => r && r.update())
+            .catch(() => {});
+        });
         navigator.serviceWorker.addEventListener("controllerchange", () => {
           if (had) setTimeout(() => toastUndo("Yeni sürüm hazır.", () => location.reload(), "Yenile"), 400);
         });
@@ -41,6 +51,13 @@ export function pwaSetup() {
   } catch (e) {}
 }
 
+/** Simgeye basılı tutunca çıkan kısayollar (manifest.json > shortcuts) */
+function kisayol() {
+  const k = new URLSearchParams(location.search).get("ac");
+  if (k === null) return "";
+  history.replaceState(history.state, "", location.pathname);
+  return ["quran", "lib", "count", "prayer"].includes(k) ? k : "";
+}
 export function initPwa() {
   pwaSetup();
   document.addEventListener(
@@ -91,5 +108,7 @@ export function initPwa() {
     autoModeTick();
   }, 60000);
   cloudInit();
+  const kisa = kisayol();
+  if (kisa) return goTab(kisa);
   goTab(isPage(S.start) ? S.start : S.start === "last" && S.lastTab && S.lastTab !== "set" ? S.lastTab : "today");
 }

@@ -20,7 +20,9 @@ const SAYFA: Record<string, ((h: HTMLElement) => void) | undefined> = {
 /** Açılışta gidilecek âyet; çizildikten sonra temizlenir */
 let hedef = 0,
   acik = 0,
-  kaydirma = 0;
+  kaydirma = 0,
+  /** git() sonrası kaydırma konumu: kişi kaydırmadıkça yer, gidilen âyettir */
+  gidilen = -1;
 
 export function sureAc(s: number, a = 0): void {
   hedef = a || 1;
@@ -59,6 +61,7 @@ const git = (a: number): void => {
   const h = $("catb") as HTMLElement,
     e = a > 1 ? h.querySelector<HTMLElement>(`[data-a="${a}"]`) : null;
   h.scrollTop = e ? e.offsetTop - 70 : 0;
+  gidilen = e ? h.scrollTop : -1;
 };
 
 /** Anlam: yazarın açıklamaları soluk, notu ayrı paragraf */
@@ -72,6 +75,23 @@ export function anlam(t: string): HTMLElement {
   });
   return d;
 }
+/** Metin seçimi değişince ekrandaki âyet yerinde kalır */
+function gorunumDegisti(): void {
+  hedef = acik && S.kSon?.s === acik ? S.kSon.a : 1;
+  acik = 0;
+  renderCat();
+}
+const GOR: [string, string][] = [
+  ["ikisi", "İkisi"],
+  ["okunus", "Okunuş"],
+  ["anlam", "Anlam"],
+];
+/** Okunuş ve anlam arasında geçiş */
+const gorunum = (sonra: () => void): HTMLElement => {
+  const g = segc(GOR, "kGor", sonra);
+  g.classList.add("kgor");
+  return g;
+};
 function sureCiz(h: HTMLElement, no: number): void {
   const s = sure(no),
     ust = mk("div", "kust"),
@@ -80,6 +100,7 @@ function sureCiz(h: HTMLElement, no: number): void {
   ay.onclick = ayarSheet;
   ust.append(mk("h1", "lg", s.ad + " Sûresi"), ay);
   h.append(ust, mk("p", "cap", `${no}. sûre · nüzûl sırası ${s.nuzul} · ${s.ayet.length} âyet`));
+  h.append(gorunum(gorunumDegisti));
   const kitap = mk("div", "kitap" + (S.kGor === "ikisi" ? "" : " akis"));
   s.bas.forEach((x, i) => kitap.append(mk("p", i ? "kan kbas2" : "kbas", x)));
   s.ayet.forEach((v, i) => {
@@ -173,18 +194,7 @@ export function kopyala(t: string, oldu = "Âyet kopyalandı"): void {
 }
 function ayarSheet(): void {
   sheet("Okuma ayarları", (p: HTMLElement) => {
-    const g = segc(
-      [
-        ["ikisi", "İkisi"],
-        ["okunus", "Okunuş"],
-        ["anlam", "Anlam"],
-      ],
-      "kGor",
-      renderCat,
-    );
     p.append(
-      secT("Görünen metin"),
-      g,
       secT("Yazı boyutu"),
       grp(
         slr("Okunuş", "fsTr", 0, 3, applyTheme, (v: number) => BOY[v]),
@@ -202,7 +212,11 @@ function ayarSheet(): void {
 /** Gece görünümü yalnızca sûre okuma ekranında geçerlidir */
 export function geceUygula(): void {
   const c = String(CATV || "");
-  ($("p-cat") as HTMLElement).classList.toggle("gece", !!S.kGece && /^q:\d/.test(c));
+  const sureMi = /^q:\d/.test(c),
+    b = $("kgec") as HTMLButtonElement;
+  ($("p-cat") as HTMLElement).classList.toggle("gece", !!S.kGece && sureMi);
+  b.hidden = !sureMi;
+  b.setAttribute("aria-label", "Görünen metni değiştir: " + GOR.find((x) => x[0] === S.kGor)?.[1]);
 }
 /** Ekranın üstündeki âyeti "kaldığın yer" olarak saklar */
 function yeriKaydet(): void {
@@ -211,7 +225,10 @@ function yeriKaydet(): void {
   if (!acik || no !== acik || !h.isConnected) return;
   const ust = h.scrollTop + 80,
     L = [...h.querySelectorAll<HTMLElement>(".ayet")],
-    e = L.find((x) => x.offsetTop + x.offsetHeight > ust) || L.at(-1);
+    e =
+      (Math.abs(h.scrollTop - gidilen) < 2 && L[hedef - 1]) ||
+      L.find((x) => x.offsetTop + x.offsetHeight > ust) ||
+      L.at(-1);
   if (!e) return;
   const a = +(e.dataset.a || 1);
   ($("cnt2") as HTMLElement).textContent = `${sure(no).ad} · ${a} / ${L.length}`;
@@ -220,6 +237,14 @@ function yeriKaydet(): void {
   save();
 }
 export function initKuran(): void {
+  ($("kgec") as HTMLElement).onclick = () => {
+    yeriKaydet();
+    const y = GOR[(GOR.findIndex((x) => x[0] === S.kGor) + 1) % GOR.length];
+    S.kGor = y[0];
+    save();
+    gorunumDegisti();
+    toast(y[0] === "ikisi" ? "Okunuş ve anlam" : "Yalnız " + y[1].toLocaleLowerCase("tr"));
+  };
   ($("catb") as HTMLElement).addEventListener(
     "scroll",
     () => {

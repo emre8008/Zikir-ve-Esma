@@ -137,6 +137,8 @@ export let S = {
   evHadis: true,
   evAyet: true,
   evHiz: true,
+  /** Ana Sayfa bölümlerinin sırası; boşsa ilk sıra */
+  evSira: [],
   evSoz: true,
   evSoru: true,
   evDus: true,
@@ -170,6 +172,8 @@ export let S = {
   /** @type {Record<string, number>} */
   kGun: {},
   kHed: 0,
+  /** hatmi bitirmek istenen gün; boşsa plan yok */
+  kPlan: "",
   /** Okuma defteri: "2:255" → not. Hesap eşitlemesine gönderilmez.
    * @type {Record<string, { t: string, ts: number }>} */
   kNot: {},

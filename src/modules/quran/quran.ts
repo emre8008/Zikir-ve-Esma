@@ -6,11 +6,23 @@ import { toastUndo } from "../../ui/feedback.js";
 import { nz, openCat } from "../library/library.js";
 import { ADRES, duzAnlam, ESER, kuranYukle, SURELER, sure, TOPLAM } from "./text.ts";
 import type { Sure } from "./text.ts";
-import { bitenSure, bugunAyet, hatimToplam, okunan, yeniHatim, yuzde } from "./progress.ts";
+import {
+  bitenSure,
+  bugunAyet,
+  gunlukPay,
+  hatimToplam,
+  okunan,
+  planGun,
+  planTarihi,
+  yeniHatim,
+  yuzde,
+} from "./progress.ts";
 import { sureAc } from "./reader.ts";
 
 const say = (n: number): string => n.toLocaleString(NL());
 let ara = "";
+const tarih = (g: string): string =>
+  new Date(g + "T00:00:00").toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
 
 /** Metin hazırsa çizer; değilse yükler. Yükleme hatasını gizlemez. */
 export function metinle(h: HTMLElement, ciz: () => void): void {
@@ -153,8 +165,9 @@ function liste(h: HTMLElement): void {
       lnk(
         "Hatim · %" + yuzde(),
         `${say(hatimToplam())} / ${say(TOPLAM)} âyet · bugün ${say(bugunAyet())}` +
-          (S.kHed ? ` / ${say(S.kHed)}` : "") +
-          " âyet",
+          (gunlukPay() ? ` / ${say(gunlukPay())}` : "") +
+          " âyet" +
+          (planGun() ? ` · bitiş ${tarih(S.kPlan)}` : ""),
         hatimSheet,
       ),
       lnk("Favori âyetler", fav ? fav + " âyet" : "Henüz yok", () => openCat("q:fav")),
@@ -207,7 +220,10 @@ export function hatimSheet(): void {
         `${say(hatimToplam())} / ${say(TOPLAM)} âyet` + (S.kBit.length ? ` · önceki hatimler: ${S.kBit.length}` : ""),
       ),
     );
-    a.append(bilgi, mk("div", "sec", "Günlük okuma hedefi"));
+    a.append(bilgi);
+    if (!bitti) planBolumu(a);
+    if (S.kPlan && !bitti) return hatimSonu(a, bitti);
+    a.append(mk("div", "sec", "Günlük okuma hedefi"));
     const g = mk("div", "gunsec khed");
     [0, 5, 10, 20, 50, 100].forEach((n) => {
       const b = mk("button", S.kHed === n ? "on" : "", n ? String(n) : "Yok");
@@ -221,34 +237,83 @@ export function hatimSheet(): void {
       };
       g.append(b);
     });
+    a.append(g);
+    hatimSonu(a, bitti);
+  });
+}
+/** Hatmi bir güne yetiştirme planı: günlük pay her gün kalan âyetlere göre yeniden hesaplanır */
+function planBolumu(a: HTMLElement): void {
+  const g = mk("div", "gunsec khed"),
+    t = mk("input") as HTMLInputElement,
+    n = planGun(),
+    sec = (v: string): void => {
+      S.kPlan = v;
+      save();
+      renderQuran();
+      hatimSheet();
+    };
+  (
+    [
+      [0, "Yok"],
+      [30, "30 gün"],
+      [60, "60 gün"],
+      [90, "90 gün"],
+    ] as [number, string][]
+  ).forEach(([s, ad]) => {
+    const on = s ? S.kPlan === planTarihi(s) : !S.kPlan,
+      b = mk("button", on ? "on" : "", ad);
+    b.setAttribute("aria-pressed", String(on));
+    b.setAttribute("aria-label", s ? s + " gün içinde hatim" : "Hatim planı yok");
+    b.onclick = () => sec(s ? planTarihi(s) : "");
+    g.append(b);
+  });
+  t.type = "date";
+  t.min = planTarihi(1);
+  t.max = planTarihi(3650);
+  t.value = S.kPlan;
+  t.setAttribute("aria-label", "Bitirmek istediğin gün");
+  t.onchange = () => {
+    if (t.value && t.value >= t.min && t.value <= t.max) sec(t.value);
+  };
+  const r = mk("label", "row tarihs");
+  r.append(mk("span", "rm", "Bitirmek istediğin gün"), t);
+  a.append(mk("div", "sec", "Hatim planı"), g, grp(r));
+  if (n)
     a.append(
-      g,
       foot(
-        `Bugün ${say(bugunAyet())} âyet. İlerleme, okurken bir âyete dokunup “Buraya kadar okudum” dediğinde ya da ` +
-          "sûre sonunda işaretlediğinde artar; bu hatimde önceden işaretlenen âyetler yeniden sayılmaz.",
+        `${tarih(S.kPlan)} gününe ${n} gün var. Bugünün payı ${say(gunlukPay())} âyet, okuduğun ${say(bugunAyet())}. ` +
+          "Pay her gün kalan âyetlere göre yeniden hesaplanır.",
       ),
     );
-    if (hatimToplam())
-      a.append(
-        grp(
-          act(bitti ? "Yeni hatme başla" : "İlerlemeyi sıfırla, yeni hatme başla", () => {
-            const o = { kIl: S.kIl, kBit: S.kBit, kHat: S.kHat };
-            yeniHatim();
-            closeSheet();
+  else if (S.kPlan) a.append(foot("Seçtiğin gün geçti. İstersen yeni bir gün seç; okudukların duruyor."));
+}
+function hatimSonu(a: HTMLElement, bitti: boolean): void {
+  a.append(
+    foot(
+      `Bugün ${say(bugunAyet())} âyet. İlerleme, okurken bir âyete dokunup “Buraya kadar okudum” dediğinde ya da ` +
+        "sûre sonunda işaretlediğinde artar; bu hatimde önceden işaretlenen âyetler yeniden sayılmaz.",
+    ),
+  );
+  if (hatimToplam())
+    a.append(
+      grp(
+        act(bitti ? "Yeni hatme başla" : "İlerlemeyi sıfırla, yeni hatme başla", () => {
+          const o = { kIl: S.kIl, kBit: S.kBit, kHat: S.kHat, kPlan: S.kPlan };
+          yeniHatim();
+          closeSheet();
+          renderQuran();
+          toastUndo("Yeni hatim başladı", () => {
+            // Sıra numarası geri alınmaz, artar: öteki cihazdaki boş hatim eskisinin üstüne yazmasın
+            Object.assign(S, o, { kHat: S.kHat + 1 });
+            save();
             renderQuran();
-            toastUndo("Yeni hatim başladı", () => {
-              // Sıra numarası geri alınmaz, artar: öteki cihazdaki boş hatim eskisinin üstüne yazmasın
-              Object.assign(S, o, { kHat: S.kHat + 1 });
-              save();
-              renderQuran();
-            });
-          }),
-        ),
-      );
-    const k = mk("button", "full", "Kapat");
-    k.onclick = closeSheet;
-    a.append(k);
-  });
+          });
+        }),
+      ),
+    );
+  const k = mk("button", "full", "Kapat");
+  k.onclick = closeSheet;
+  a.append(k);
 }
 
 /** Favori âyetler (mushaf sırasıyla) */

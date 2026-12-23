@@ -1,3 +1,4 @@
+import { gunlukPay } from "../quran/progress.ts";
 import { $, S, day, dk, save } from "../../core/state.js";
 import { ISARET, VAKIT_HARF, isaretle } from "../../core/worship.ts";
 import type { Harf } from "../../core/worship.ts";
@@ -201,7 +202,13 @@ export function renderIbadet(): void {
   if (elle.length) h.append(secT(elle.length > 1 ? "Dua ve oruç" : ISARET[elle[0]]), isaretler(elle));
   const oto: HTMLElement[] = [];
   if (secili("kuran"))
-    oto.push(srow("Kur’an", mk("span", "rsub", ayetSay(gun) + " âyet"), S.kHed ? `Günlük hedefin ${S.kHed} âyet` : ""));
+    oto.push(
+      srow(
+        "Kur’an",
+        mk("span", "rsub", ayetSay(gun) + " âyet"),
+        gunlukPay() ? `Günlük hedefin ${gunlukPay()} âyet` : "",
+      ),
+    );
   if (secili("zikir"))
     oto.push(srow("Zikir", mk("span", "rsub", sayi(zikirSay(gun))), `Günlük hedefin ${sayi(S.goal)}`));
   if (oto.length) h.append(secT("Kendiliğinden gelenler"), grp(...oto));

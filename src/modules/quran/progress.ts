@@ -8,6 +8,21 @@ export const bitenSure = (): number => SURELER.filter((s) => okunan(s.no) >= s.a
 export const bugunAyet = (): number => S.kGun[day()] || 0;
 export const yuzde = (): number => Math.floor((hatimToplam() / TOPLAM) * 100);
 
+const gun = (g: string): number => Date.parse(g + "T00:00:00Z") / 864e5;
+/** Plan bitişine kalan gün, bugün dahil; plan yoksa ya da günü geçtiyse 0 */
+export const planGun = (): number => (S.kPlan ? Math.max(0, gun(S.kPlan) - gun(day()) + 1) : 0);
+/** Bugün için okuma payı: plan varsa kalan âyetler kalan günlere bölünür, yoksa seçilen günlük hedef */
+export function gunlukPay(): number {
+  const g = planGun();
+  if (!g) return S.kPlan ? 0 : S.kHed;
+  // Bugün okunanlar payı küçültmesin diye günün başındaki kalan sayı esas alınır
+  return Math.ceil(Math.min(TOPLAM, TOPLAM - hatimToplam() + bugunAyet()) / g);
+}
+/** Bugünden başlayıp n günde bitecek planın son günü */
+export function planTarihi(n: number): string {
+  return new Date((gun(day()) + n - 1) * 864e5).toISOString().slice(0, 10);
+}
+
 /** Sûrenin başından bu âyete kadar okundu. Geri alma işlevini döndürür. */
 export function okundu(s: number, a: number): () => void {
   const g = day(),
@@ -26,6 +41,7 @@ export function okundu(s: number, a: number): () => void {
 export function yeniHatim(): void {
   if (hatimToplam() >= TOPLAM) S.kBit = [...S.kBit, day()];
   S.kIl = {};
+  S.kPlan = "";
   S.kHat++;
   save();
 }

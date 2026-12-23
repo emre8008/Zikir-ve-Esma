@@ -1,6 +1,9 @@
 import { acilir } from "../../ui/controls.js";
 import { neyDegisti, neyGuncelle } from "../../services/ney.ts";
 import { neyDosyaOku, neyDosyaSil, neyDosyaYaz } from "../../services/ney-kendi.ts";
+import { sesHatasi } from "../../services/ses-deposu.ts";
+import { sesKapat, ZSES } from "../../services/zikir-sesi.ts";
+import { evSiraSheet } from "../home/order.ts";
 import { openCat } from "../library/library.js";
 import { yaziSayilari } from "../self/journal.ts";
 import { progInfo } from "../zikir/progress.js";
@@ -27,7 +30,7 @@ import { closeSheet, sheet } from "../../ui/sheet.js";
 import { refresh } from "../../app/navigation.js";
 import { asst, smartRoutine } from "../library/smart.js";
 import { autoModeTick, bootSheet, codeSheet, importSheet, modeTile, saveModeSheet } from "./modes.js";
-import { ACH } from "../zikir/progress.js";
+import { ACH, confirmSheet } from "../zikir/progress.js";
 import { onbOpen } from "../onboarding/onboarding.js";
 import { askNotif, notifState } from "../../services/reminders.js";
 import { remindSheet } from "./reminders.ts";
@@ -175,11 +178,43 @@ function kendiNey() {
       toast("Kendi ney kaydın çalacak");
       renderSub();
     } catch (e) {
-      toast(e.message === "buyuk" ? "Dosya 60 MB’tan büyük" : "Bu dosya ses olarak açılamadı");
+      toast(sesHatasi(e));
       i.value = "";
     }
   };
   void ciz();
+  return g;
+}
+/** Zikirlere eklenen kişisel sesler; tek tek silme zikrin kendi sayfasındadır */
+function zikirSesleri() {
+  const g = mk("div");
+  ZSES.say().then(
+    (n) => {
+      if (!n) return;
+      g.append(
+        secT("Zikir seslerim"),
+        grp(
+          srow("Bu telefondaki sesler", mk("span", "rsub", n + " kayıt")),
+          act(
+            "Hepsini sil…",
+            () =>
+              confirmSheet(
+                "Zikir seslerinin hepsi silinsin mi?",
+                n + " kayıt bu telefondan silinir ve geri alınamaz. Sayıların ve zikirlerin durur.",
+                "Sil",
+                async () => {
+                  sesKapat();
+                  await ZSES.hepsiniSil();
+                  renderSub();
+                },
+              ),
+            true,
+          ),
+        ),
+      );
+    },
+    () => {},
+  );
   return g;
 }
 export const THEMES = [
@@ -439,6 +474,7 @@ export const SUBS = {
         foot(
           "Hazır kayıt gerçek ney icrasıdır: SegahNey atölyesi, İzmir. Kayıt: xserra, Freesound (CC BY 4.0). Kendi seçtiğin dosya yalnızca bu cihazda durur; yedeğe girmez, hiçbir yere gönderilmez.",
         ),
+        zikirSesleri(),
         secT("Sesler"),
         grp(
           lnk("Tık sesi", TICKS[S.sTick][0], () => picker("sTick", "Tık sesi", TICKS)),
@@ -788,6 +824,7 @@ export const SUBS = {
           srow("Günün âyeti", swc("evAyet"), "“Daha fazla göster” altında"),
           ...(HADIS_VAR ? [srow("Günün hadisi", swc("evHadis"))] : []),
         ),
+        grp(act("Bölümlerin sırasını değiştir…", () => evSiraSheet(renderSub))),
         foot("Başladığın süreçler ve bugünkü programın, varsa her zaman görünür."),
       );
     },
@@ -823,7 +860,7 @@ export const SUBS = {
             "Açılış sayfası",
             [
               ["today", "Ana Sayfa"],
-              ["self", "Kendini Tanı"],
+              ["quran", "Kur’an"],
               ["lib", "Zikir"],
               ["count", "Sayaç"],
               ["last", "Son"],
@@ -1164,6 +1201,7 @@ export const SUBS = {
     "Sürüm geçmişi",
     (h) => {
       const L = [
+          ["5.0.0-b7", "Hızlı açılış, bitiş tarihli hatim planı, Ana Sayfa sırası, sesli zikir, pusula uyarısı"],
           ["5.0.0-b6", "Kitap gibi Kur’an, yeni menü, renkli okunuş, yeni temalar ve modlar, kendi ney kaydın"],
           ["5.0.0-b5", "Gönül Sözleri: Geylânî, Halid-i Bağdâdî ve Niyazi Mısrî’den 26 yeni söz"],
           ["5.0.0-b4", "Gönül Sözleri: Allah dostlarından kaynaklı sözler, tefekkür ve kendi notların"],
