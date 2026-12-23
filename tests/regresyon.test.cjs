@@ -590,8 +590,8 @@ T('gönül sözleri: arşiv kuralları, son 30 yinelenmez, günün sözü sabit'
   const p=await sayfa();await p.goto('/');
   const L=await p.evaluate(()=>Array.from({length:120},()=>{const x=yeniSoz();return[x.id,x.d]}));
   L.forEach(([id,du],i)=>{assert.notEqual(du,'d');assert.ok(!L.slice(Math.max(0,i-30),i).some(x=>x[0]===id),'yinelendi '+i)});
-  const g=await p.evaluate(()=>{const f=(a,s)=>gununSozu(new Date(2026,11,a,s)).id;return{ayni:f(23,0)===f(23,23),fark:Array.from({length:307},(_,i)=>f(1+i,9))}});
-  assert.ok(g.ayni);assert.equal(new Set(g.fark).size,307)});
+  const g=await p.evaluate(()=>{const f=(a,s)=>gununSozu(new Date(2026,11,a,s)).id;return{ayni:f(23,0)===f(23,23),fark:Array.from({length:GONUL.length},(_,i)=>f(1+i,9)),n:GONUL.length}});
+  assert.ok(g.ayni);assert.equal(new Set(g.fark).size,g.n)});
 
 T('gönül sözleri: her açılışta ve Ana Sayfa’ya dönünce yeni söz, çevrimdışı da çalışır',async({sayfa,st})=>{
   const p=await sayfa();await p.goto('/');await p.evaluate(()=>{S.welcome=true;save();flush()});

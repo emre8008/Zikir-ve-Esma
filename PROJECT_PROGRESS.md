@@ -13,13 +13,14 @@
 | 11 | Veri güvenliği ve PWA | bitti |
 | 12 | Testler | bilgisayarda bitti; gerçek telefonda yapılmadı |
 | 13 | Belgeler | bitti |
-| + | 5.0.0-b3: gerçek ney, sade ekranlar, tasavvufî modlar | bitti, yayında değil |
-| + | 5.0.0-b4: Gönül Sözleri | bitti, yayında değil |
-| 14 | Yayın | 5.0.0-b2 yayında; gerçek telefon denemesi bekleniyor |
+| + | 5.0.0-b3: gerçek ney, sade ekranlar, tasavvufî modlar | bitti, yayında |
+| + | 5.0.0-b4: Gönül Sözleri | bitti, yayında |
+| + | 5.0.0-b5: 26 yeni söz | bitti, yayında değil |
+| 14 | Yayın | 5.0.0-b4 yayında; kullanıcı telefonda kayıtlarının durduğunu bildirdi |
 
-Yayında olan: 5.0.0-b2 (2026-12-23, kullanıcı onayıyla).
+Yayında olan: 5.0.0-b4 (2026-12-23, kullanıcı onayıyla).
 ## Kaldığımız yer
-b3 ve b4 (Gönül Sözleri) 2026-12-23'te kullanıcı onayıyla `main`e birleştirildi. Sıradaki: kullanıcının Yayınla akışını başlatması, kullanıcının telefonda denemesi ve bulunan sorunların düzeltilmesi; sonra 5.0.0 son sürümü (yine onayla).
+b3 ve b4 (Gönül Sözleri) 2026-12-23'te kullanıcı onayıyla `main`e birleştirildi. b4 yayında ve canlı sitede denendi. b5 geliştirme dalında; push kullanıcı onayı bekler. Sıradaki: b5 push ve birleştirme onayı, kullanıcının telefonda denemesi ve bulunan sorunların düzeltilmesi; sonra 5.0.0 son sürümü (yine onayla).
 ## "DEVAM ET" yazılınca
 Bu dosyayı oku → `git status` ve dalı denetle → PROJECT_TODO.md > KALP → işi sürdür.
 ## Değişmeyen kurallar

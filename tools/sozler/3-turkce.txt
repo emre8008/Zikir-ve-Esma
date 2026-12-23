@@ -56,3 +56,8 @@ Oldıysa inâd itme|tevekkul|Bir işi murâd itme, oldıysa inâd itme;\nHak’d
 -|ken|Bilmek istersen seni,\nCan içre ara cânı.|Dışarıda aradığım hangi şey aslında içimde?|Dışarıdaki cevap, içerideki soruyla buluşunca anlam kazanır.|Bugün bir soruna cevabı önce kendi içinde ara.
 @Yunus Emre|e|Yunus Emre Dîvânı|-
 -|ilim|İlim ilim bilmektir, ilim kendin bilmektir;\nSen kendini bilmezsin, ya nice okumaktır.|Bildiğim hangi şey henüz davranışıma geçmedi?|Öğrenilen bilgi insanı kendine götürdüğünde tamamlanır.|Bugün okuduğun bir cümleyi hayatına uygula.
+@Niyâzî-i Mısrî|e|İlâhî, “Çün sana gönlüm mübtelâ düştü”|misri
+Çün sana gönlüm mübtelâ düşdü|ask|Çün Sana gönlüm mübtelâ düştü,\nDerd ü gam bana âşinâ düştü.|Sevdiğim için hangi dert bana tanıdık oldu?|Seven, sevdiğinin derdini yabancı saymaz.|Sevdiğin birinin derdini bugün sözünü kesmeden dinle.
+Kim seni buldu kendi yok oldu|hakikat|Kim Seni buldu, kendi yok oldu;\nVaslına ey Dost, cân bahâ düştü.|Bulmak istediğim şey için neyimi vermeye hazırım?|Değerli olana yaklaşırken “ben” küçülür, sevinç büyür.|Bugün bir sohbette kendinden hiç söz etme.
+Cân kulağına ol sadâ düşdü|kalp|Aşka uşşâkın da‘vet etmişsin;\nCân kulağına ol sadâ düştü.|İçimden gelen hangi çağrıyı erteliyorum?|Bazı davetler sesle değil, içimizde uyanan bir istekle gelir.|İçinde uyanan iyi bir isteğe bugün küçük bir adımla cevap ver.
+Vâiz ider gel aşkı terk eyle|ask|Vâiz ider, “Gel, aşkı terk eyle.”\nNideyim, sabrım bî-vefâ düştü.|Vazgeçmem söylenen hangi güzel şeyden vazgeçemiyorum?|Akıl yol gösterir; gönlün de bir sözü vardır.|Seni iyiye götüren bir sevgine bugün vakit ver.

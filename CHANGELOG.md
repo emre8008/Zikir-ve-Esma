@@ -1,12 +1,15 @@
 # Değişiklik Günlüğü
-## 5.0.0-b4 (yayınlanmadı)
+## 5.0.0-b5 (yayınlanmadı)
+- Gönül Sözleri: Abdülkadir Geylânî (10), Halid-i Bağdâdî (12) ve Niyâzî-i Mısrî (4) eklendi; 333 kaynaklı söz
+
+## 5.0.0-b4 (yayınlandı: 2026-12-23)
 - Gönül Sözleri: 307 kaynaklı söz, 19 konu; kişiye ve konuya göre arama, favori, paylaşma, kopyalama, önceki/sonraki
 - Her sözde "Bugün kendine sor", "Bugünün tefekkürü", "Bugünün adımı" ve kişinin kendi notu (günlüğe ve yedeğe girer)
 - Açılışta ve Ana Sayfa'ya dönünce yeni söz; son 30 söz yinelenmez; günün sözü gün boyu sabit; internetsiz çalışır
 - Açılış ekranında günün düşüncesi ve sorusunun yerini gönül sözü aldı; ikisi de Ana Sayfa'da duruyor
 - Sahibi doğrulanamayan 11 yaygın söz ayrı listede ve "atfedilir" diye işaretli
 
-## 5.0.0-b3 (yayınlanmadı)
+## 5.0.0-b3 (b4 ile yayınlandı)
 - Ney: üretilen ses kaldırıldı, gerçek ney icrası kondu (xserra, Freesound, CC BY 4.0)
 - Daha sade ekranlar: konular açılır gruplarda, yazılar büyük ve ferah, uzun bölümler dokununca açılır, satır başı simgeleri kalktı
 - İstatistikte dört ana sayı; kalanı "Ayrıntılar" altında

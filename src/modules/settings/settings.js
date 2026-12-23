@@ -1087,6 +1087,7 @@ export const SUBS = {
     "Sürüm geçmişi",
     (h) => {
       const L = [
+          ["5.0.0-b5", "Gönül Sözleri: Geylânî, Halid-i Bağdâdî ve Niyazi Mısrî’den 26 yeni söz"],
           ["5.0.0-b4", "Gönül Sözleri: Allah dostlarından kaynaklı sözler, tefekkür ve kendi notların"],
           ["5.0.0-b3", "Gerçek ney kaydı; daha sade ve okunaklı ekranlar; tasavvufî modlar"],
           ["5.0.0-b2", "Simge: gonca gül biçiminde ince kırmızı kalp; arka planda hafif ney"],

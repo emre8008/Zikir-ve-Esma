@@ -186,7 +186,7 @@ export function renderGonul(h: HTMLElement): string {
       ),
     ),
     foot(
-      "Her sözün yanında kaynağı yazar. “Eserden”: eserin metninde bulundu. “Rivayet”: sonradan yazılan bir eserde ona nispet ediliyor.",
+      "Her sözün yanında kaynağı yazar. “Eserden”: eserin metninde bulundu. “Rivayet”: bir eserde ona nispet ediliyor.",
     ),
   );
   return "Gönül Sözleri";
@@ -288,7 +288,7 @@ export function renderSozAra(h: HTMLElement): string {
     sec,
     govde,
     foot(
-      "Vefa Sultan, Şems-i Tebrizi, Hacı Bektaş-ı Veli, Aziz Mahmud Hüdâyî, Abdülkadir Geylânî, Ahmet Yesevî, Niyazi Mısrî, Sadreddin Konevî ve Halid-i Bağdâdî için eserinden doğrulanmış söz henüz eklenemedi.",
+      "Vefa Sultan, Şems-i Tebrizi, Hacı Bektaş-ı Veli, Aziz Mahmud Hüdâyî, Ahmet Yesevî ve Sadreddin Konevî için eserinden doğrulanmış söz henüz eklenemedi.",
     ),
   );
   return "Söz ara";
