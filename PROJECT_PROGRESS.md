@@ -1,4 +1,33 @@
 # İlerleme (son güncelleme: 2026-12-23)
+## AŞAMA 3: ürün seviyesi (kullanıcı isteği, 2026-12-23)
+Durum: analiz bitti, özellik kodu yazılmadı. Kullanıcı "DEVAM" deyince aşağıdaki sıranın ilk bitmemiş adımından sürdür. Push açık onay ister.
+
+| Alan | Tamamlandı | Kısmen | Eksik | Desteklenmiyor |
+|---|---|---|---|---|
+| Kur'an | kaldığı yer, okuma hedefi, çevrimdışı metin | hatim planı (bitiş tarihi yok), okunuş/anlam geçişi ("Aa" içinde; Arapça yok) | sesli dinleme, âyet tekrarı | |
+| Namaz ve kıble | konum, vakitler (yaklaşık hesap), kıble, dini günler | bildirim (telefon takvimiyle) | pusula kalibrasyonu yönergesi | sunucusuz vakit bildirimi |
+| Kişiselleştirme | zikir programı, günlük hedef, tercihler | kişisel ana ekran (yalnızca aç/kapat) | ekran sıralaması | |
+| Ses | | oynatma denetimi (yalnızca ney), dosya boyutu, arka planda çalma (iPhone'da denenmeli) | sesli zikir, sesli Kur'an, tekrar dinleme | |
+| Çoklu cihaz | yedek ve geri yükleme, gizlilik | çakışma önleme (sekmeler ve yedek birleştirme) | hesap, eşitleme (beklemede; `sunucu/kurulum.sql` hazır) | |
+| Widget | uygulama içi hızlı erişim, günlük özet, sıradaki namaz | simgeye basılı tutma kısayolu (Android'de mümkün, yok) | | ana ekran widget'ı |
+| Kalite | güvenlik, erişilebilirlik, veri bütünlüğü, hata yönetimi, otomatik test | performans, açılış hızı, mobil uyum (gerçek telefon denenmedi) | | |
+
+Ölçümler (b6, Chromium, 2026-12-23): 88/88 test; tip denetimi temiz; `npm audit` 0. İlk açılış (4 kat yavaş işlemci, 1,6 Mbit, 150 ms): ilk çizim 1,9 sn, 267 KB.
+Bulgu: `sw.js` önce ağı beklediği için ikinci açılış sunucu gecikmesi kadar uzuyor (0 / 1 / 4 sn gecikmede 0,1 / 1,1 / 4,1 sn).
+Bulgu: açılış sayfası seçeneklerinde Kur'an yok; `reminder-ics.ts` içindeki "Kalp › Zikir › Kur'an" notu yeni menüye uymuyor.
+
+Sıra:
+- [ ] 3.1 Açılış: önce telefondaki kopya, güncelleme arkada
+- [ ] 3.2 Kur'an: hatim bitiş tarihi ve günlük pay; okunuş/anlam düğmesi sayfanın üstünde; açılış sayfasında Kur'an
+- [ ] 3.3 Ana Sayfa sıralaması
+- [ ] 3.4 Pusula: doğruluk uyarısı ve kalibrasyon yönergesi
+- [ ] 3.5 Sesli zikir: kişinin kendi ses kaydı ya da dosyası, tekrar sayısı, denetimler (cihazda kalır)
+- [ ] 3.6 Sesli Kur'an ve âyet tekrarı: önce kayıt kaynağı ve okuyan kişi doğrulanmalı, kullanıcı kararı gerekir
+- [ ] 3.7 Android simge kısayolları
+- Beklemede: hesap ve eşitleme (kullanıcı: "Şimdilik dursun para harcamayalım"), widget (mağaza uygulaması gerekir)
+
+Ses kaynağı araştırması: QuranicAudio yalnızca kişisel kullanıma izin veriyor; alquran.cloud ses haklarının sahiplerinde olduğunu yazıyor. Aday: Wikimedia Commons'ta Aaqib Azeez'in "kendi eseri" dediği CC0 Bakara kaydı (arama özetinden; tüm sûreler ve hak sahipliği doğrulanmadı). Internet Archive'daki "kamu malı" etiketleri yükleyenin beyanı, tek başına yeterli değil.
+
 ## KALP 5.0.0 — dal: `feature/kalp-5.0.0`
 | # | Aşama | Durum |
 |---|---|---|
