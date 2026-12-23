@@ -528,7 +528,8 @@ T('yazılar yedeğe girer; birleştirme eskisini ezmez, eski yedek yazılara dok
   assert.deepEqual(await p.evaluate(()=>{setCount('b1',4);const j=JSON.parse(exportJSON());j.data.today={b1:99};const o=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='zm2_defter')throw new Error('dolu');return o.call(this,k,v)};j.defter=[{id:'dyeni1',ts:9,g:'2026-01-02',tur:'ders',t:'y'}];const s=importData(JSON.stringify(j),'replace');Storage.prototype.setItem=o;return[s,S.today.b1,defter()[0].t]}),[false,4,'iyi'])});
 
 T('günlük iki sekmede birbirini ezmez; bozulursa ikinci kopyadan döner; her şeyi silince gider',async({sayfa})=>{const a=await sayfa(),b=await sayfa();await a.goto('/');await b.goto('/');
-  await a.evaluate(()=>ekle({tur:'gunluk',t:'a'}));await b.evaluate(()=>ekle({tur:'gunluk',t:'b'}));await a.evaluate(()=>ekle({tur:'gunluk',t:'c'}));assert.deepEqual(await b.evaluate(()=>defter().map(y=>y.t).sort()),['a','b','c']);
+  // Safari bir sekmenin yazdığını ötekine kısa gecikmeyle gösterir; her yazıdan sonra görünmesi beklenir
+  await a.evaluate(()=>ekle({tur:'gunluk',t:'a'}));await bekle(b,()=>defter().length===1);await b.evaluate(()=>ekle({tur:'gunluk',t:'b'}));await bekle(a,()=>defter().length===2);await a.evaluate(()=>ekle({tur:'gunluk',t:'c'}));await bekle(b,()=>defter().length===3);assert.deepEqual(await b.evaluate(()=>defter().map(y=>y.t).sort()),['a','b','c']);
   assert.deepEqual(await a.evaluate(()=>{localStorage.setItem('zm2_defter','{boz');return[defter().map(y=>y.t).sort(),localStorage.getItem('zm2_defter_bozuk')]}),[['a','b'],'{boz']);
   await a.evaluate(()=>{wipeAll()});await bekle(a,()=>!localStorage.zm2_defter&&!localStorage.zm2_defter_yedek&&!localStorage.zm2_defter_bozuk&&defter().length===0)});
 
