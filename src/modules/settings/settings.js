@@ -700,6 +700,7 @@ export const SUBS = {
       h.append(
         mk("p", "cap", "Ana Sayfa’da görmek istediklerini seç. Kapattığın bölüm silinmez; menüden yine açılır."),
         grp(
+          srow("Gönül Sözleri", swc("evSoz")),
           srow("Günün sorusu", swc("evSoru")),
           srow("Günün düşüncesi", swc("evDus")),
           srow("Zikir hedefi ve sayaç", swc("evZikir")),
@@ -1086,6 +1087,7 @@ export const SUBS = {
     "Sürüm geçmişi",
     (h) => {
       const L = [
+          ["5.0.0-b4", "Gönül Sözleri: Allah dostlarından kaynaklı sözler, tefekkür ve kendi notların"],
           ["5.0.0-b3", "Gerçek ney kaydı; daha sade ve okunaklı ekranlar; tasavvufî modlar"],
           ["5.0.0-b2", "Simge: gonca gül biçiminde ince kırmızı kalp; arka planda hafif ney"],
           ["5.0.0-b1", "Kalp: Kendini Tanı, Düşün, günlük ve değerlendirmeler, zikir seansları, yeni logo ve menü"],

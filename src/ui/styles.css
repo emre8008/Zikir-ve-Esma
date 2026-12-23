@@ -4262,3 +4262,45 @@ h1.lg {
 .mw .fcnt {
   white-space: normal;
 }
+
+/* ===== Gönül Sözleri ===== */
+.gsoz {
+  text-align: center;
+}
+.gsoz .halt {
+  justify-content: center;
+}
+.gkart p.gmetin {
+  font-size: var(--f22);
+  line-height: 1.55;
+  margin: 10px auto 14px;
+  max-width: 24em;
+  text-wrap: balance;
+}
+.gkart p.gkim {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.gkart p.gkay {
+  font-size: var(--f13);
+  color: var(--mute);
+  margin-bottom: 12px;
+}
+.gsec {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 10px 0;
+}
+.gsec .defara {
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+.gsoz ~ .group {
+  margin-top: 16px;
+}
+@media (max-width: 359px) {
+  .gsec {
+    grid-template-columns: 1fr;
+  }
+}

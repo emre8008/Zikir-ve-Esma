@@ -5,13 +5,14 @@ Vite + ES modülleri; arayüz çatısı yok. Eski kod JavaScript, yeni kod TypeS
 - `src/app` açılış, menü, geri tuşu, PWA. Açılış sırası `main.js` içindedir ve önemlidir.
 - `src/core` durum (`state.js`), doğrulama ve birleştirme (`schema.js`), zikir geçmişi (`history.ts`), günlük (`journal.ts`)
 - `src/modules/self` Kendini Tanı, Düşün, günlük ve değerlendirmeler
+- `src/modules/self/gonul.ts` Gönül Sözleri ekranları; `src/core/soz-sirasi.ts` hangi sözün geleceği; `src/content/sozler` arşiv (`tools/sozler/*.txt` dosyalarından `uret.mjs` üretir, elle düzeltilmez)
 - `src/modules/zikir/session.ts` zikir seansları (klasörler sıralı seans olarak kullanılır)
 - `src/modules` diğer ekranlar; `src/services` vakit, hicrî takvim, takvim dosyaları
 - `src/content/kisisel` konu, yazı, soru ve söz metinleri; bilimsel kaynaklar `kaynaklar.ts`
 
 ## Ekranlar
 Menü `src/ui/dom.js` > `TABS`; menüde düğmesi olmayanlar `PARENT` ile bir sekmeye bağlanır (Kur'an, Namaz, Sayaç → Zikir; İstatistik, Ayarlar → Profil).
-Kişisel sayfalar `openCat("d:...")` ile açılır: `konu:<id>`, `yazi:<id>`, `dusun:<id>`, `soru`, `soz`, `gunluk`, `yaz:<tür>`, `duz:<id>`, `oku:<id>`, `hafta`, `ay`.
+Kişisel sayfalar `openCat("d:...")` ile açılır: `konu:<id>`, `yazi:<id>`, `dusun:<id>`, `soru`, `soz`, `gunluk`, `yaz:<tür>`, `duz:<id>`, `oku:<id>`, `hafta`, `ay`; Gönül Sözleri: `gonul`, `soz1`, `sozara`, `sozfav`, `soznot`, `sozatif`.
 
 ## Kayıtlar (tarayıcı deposu)
 | Anahtar | İçerik | Yedekte |
@@ -19,6 +20,7 @@ Kişisel sayfalar `openCat("d:...")` ile açılır: `konu:<id>`, `yazi:<id>`, `d
 | `zm2` (+ `_mirror`, `_prev`, `_bak`) | sayılar, ayarlar, favoriler, programlar | evet |
 | `zm2_defter` (+ `_yedek`) | günlük yazıları; bozulursa ikinci kopyadan döner, bozuk hâli `_bozuk` anahtarında saklanır | evet (`defter`) |
 | `zm2_taslak` | kaydedilmemiş yazı | hayır |
+| `zm2_gonul` | son gösterilen 30 söz | hayır |
 | `zm2_yer` | namaz yeri | hayır |
 | IndexedDB `zikirmatik` | eski günlerin zikir ayrıntısı | evet |
 

@@ -35,3 +35,7 @@
 - 2026-12-23 Kullanıcı: üretilen ney sesi beğenilmedi, Yunus Emre filmindeki ney istendi. Film müziği telifli olduğu için alınmadı; CC BY 4.0 lisanslı gerçek bir icra kondu.
 - 2026-12-23 Kullanıcı: içerik daha temiz ve okunabilir, modlar tasavvufî olsun.
 - 2026-12-23 Kullanıcı: Gönül Sözleri modülünde önce plan sunulacak; onayı olmadan GitHub'a push yapılmayacak.
+- 2026-12-23 Kullanıcı: Gönül Sözleri planını onayladı ("Onaylıyorum"): Düşün içinde bölüm, Ana Sayfa'da kart, menü aynı; üç işaret (Eserden, Rivayet, Doğrulanamadı).
+- 2026-12-23 Teknik: söz kimliği asıl metin parçasının özetidir; çeviri düzeltilse de favori ve not kaybolmaz. Asıl parça değiştirilmemeli.
+- 2026-12-23 Teknik: Gülistan, Tezkire gibi metinlerin günümüz Türkçe çevirileri telifli olabileceği için kopyalanmadı; Türkçeleri uygulama için yazıldı ve ekranda belirtilir.
+- 2026-12-23 Teknik: TDV İslâm Ansiklopedisi otomatik toplu okumaya izin vermediği için kullanılmadı.

@@ -47,7 +47,7 @@ export const tabTitle = (k) => ALT[k] || (TABS.find((t) => t[0] === k) || ["", "
 /** Uygulamanın kalbi: logo, açılış ve başlıkta aynı çizim (public/icon.svg ile aynı yol) */
 export const KALP =
   '<svg class="kalp" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 70C41 62 21 53 21 33C21 22 28 15 36 15C43 15 48 19 50 26C52 19 57 15 64 15C72 15 79 22 79 33C79 53 59 62 50 70Z"/><path class="ince" d="M50 26C44 28 39 33 39 39C39 46 45 50 51 49C57 48 60 42 57 37C54 33 48 35 48 39C48 42 51 43 53 41M39 39C35 37 31 32 31 26M57 37C63 36 68 31 69 25M50 70C50 62 60 58 66 48"/><path class="dal" d="M50 70C49 78 51 84 48 94M50 82C56 74 64 74 69 76C64 82 57 85 50 82ZM49 87C43 80 36 80 31 83C36 88 43 90 49 87Z"/></svg>';
-export const VER = "5.0.0-b3";
+export const VER = "5.0.0-b4";
 export let WEL = false,
   HID = 0;
 export let RES = true;

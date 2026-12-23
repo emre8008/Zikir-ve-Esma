@@ -1,4 +1,11 @@
 # Değişiklik Günlüğü
+## 5.0.0-b4 (yayınlanmadı)
+- Gönül Sözleri: 307 kaynaklı söz, 19 konu; kişiye ve konuya göre arama, favori, paylaşma, kopyalama, önceki/sonraki
+- Her sözde "Bugün kendine sor", "Bugünün tefekkürü", "Bugünün adımı" ve kişinin kendi notu (günlüğe ve yedeğe girer)
+- Açılışta ve Ana Sayfa'ya dönünce yeni söz; son 30 söz yinelenmez; günün sözü gün boyu sabit; internetsiz çalışır
+- Açılış ekranında günün düşüncesi ve sorusunun yerini gönül sözü aldı; ikisi de Ana Sayfa'da duruyor
+- Sahibi doğrulanamayan 11 yaygın söz ayrı listede ve "atfedilir" diye işaretli
+
 ## 5.0.0-b3 (yayınlanmadı)
 - Ney: üretilen ses kaldırıldı, gerçek ney icrası kondu (xserra, Freesound, CC BY 4.0)
 - Daha sade ekranlar: konular açılır gruplarda, yazılar büyük ve ferah, uzun bölümler dokununca açılır, satır başı simgeleri kalktı

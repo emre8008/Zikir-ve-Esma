@@ -7,6 +7,7 @@ import { refresh } from "../../app/navigation.js";
 import { openCat } from "../library/library.js";
 import { YAZILAR } from "../../content/kisisel/yazilar.ts";
 import { DUSUNCELER, SOZLER } from "../../content/kisisel/dusunceler.ts";
+import { GONUL } from "../../content/sozler/sozler.ts";
 import { KONULAR } from "../../content/kisisel/konular.ts";
 import { SORULAR } from "../../content/kisisel/sorular.ts";
 import { yaziFormu } from "./form.ts";
@@ -20,6 +21,7 @@ export function renderThink(): void {
   h.append(
     mk("h1", "lg", "Düşün"),
     mk("p", "cap", "Bir soru, bir yazı, bir söz."),
+    grp(lnk("Gönül Sözleri", `Allah dostlarından ${GONUL.length} kaynaklı söz`, () => openCat("d:gonul"))),
     dusunceKarti(),
     secT("Düşünce kütüphanesi"),
     grp(...YAZILAR.map((y) => lnk(y.ad, "", () => openCat("d:yazi:" + y.id)))),

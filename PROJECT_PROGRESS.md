@@ -1,4 +1,4 @@
-# İlerleme (son güncelleme: 2026-12-22)
+# İlerleme (son güncelleme: 2026-12-23)
 ## KALP 5.0.0 — dal: `feature/kalp-5.0.0`
 | # | Aşama | Durum |
 |---|---|---|
@@ -13,11 +13,13 @@
 | 11 | Veri güvenliği ve PWA | bitti |
 | 12 | Testler | bilgisayarda bitti; gerçek telefonda yapılmadı |
 | 13 | Belgeler | bitti |
+| + | 5.0.0-b3: gerçek ney, sade ekranlar, tasavvufî modlar | bitti, yayında değil |
+| + | 5.0.0-b4: Gönül Sözleri | bitti, yayında değil |
 | 14 | Yayın | 5.0.0-b2 yayında; gerçek telefon denemesi bekleniyor |
 
 Yayında olan: 5.0.0-b2 (2026-12-23, kullanıcı onayıyla).
 ## Kaldığımız yer
-Kod ve belgeler tamam. Sıradaki: kullanıcının telefonda denemesi ve bulunan sorunların düzeltilmesi; sonra 5.0.0 son sürümü (yine onayla).
+b3 dalda; b4 (Gönül Sözleri) yerel commit, GitHub'a push kullanıcı onayı bekler. Sıradaki: b4 push, onayla `main` ve yayın, kullanıcının telefonda denemesi ve bulunan sorunların düzeltilmesi; sonra 5.0.0 son sürümü (yine onayla).
 ## "DEVAM ET" yazılınca
 Bu dosyayı oku → `git status` ve dalı denetle → PROJECT_TODO.md > KALP → işi sürdür.
 ## Değişmeyen kurallar

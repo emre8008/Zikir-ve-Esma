@@ -1,5 +1,6 @@
 import { neyGuncelle } from "../services/ney.ts";
 import { kullan } from "../core/usage.ts";
+import { simdikiSoz } from "../core/soz-sirasi.ts";
 import { $, S } from "../core/state.js";
 import { CATV, ICONS, TAB, PARENT, TABS, assignTAB, isPage, mk } from "../ui/dom.js";
 import { ui } from "../ui/feedback.js";
@@ -52,6 +53,8 @@ export function moveLens() {
 }
 export function goTab(k) {
   if (!isPage(k)) k = "today";
+  // Ana Sayfa’ya bir süre sonra dönünce yeni bir söz gelir
+  if (k === "today" && TAB !== "today") simdikiSoz(120_000);
   assignTAB(k);
   if (k === "prayer" || k === "stats") kullan(k);
   S.lastTab = k;

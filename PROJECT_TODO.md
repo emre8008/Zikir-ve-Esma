@@ -3,7 +3,9 @@
 - [x] Kimlik, menü, ana sayfa, Kendini Tanı, Düşün, günlük, değerlendirmeler, seanslar, yedek, testler, belgeler
 - [ ] Gerçek telefonda deneme: kurulum, simge, yazma, yedek, takvim hatırlatması
 - [x] Kullanıcı onayıyla `main`e birleştirme ve yayın (5.0.0-b2)
-- [ ] Doğrulanabilen yeni sözler (Hacı Bektaş ve Mevlânâ'ya atfedilen iki söz kaynağı bulunamadığı için eklenmedi)
+- [x] Gönül Sözleri (5.0.0-b4): 307 kaynaklı söz + 11 doğrulanamayan
+- [ ] Gönül Sözleri: metnine ulaşılamayan kişiler için kaynak: Vefa Sultan, Şems, Hacı Bektaş, Hüdâyî, Geylânî, Yesevî, Niyazi Mısrî, Konevî, Halid-i Bağdâdî. Ekleme: `tools/sozler/*.txt` → `denetle.py` → `node tools/sozler/uret.mjs`
+- [ ] Farsçadan yapılan çevirilerin bilen birine okutulması
 - [ ] Günlük için isteğe bağlı kilit (tarayıcıda gerçek koruma şifreleme ister; şifre unutulursa yazılar açılamaz, önce kullanıcı kararı)
 ## Aşama 2 (onaylandı)
 - [x] Modüller, menü, ana sayfa, tema, panel odağı, simge, testler

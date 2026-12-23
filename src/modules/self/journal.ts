@@ -10,8 +10,17 @@ import { closeCat, nz, openCat } from "../library/library.js";
 import { yaziFormu } from "./form.ts";
 import { SERBEST, TUR, gunYaz, kapali, yaziKarti, yaziMetni } from "./entries.ts";
 import { renderKonu } from "./topics.ts";
+import { renderGonul, renderSoz, renderSozAra, renderSozAtif, renderSozFav, renderSozNot } from "./gonul.ts";
 import { renderDusunce, renderSoru, renderSozler, renderYazi } from "./think.ts";
 
+const GONUL_EKRAN: Record<string, (h: HTMLElement) => string | null> = {
+  gonul: renderGonul,
+  soz1: renderSoz,
+  sozara: renderSozAra,
+  sozfav: renderSozFav,
+  soznot: renderSozNot,
+  sozatif: renderSozAtif,
+};
 const GUN_SORU = [
   "Bugün iyi giden neydi?",
   "Zorlandığım an neydi, nasıl davrandım?",
@@ -62,8 +71,9 @@ export function renderKisisel(v: string): boolean {
     ek = i < 0 ? "" : v.slice(i + 1);
   h.innerHTML = "";
   h.dataset.d = v;
-  const bas =
-    ad === "konu"
+  const bas = GONUL_EKRAN[ad]
+    ? GONUL_EKRAN[ad](h)
+    : ad === "konu"
       ? renderKonu(h, ek)
       : ad === "yazi"
         ? renderYazi(h, ek)

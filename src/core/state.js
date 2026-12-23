@@ -137,6 +137,7 @@ export let S = {
   evHadis: true,
   evAyet: true,
   evHiz: true,
+  evSoz: true,
   evSoru: true,
   evDus: true,
   evKisi: true,
@@ -145,6 +146,9 @@ export let S = {
   /** Favori düşünceler ve en son açılan Kendini Tanı konusu
    * @type {Record<string, number>} */
   dFav: {},
+  /** Favori gönül sözleri
+   * @type {Record<string, number>} */
+  szFav: {},
   dSon: "",
   /** Son başlatılan zikir seansı (klasör) ve kalınan zikir
    * @type {{ f: string, i: string, g: string } | null} */
