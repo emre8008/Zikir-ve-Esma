@@ -2,6 +2,7 @@ import { S, day, save } from "../../core/state.js";
 import { defter, donem } from "../../core/journal.ts";
 import type { Yazi } from "../../core/journal.ts";
 import { mk } from "../../ui/dom.js";
+import { okuDugmesi } from "../../ui/sesli-oku.ts";
 import { openCat } from "../library/library.js";
 import { SORULAR } from "../../content/kisisel/sorular.ts";
 import { DUSUNCELER } from "../../content/kisisel/dusunceler.ts";
@@ -27,7 +28,12 @@ export function soruKarti(): HTMLElement {
   b.onclick = () => openCat("d:soru");
   d.append(mk("div", "sec", "Günün sorusu"), mk("p", "dbuyuk serif", q));
   if (y) d.append(mk("p", "rsub", "✓ Bugün yazdın"));
-  d.append(b);
+  const alt = mk("div", "halt");
+  alt.append(
+    b,
+    okuDugmesi(() => d),
+  );
+  d.append(alt);
   return d;
 }
 export function favYildizi(x: Dusunce): HTMLElement {
@@ -53,7 +59,11 @@ export function dusunceKarti(x = gununDusuncesi()): HTMLElement {
     alt = mk("div", "halt"),
     b = mk("button", "ano", "Üzerine düşün");
   b.onclick = () => openCat("d:dusun:" + x.id);
-  alt.append(b, favYildizi(x));
+  alt.append(
+    b,
+    okuDugmesi(() => d),
+    favYildizi(x),
+  );
   d.append(mk("div", "sec", "Günün düşüncesi"), mk("p", "dbuyuk serif", x.t), mk("p", "rsub", imza(x)), alt);
   return d;
 }

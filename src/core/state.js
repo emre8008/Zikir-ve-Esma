@@ -71,6 +71,8 @@ export let S = {
   vol: 75,
   ney: true,
   neyV: 35,
+  okHiz: "1",
+  okSes: "",
   pal: "zumrut",
   cust: { h: 170, s: 62, l: 30 },
   accent: "",

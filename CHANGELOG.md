@@ -1,4 +1,8 @@
 # Değişiklik Günlüğü
+## 5.0.0-b10
+- Sesli okuma: Kur'an ve zikir anlamları, Gönül Sözleri, düşünce yazıları, konular ve kendi yazıların
+- Okunan yer işaretlenir; duraklatma, önceki/sonraki, hız ve ses seçimi. Telefonun kendi Türkçe sesi kullanılır, metin gönderilmez
+
 ## 5.0.0-b9 (yayınlandı: 2026-12-23)
 - İlk açılışta dosyalar inerken boş ekran yerine kalp görünür
 

@@ -3,6 +3,7 @@ import { defter, ekle } from "../../core/journal.ts";
 import { gununSozu, simdikiSoz, yeniSoz } from "../../core/soz-sirasi.ts";
 import { mk } from "../../ui/dom.js";
 import { acilir, foot, grp, lnk, secT } from "../../ui/controls.js";
+import { okuDugmesi } from "../../ui/sesli-oku.ts";
 import { toast } from "../../ui/feedback.js";
 import { refresh } from "../../app/navigation.js";
 import { nz, openCat } from "../library/library.js";
@@ -77,10 +78,17 @@ function git(yon: number): void {
 }
 const parca = (ad: string, t: string): HTMLElement[] => [mk("div", "sec", ad), mk("p", "dpar", t)];
 
+/** Sesli okumaya girmez */
+function kaynakNotu(L: HTMLElement[]): HTMLElement {
+  const d = acilir("Kaynak hakkında", L);
+  d.dataset.okuma = "yok";
+  return d;
+}
 export function renderSoz(h: HTMLElement): string | null {
   const x = sozBul(sira[yer]);
   if (!x) return null;
   const k = mk("article", "card gkart gsoz"),
+    govde = () => document.getElementById("catb") as HTMLElement,
     alt = mk("div", "halt"),
     nav = mk("div", "ibnav"),
     once = dugme("‹ Önceki", () => git(-1)) as HTMLButtonElement,
@@ -90,6 +98,7 @@ export function renderSoz(h: HTMLElement): string | null {
   nav.append(once, mk("span", "rsub", liste ? `${yer + 1} / ${sira.length}` : ""), sonra);
   alt.append(
     yildiz(x),
+    okuDugmesi(govde),
     dugme("Paylaş", () => paylas(sozMetni(x))),
     dugme("Kopyala", () => kopyala(sozMetni(x))),
   );
@@ -117,9 +126,7 @@ export function renderSoz(h: HTMLElement): string | null {
     notlar().filter((y) => y.k === "gonul:" + x.id),
   );
   h.append(
-    acilir("Kaynak hakkında", [
-      mk("p", "dpar", DURUM[x.d][1] + (x.ceviri ? " Türkçesi uygulamanın kendi çevirisidir." : "")),
-    ]),
+    kaynakNotu([mk("p", "dpar", DURUM[x.d][1] + (x.ceviri ? " Türkçesi uygulamanın kendi çevirisidir." : ""))]),
     ...(x.d === "d"
       ? []
       : [
@@ -144,6 +151,7 @@ export function gonulKarti(): HTMLElement {
       yeniSoz();
       refresh();
     }),
+    okuDugmesi(() => d),
     yildiz(x),
   );
   d.append(mk("div", "sec", "Gönül Sözleri"), mk("p", "gmetin serif", x.t), mk("p", "gkim", x.kim), alt);
@@ -159,6 +167,7 @@ export function renderGonul(h: HTMLElement): string {
     c = mk("div", "chips2 ibcip");
   alt.append(
     dugme("Günün sözünü aç", () => karisikAc(g)),
+    okuDugmesi(() => d),
     yildiz(g),
   );
   d.append(mk("div", "sec", "Günün sözü"), mk("p", "gmetin serif", g.t), mk("p", "gkim", g.kim), alt);

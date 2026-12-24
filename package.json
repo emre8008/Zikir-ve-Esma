@@ -1,7 +1,7 @@
 {
   "name": "zikirmatik",
   "private": true,
-  "version": "5.0.0-b9",
+  "version": "5.0.0-b10",
   "type": "module",
   "scripts": {
     "dev": "vite",

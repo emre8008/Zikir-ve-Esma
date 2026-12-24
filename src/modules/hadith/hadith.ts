@@ -1,3 +1,4 @@
+import { okuDugmesi } from "../../ui/sesli-oku.ts";
 import V from "../../content/hadis.json";
 import { $, S, save } from "../../core/state.js";
 import { mk } from "../../ui/dom.js";
@@ -97,7 +98,11 @@ function kart(h: Hadis, ciz: () => void): HTMLElement {
     else yaz();
   };
   sec.onclick = () => secenekler(h);
-  alt.append(yildiz, sec);
+  alt.append(
+    yildiz,
+    okuDugmesi(() => d),
+    sec,
+  );
   d.append(mk("p", "kan", h.metin), mk("p", "rsub", `${numara(h)} · ${h.derece}`), alt);
   return d;
 }
@@ -174,7 +179,17 @@ export function gununHadisKarti(): HTMLElement {
     d = mk("article", "card gkart ghadis"),
     b = mk("button", "ano", "Hadislere git");
   b.onclick = () => hadisGoster(h);
-  d.append(mk("div", "sec", "Günün hadisi"), mk("p", "kan", h.metin), mk("p", "rsub", `${numara(h)} · ${V.kaynak}`), b);
+  const alt = mk("div", "halt");
+  alt.append(
+    b,
+    okuDugmesi(() => d),
+  );
+  d.append(
+    mk("div", "sec", "Günün hadisi"),
+    mk("p", "kan", h.metin),
+    mk("p", "rsub", `${numara(h)} · ${V.kaynak}`),
+    alt,
+  );
   return d;
 }
 /** Hadisler ekranını yalnızca bu hadisle açar */
