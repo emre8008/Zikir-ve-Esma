@@ -27,7 +27,3 @@ SOFTWARE.
 
 2) Yer koordinatları: GeoNames (https://www.geonames.org), Creative Commons Atıf 4.0 (https://creativecommons.org/licenses/by/4.0/).
 Değişiklik: Türkiye il ve ilçeleri seçildi, koordinatlar yuvarlandı.
-
-3) Ney sesi (ney.mp3): "Segah-Ney.wav", kaydeden xserra, https://freesound.org/people/xserra/sounds/115614/
-Creative Commons Atıf 4.0 (https://creativecommons.org/licenses/by/4.0/). İcra: SegahNey atölyesinden bir ney ustası, İzmir, 2011.
-Değişiklik: Freesound'un MP3 sürümü kullanıldı; çalarken ses düzeyi ayarlanır, dip uğultusu azaltılır, hafif yankı eklenir.

@@ -1,4 +1,8 @@
 # Değişiklik Günlüğü
+## 5.0.0-b12
+- Arka plandaki ney, ayarları, ses dosyası (1,4 MB) ve Ana Sayfa’daki kalp kaldırıldı. Uygulama simgesi değişmedi
+- Sesli okuma (telefon sesi) kullanıcı isteğiyle kaldırıldı. Kişinin kendi kayıtları (Sesli zikir, sûre sesi) duruyor
+
 ## 5.0.0-b11 (yayınlandı: 2026-12-24)
 - Sesli okuma: daha tok ton, biraz daha ağır okuma, yüklüyse kaliteli Türkçe ses; ayarda ton seçimi ve sesleri dinleyerek seçme
 

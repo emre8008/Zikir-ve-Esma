@@ -13,19 +13,11 @@ let e: HTMLAudioElement | null = null,
   aralik: { b: number; s: number } | null = null,
   is = 0,
   haber: () => void = () => {};
-const D: (() => void)[] = [];
 export const zikirSesiCaliyor = (): boolean => !!e && !e.paused;
 export const calanZikir = (): string => kimin;
 export const zikirSesi = () => ({ sn: e?.currentTime || 0, sure: e?.duration || 0, tur, tekrar, aralik });
 /** Ekrandaki denetimler buradan haber alır */
 export const sesDinle = (f: () => void): void => void (haber = f);
-/** Ney, zikir sesi çalarken susar */
-export const sesDurumu = (f: () => void): void => void D.push(f);
-const durum = (): void => D.forEach((f) => f());
-const degisti = (): void => {
-  haber();
-  durum();
-};
 export function sesTekrar(n: number): void {
   tekrar = n;
   if (e) e.loop = n === 0 && !aralik;
@@ -44,11 +36,11 @@ function turBitti(a: HTMLAudioElement): void {
     tur = 1;
     a.pause();
     a.currentTime = bas;
-    return degisti();
+    return haber();
   }
   tur++;
   a.currentTime = bas;
-  if (a.paused) a.play().catch(degisti);
+  if (a.paused) a.play().catch(() => haber());
 }
 export function sesKapat(): void {
   is++;
@@ -62,7 +54,7 @@ export function sesKapat(): void {
   kimin = "";
   tur = 0;
   aralik = null;
-  degisti();
+  haber();
 }
 export async function sesCal(id: string, ad: string): Promise<void> {
   if (e && kimin === id) return e.play();
@@ -76,7 +68,7 @@ export async function sesCal(id: string, ad: string): Promise<void> {
   kimin = id;
   tur = 1;
   a.loop = tekrar === 0;
-  a.onplay = a.onpause = degisti;
+  a.onplay = a.onpause = () => haber();
   a.ontimeupdate = () => {
     if (aralik && !a.paused && a.currentTime >= aralik.s) turBitti(a);
     haber();
@@ -85,7 +77,7 @@ export async function sesCal(id: string, ad: string): Promise<void> {
   if ("mediaSession" in navigator) {
     const m = navigator.mediaSession;
     m.metadata = new MediaMetadata({ title: ad.slice(0, 80), artist: "Kalp" });
-    m.setActionHandler("play", () => void a.play().catch(degisti));
+    m.setActionHandler("play", () => void a.play().catch(() => haber()));
     m.setActionHandler("pause", () => a.pause());
   }
   await a.play();
@@ -117,7 +109,6 @@ export async function kayitBasla(id: string): Promise<void> {
     r.ondataavailable = (x) => x.data.size && P.push(x.data);
     r.start(1000);
     kayit = { r, id, bas: Date.now(), bitti };
-    durum();
   } catch (x) {
     a.getTracks().forEach((t) => t.stop());
     throw x;
@@ -128,7 +119,6 @@ export async function kayitBitir(): Promise<void> {
   if (!kayit) return;
   const { r, id, bitti } = kayit;
   kayit = null;
-  durum();
   if (r.state !== "inactive") r.stop();
   await ZSES.yaz(id, await bitti, "Kendi sesim");
 }

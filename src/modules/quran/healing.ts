@@ -1,4 +1,3 @@
-import { okuDugmesi } from "../../ui/sesli-oku.ts";
 import { $, S } from "../../core/state.js";
 import { mk } from "../../ui/dom.js";
 import { foot, secT } from "../../ui/controls.js";
@@ -29,11 +28,7 @@ function kart(s: number, a: number, ne = ""): HTMLElement {
   sec.setAttribute("aria-label", `${sure(s).ad} ${k}, seçenekler`);
   sec.onclick = () => ayetSheet(s, a);
   ac.onclick = () => sureAc(s, a);
-  sira.append(
-    sec,
-    ac,
-    okuDugmesi(() => d),
-  );
+  sira.append(sec, ac);
   if (ne) d.append(mk("p", "rsub", ne));
   d.append(mk("p", "kok", v[0]), anlam(v[1]), sira);
   return d;

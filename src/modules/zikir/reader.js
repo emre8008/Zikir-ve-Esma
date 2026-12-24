@@ -1,6 +1,5 @@
 import { seansYeri } from "./session.ts";
 import { sesliBirak, sesliBolum } from "./audio.ts";
-import { okuDugmesi } from "../../ui/sesli-oku.ts";
 import { kaynakKutusu } from "../library/source.ts";
 import { anlik, geriKoy } from "../../core/history.ts";
 import { CATS, NOTE } from "../../content/library.js";
@@ -74,12 +73,7 @@ export function renderReader(reset) {
     p.append(q);
   }
   p.append(mk("p", "ok serif", x.t));
-  if (x.m) {
-    const an = mk("p", "an", x.m),
-      o = okuDugmesi(() => p, "ano okuan");
-    o.setAttribute("aria-label", "Anlamı sesli oku");
-    p.append(mk("h4", "", "Anlamı"), an, o);
-  }
+  if (x.m) p.append(mk("h4", "", "Anlamı"), mk("p", "an", x.m));
   const nt = NOTE[x.c],
     ex = [];
   if (x.note) ex.push(mk("div", "note", x.note));

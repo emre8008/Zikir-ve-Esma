@@ -112,7 +112,6 @@ export function renderKonu(h: HTMLElement, id: string): string | null {
           form.el.scrollIntoView({ block: "center" });
         });
         b.setAttribute("aria-label", q + " Bu soruya yaz");
-        b.classList.add("okunur");
         return b;
       }),
     ),

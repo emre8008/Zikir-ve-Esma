@@ -1,7 +1,4 @@
 import { acilir } from "../../ui/controls.js";
-import { okumaAyarlari } from "../../ui/sesli-oku.ts";
-import { neyDegisti, neyGuncelle } from "../../services/ney.ts";
-import { neyDosyaOku, neyDosyaSil, neyDosyaYaz } from "../../services/ney-kendi.ts";
 import { sesHatasi } from "../../services/ses-deposu.ts";
 import { sesKapat, ZSES } from "../../services/zikir-sesi.ts";
 import { evSiraSheet } from "../home/order.ts";
@@ -142,49 +139,6 @@ export function picker(key, title, map) {
     b.onclick = closeSheet;
     a.append(b);
   });
-}
-/** Hazır kayıt yerine kişinin telefonundaki bir ses dosyası */
-function kendiNey() {
-  const g = grp(),
-    i = mk("input");
-  i.type = "file";
-  i.accept = "audio/*,.mp3,.m4a,.wav,.aac";
-  i.hidden = true;
-  i.setAttribute("aria-label", "Ney kaydı dosyası");
-  const ciz = async () => {
-    const d = await neyDosyaOku().catch(() => null);
-    g.replaceChildren(
-      i,
-      lnk("Çalan kayıt", d ? d.ad : "Hazır ney kaydı", () => i.click()),
-      act(d ? "Başka bir dosya seç" : "Telefonumdan ney kaydı seç", () => i.click()),
-    );
-    if (d)
-      g.append(
-        act("Hazır ney kaydına dön", async () => {
-          await neyDosyaSil();
-          await neyDegisti();
-          await ciz();
-          toast("Hazır ney kaydı çalacak");
-        }),
-      );
-  };
-  i.onchange = async () => {
-    const f = i.files[0];
-    if (!f) return;
-    try {
-      await neyDosyaYaz(f);
-      S.ney = true;
-      save();
-      await neyDegisti();
-      toast("Kendi ney kaydın çalacak");
-      renderSub();
-    } catch (e) {
-      toast(sesHatasi(e));
-      i.value = "";
-    }
-  };
-  void ciz();
-  return g;
 }
 /** Zikirlere ve sûrelere eklenen kişisel sesler; tek tek silme zikrin kendi sayfasındadır */
 function zikirSesleri() {
@@ -466,17 +420,7 @@ export const SUBS = {
     "Ses, titreşim ve efekt",
     (h) => {
       h.append(
-        secT("Ney"),
-        grp(
-          srow("Arka planda ney", swc("ney", neyGuncelle), "İlk dokunuşta başlar; Kur’an okurken susar"),
-          slr("Ney sesi", "neyV", 5, 100, neyGuncelle, (v) => "%" + v),
-        ),
-        kendiNey(),
-        foot(
-          "Hazır kayıt gerçek ney icrasıdır: SegahNey atölyesi, İzmir. Kayıt: xserra, Freesound (CC BY 4.0). Kendi seçtiğin dosya yalnızca bu cihazda durur; yedeğe girmez, hiçbir yere gönderilmez.",
-        ),
         zikirSesleri(),
-        ...okumaAyarlari(renderSub),
         secT("Sesler"),
         grp(
           lnk("Tık sesi", TICKS[S.sTick][0], () => picker("sTick", "Tık sesi", TICKS)),
@@ -1203,8 +1147,7 @@ export const SUBS = {
     "Sürüm geçmişi",
     (h) => {
       const L = [
-          ["5.0.0-b11", "Sesli okuma daha tok ve anlaşılır; ton ve ses seçimi"],
-          ["5.0.0-b10", "Sesli okuma: anlamlar, sözler ve yazılar"],
+          ["5.0.0-b12", "Ney, Ana Sayfa’daki kalp ve sesli okuma kaldırıldı"],
           ["5.0.0-b9", "İlk açılışta boş ekran yerine kalp"],
           ["5.0.0-b8", "Âyet tekrarı; sûrelere kendi ses dosyanı ekleme ve bölüm tekrarı"],
           ["5.0.0-b7", "Hızlı açılış, bitiş tarihli hatim planı, Ana Sayfa sırası, sesli zikir, pusula uyarısı"],
@@ -1324,7 +1267,6 @@ export const SUBS = {
             ? [extLink("Hadisler", "HadeethEnc.com · sürüm " + HADIS_SURUM, "https://hadeethenc.com/tr/home")]
             : []),
           extLink("Yer koordinatları", "GeoNames · CC BY 4.0", "https://www.geonames.org"),
-          extLink("Ney kaydı", "xserra, Freesound · CC BY 4.0", "https://freesound.org/people/xserra/sounds/115614/"),
           extLink("Vakit ve kıble hesabı", "Adhan kütüphanesi · lisanslar", "lisanslar.txt"),
         ),
         foot(
