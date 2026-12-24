@@ -4748,6 +4748,8 @@ body:has(#yukle) #tabbar {
 #sessiz.on {
   opacity: 1;
   visibility: visible;
+  /* Açılırken görünürlük hemen değişir; yoksa sayma düğmesi ilk karede odak alamaz */
+  transition: opacity var(--dur-2);
 }
 #sessiz .sbig {
   position: absolute;
