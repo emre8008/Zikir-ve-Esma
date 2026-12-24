@@ -1,4 +1,3 @@
-import { neyGuncelle } from "../services/ney.ts";
 import { kullan } from "../core/usage.ts";
 import { simdikiSoz } from "../core/soz-sirasi.ts";
 import { $, S } from "../core/state.js";
@@ -65,7 +64,6 @@ export function goTab(k) {
   refresh();
 }
 export function refresh() {
-  void neyGuncelle();
   ({
     today: renderToday,
     self: renderSelf,

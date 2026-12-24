@@ -2,7 +2,7 @@ import { programKartlari } from "../zikir/daily-plan.ts";
 import { I } from "../../content/library.js";
 import { $, S, day, dk, save } from "../../core/state.js";
 import { get, target, todayTotal } from "../../core/counts.js";
-import { KALP, NL, RES, RING, assignRES, first, mk, setRing } from "../../ui/dom.js";
+import { NL, RES, RING, assignRES, first, mk, setRing } from "../../ui/dom.js";
 import { goTab } from "../../app/navigation.js";
 import { itemRow, streak } from "../../ui/item-list.js";
 import { asst, recommend, slotNow } from "../library/smart.js";
@@ -15,7 +15,6 @@ import { gununAyetiKarti } from "../quran/daily-verse.ts";
 import { HADIS_VAR, gununHadisKarti } from "../hadith/hadith.ts";
 import { grp, lnk } from "../../ui/controls.js";
 import { openItem } from "../zikir/reader.js";
-import { neyGuncelle } from "../../services/ney.ts";
 import { dusunceKarti, kisiselSatirlar, soruKarti } from "../self/daily.ts";
 import { gonulKarti } from "../self/gonul.ts";
 import { evSirasi } from "./order.ts";
@@ -71,7 +70,6 @@ export function renderToday() {
   const h = $("today");
   h.innerHTML = "";
   const bas = mk("div", "evbas");
-  bas.innerHTML = KALP;
   const tar = mk("div", "evtar");
   tar.append(
     mk("h1", "sr", "Ana Sayfa"),
@@ -79,17 +77,6 @@ export function renderToday() {
     mk("p", "cap", bugunHicri() || ""),
   );
   bas.append(tar);
-  const ney = mk("button", "neyd", S.ney ? "♫ Ney" : "♫ Kapalı");
-  ney.setAttribute("aria-label", "Arka planda ney");
-  ney.setAttribute("aria-pressed", String(S.ney));
-  ney.onclick = () => {
-    S.ney = !S.ney;
-    save();
-    ney.textContent = S.ney ? "♫ Ney" : "♫ Kapalı";
-    ney.setAttribute("aria-pressed", String(S.ney));
-    void neyGuncelle();
-  };
-  bas.append(ney);
   h.append(bas);
   const B = {},
     koy = (id, ...n) => (B[id] ??= []).push(...n);

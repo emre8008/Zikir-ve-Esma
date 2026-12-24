@@ -46,8 +46,6 @@ export const ENUM = {
   libview: ["grid", "list"],
   kSira: ["mushaf", "nuzul"],
   kGor: ["ikisi", "okunus", "anlam"],
-  okHiz: ["0.8", "1", "1.2", "1.5"],
-  okTon: ["0.65", "0.8", "1"],
   vOnce: [0, 5, 10, 15, 30],
 };
 export const RANGE = {
@@ -58,7 +56,6 @@ export const RANGE = {
   blur: [0, 100],
   shine: [0, 100],
   vol: [0, 100],
-  neyV: [0, 100],
   rad: [0, 2],
   fs: [0, 3],
   goal: [50, 100000],

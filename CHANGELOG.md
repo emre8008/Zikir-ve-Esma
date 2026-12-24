@@ -1,8 +1,12 @@
 # Değişiklik Günlüğü
-## 5.0.0-b12
+## 5.0.0-b13 (yayınlanmadı)
 - Sessiz zikir modu: zikir ekranındaki ay düğmesiyle açılır. Ekran kararır, ekranın her yeri tek sayma düğmesi olur; sayı çok soluk görünür
-- Bu modda hiç ses çıkmaz (tık, zil, ney, sesli zikir ve sesli okuma susar), kutlama çizilmez; titreşim ayara göre sürer, her 33'te çift, hedefte üçlü titreşim
+- Bu modda hiç ses çıkmaz (tık, zil ve sesli zikir susar), kutlama çizilmez; titreşim ayara göre sürer, her 33'te çift, hedefte üçlü titreşim
 - −1, dokunma kilidi ve yanlış dokunma koruması burada da çalışır; ✕, geri tuşu ya da Esc ile çıkılır. Ekran açık kalır
+
+## 5.0.0-b12
+- Arka plandaki ney, ayarları, ses dosyası (1,4 MB) ve Ana Sayfa’daki kalp kaldırıldı. Uygulama simgesi değişmedi
+- Sesli okuma (telefon sesi) kullanıcı isteğiyle kaldırıldı. Kişinin kendi kayıtları (Sesli zikir, sûre sesi) duruyor
 
 ## 5.0.0-b11 (yayınlandı: 2026-12-24)
 - Sesli okuma: daha tok ton, biraz daha ağır okuma, yüklüyse kaliteli Türkçe ses; ayarda ton seçimi ve sesleri dinleyerek seçme

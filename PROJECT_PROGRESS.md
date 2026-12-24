@@ -25,8 +25,8 @@ Sıra:
 - [x] 3.7 Android simge kısayolları
 - [ ] 3.8 GitHub'da WebKit testleri ve yayın bitti; kullanıcı telefonda kayıtlarının durduğunu bildirdi (2026-12-24); ses kaydı, kilitli ekranda ses ve pusula sonucu bekleniyor
 - [x] 3.9 İlk açılış (b9): dosyalar inerken kalp görünür (yavaş ağda ~1. sn; önceden ~1,9 sn boş ekran). Uygulamanın hazır olma süresi değişmedi (~2 sn). Dua ve söz metinleri (260 KB'ın ~113 KB'ı) ana sayfada hemen gerektiği için ayrılmadı
-- [x] 3.10 Sesli okuma (b10): bütün okuma ekranlarında; gerçek telefon sesiyle deneme kullanıcıda
-- [x] 3.11 Sessiz zikir modu (b12, kullanıcı isteği 2026-12-24): karanlık ekran, her yere dokunarak sayma, hiç ses yok; titreşim ayara göre (33'te çift, hedefte üçlü). Geliştirme dalında; `main` birleştirmesi ve yayın kullanıcıya soruldu. Gerçek telefonda titreşim ve parlaklık denenmedi
+- [x] 3.10 Sesli okuma b10–b11 ile eklendi, kullanıcı isteğiyle b12 ile kaldırıldı
+- [x] 3.11 Sessiz zikir modu (b13, kullanıcı isteği 2026-12-24): karanlık ekran, her yere dokunarak sayma, hiç ses yok; titreşim ayara göre (33'te çift, hedefte üçlü). Geliştirme dalında; `main` birleştirmesi ve yayın kullanıcıya soruldu. Gerçek telefonda titreşim ve parlaklık denenmedi
 - Beklemede: hesap ve eşitleme (kullanıcı: "Şimdilik dursun para harcamayalım"), widget (mağaza uygulaması gerekir)
 
 Ses kaynağı araştırması: QuranicAudio yalnızca kişisel kullanıma izin veriyor; alquran.cloud ses haklarının sahiplerinde olduğunu yazıyor. Aday: Wikimedia Commons'ta Aaqib Azeez'in "kendi eseri" dediği CC0 Bakara kaydı (arama özetinden; tüm sûreler ve hak sahipliği doğrulanmadı). Internet Archive'daki "kamu malı" etiketleri yükleyenin beyanı, tek başına yeterli değil.
@@ -53,7 +53,7 @@ Ses kaynağı araştırması: QuranicAudio yalnızca kişisel kullanıma izin ve
 
 Yayında olan: 5.0.0-b11 (2026-12-24).
 ## Kaldığımız yer
-b11 yayında. Kalan: gerçek telefonda deneme (sesli okuma, ses kaydı, kilitli ekranda ses, pusula), izinli kıraat ve Arapça metin. Ayrıntı: dosyanın başındaki Aşama 3.
+b11 yayında. Kalan: gerçek telefonda deneme (ses kaydı, kilitli ekranda ses, pusula), izinli kıraat ve Arapça metin. Ayrıntı: dosyanın başındaki Aşama 3.
 ## "DEVAM ET" yazılınca
 Bu dosyayı oku → `git status` ve dalı denetle → PROJECT_TODO.md > KALP → işi sürdür.
 ## Değişmeyen kurallar

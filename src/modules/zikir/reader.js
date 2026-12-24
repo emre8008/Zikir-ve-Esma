@@ -1,6 +1,5 @@
 import { seansYeri } from "./session.ts";
 import { sesliBirak, sesliBolum } from "./audio.ts";
-import { okuDugmesi } from "../../ui/sesli-oku.ts";
 import { kaynakKutusu } from "../library/source.ts";
 import { anlik, geriKoy } from "../../core/history.ts";
 import { CATS, NOTE } from "../../content/library.js";
@@ -8,9 +7,20 @@ import { $, S, save } from "../../core/state.js";
 import { cur, get, setCount, target, todayTotal } from "../../core/counts.js";
 import { customDeleteSheet, customSheet } from "../library/custom.js";
 import { CTX, NL, RING, RT, assignCTX, assignRES, assignRT, first, live, mk, setRing } from "../../ui/dom.js";
-import { SESSIZ, buzz, celebrate, chime, mile, popEl, sessizAyarla, tick, toast, toastSonra, toastUndo, ui } from "../../ui/feedback.js";
-import { neyGuncelle } from "../../services/ney.ts";
-import { okuKapat } from "../../services/oku.ts";
+import {
+  SESSIZ,
+  buzz,
+  celebrate,
+  chime,
+  mile,
+  popEl,
+  sessizAyarla,
+  tick,
+  toast,
+  toastSonra,
+  toastUndo,
+  ui,
+} from "../../ui/feedback.js";
 import { applyTheme, wake } from "../../ui/theme.js";
 import { closeSheet, sheet } from "../../ui/sheet.js";
 import { refresh } from "../../app/navigation.js";
@@ -77,12 +87,7 @@ export function renderReader(reset) {
     p.append(q);
   }
   p.append(mk("p", "ok serif", x.t));
-  if (x.m) {
-    const an = mk("p", "an", x.m),
-      o = okuDugmesi(() => p, "ano okuan");
-    o.setAttribute("aria-label", "Anlamı sesli oku");
-    p.append(mk("h4", "", "Anlamı"), an, o);
-  }
+  if (x.m) p.append(mk("h4", "", "Anlamı"), mk("p", "an", x.m));
   const nt = NOTE[x.c],
     ex = [];
   if (x.note) ex.push(mk("div", "note", x.note));
@@ -370,8 +375,6 @@ export function openSessiz() {
   if (SESSIZ) return;
   sessizAyarla(true);
   sesliBirak("");
-  okuKapat();
-  void neyGuncelle();
   $("focus").classList.remove("on");
   document.body.classList.add("sessiz-on");
   $("sessiz").classList.add("on");
@@ -392,7 +395,6 @@ export function closeSessiz() {
   document.body.classList.remove("sessiz-on");
   $("sessiz").classList.remove("on");
   SESSIZ_ARKA.forEach((i) => ($(i).inert = false));
-  void neyGuncelle();
   const r = $("p-read").classList.contains("on");
   wake(S.wake && r);
   if (r) $("rsessiz").focus({ preventScroll: true });

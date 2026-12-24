@@ -4116,11 +4116,6 @@ h1.lg + .group {
   align-items: center;
   gap: 10px;
 }
-.evbas .kalp {
-  width: 46px;
-  height: 46px;
-  flex: none;
-}
 .onbk {
   width: 76px;
   height: 76px;
@@ -4262,17 +4257,6 @@ h1.lg + .group {
 }
 #catb > .group + .group {
   margin-top: 14px;
-}
-.evbas .neyd {
-  margin-left: auto;
-  min-height: var(--tap);
-  min-width: var(--tap);
-  padding: 0 14px;
-  border-radius: 999px;
-  background: var(--fill);
-  color: var(--ink);
-  font-size: var(--f15);
-  font-weight: 600;
 }
 /* Okunurluk: sakin başlıklar, açılır bölümler, tam görünen mod açıklamaları */
 h1.lg {
@@ -4608,17 +4592,17 @@ h1.lg {
   width: auto;
   margin: 0;
 }
-#p-cat .nav:has(#coku:not([hidden])) #cnt2 {
-  left: 62%;
-  max-width: 38%;
-}
-/* Sûrede iki düğme var: geri düğmesi yalnız ok olur ki sûre adı ve âyet sayısı sığsın */
-#p-cat .nav:has(#kgec:not([hidden])) #cback {
-  font-size: 0;
+#kgec {
+  position: absolute;
+  right: 10px;
+  width: var(--tap);
+  min-width: 0;
+  padding: 0;
+  justify-content: center;
 }
 #p-cat .nav:has(#kgec:not([hidden])) #cnt2 {
-  left: 42%;
-  max-width: 46%;
+  left: 60%;
+  max-width: 36%;
 }
 .sesli .group {
   background: none;
@@ -4664,71 +4648,7 @@ body:has(#yukle) #tabbar {
   visibility: hidden;
 }
 
-/* Sesli okuma */
-.navs {
-  display: flex;
-  gap: 6px;
-  position: absolute;
-  right: 10px;
-  z-index: 1;
-}
-#coku,
-#kgec {
-  width: var(--tap);
-  min-width: 0;
-  padding: 0;
-  justify-content: center;
-}
-#coku[hidden],
-#kgec[hidden] {
-  display: none;
-}
-#coku[aria-pressed="true"] {
-  background: var(--tint);
-  color: var(--bg);
-}
-.okunuyor {
-  background: color-mix(in srgb, var(--tint) 14%, transparent);
-  box-shadow: 0 0 0 6px color-mix(in srgb, var(--tint) 14%, transparent);
-  border-radius: 6px;
-}
-.okuan {
-  margin-top: 8px;
-}
-
-.okubar {
-  position: fixed;
-  z-index: 40;
-  left: 50%;
-  top: calc(env(safe-area-inset-top, 0px) + 54px);
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: 4px 8px;
-  border-radius: 999px;
-  background: #17302b;
-  color: #fff;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
-  white-space: nowrap;
-}
-.okubar button {
-  min-width: 44px;
-  height: 44px;
-  color: #fff;
-  font-size: 18px;
-  font-weight: 600;
-}
-.okubar button:disabled {
-  opacity: 0.4;
-}
-.okubar span {
-  font-size: 14px;
-  padding: 0 4px;
-  font-variant-numeric: tabular-nums;
-}
-
-/* ===== 5.0.0-b12: sessiz zikir modu ===== */
+/* ===== 5.0.0-b13: sessiz zikir modu ===== */
 #sessiz {
   position: fixed;
   inset: 0;

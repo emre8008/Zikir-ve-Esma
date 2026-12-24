@@ -1,6 +1,5 @@
 import SECKI from "../../content/gunun-ayeti.json";
 import { mk } from "../../ui/dom.js";
-import { okuDugmesi } from "../../ui/sesli-oku.ts";
 import { anlam, sureAc } from "./reader.ts";
 import { ESER } from "./text.ts";
 
@@ -16,17 +15,12 @@ export function gununAyetiKarti(): HTMLElement {
     d = mk("article", "card gkart gayet"),
     b = mk("button", "ano", "Sûrede aç");
   b.onclick = () => sureAc(s, a);
-  const alt = mk("div", "halt");
-  alt.append(
-    b,
-    okuDugmesi(() => d),
-  );
   d.append(
     mk("div", "sec", "Günün âyeti"),
     mk("p", "kok", okunus),
     anlam(metin),
     mk("p", "rsub", `${ad} ${s}:${a} · ${ESER}`),
-    alt,
+    b,
   );
   return d;
 }
