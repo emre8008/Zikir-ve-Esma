@@ -1,18 +1,22 @@
 # Değişiklik Günlüğü
-## 5.0.0-b9 (yayınlanmadı)
+## 5.0.0-b10
+- Sesli okuma: Kur'an ve zikir anlamları, Gönül Sözleri, düşünce yazıları, konular ve kendi yazıların
+- Okunan yer işaretlenir; duraklatma, önceki/sonraki, hız ve ses seçimi. Telefonun kendi Türkçe sesi kullanılır, metin gönderilmez
+
+## 5.0.0-b9 (yayınlandı: 2026-12-23)
 - İlk açılışta dosyalar inerken boş ekran yerine kalp görünür
 
-## 5.0.0-b8 (yayınlanmadı)
+## 5.0.0-b8 (b9 ile yayınlandı)
 - Âyet tekrarı: 1-10 âyet, 3-40 kez, metni gizleyip ezberden okuma; kaldığın sayı saklanır
 - Sûrelere kendi ses dosyanı ya da kaydını ekleme, bölüm tekrarı; hazır kıraat yok (izinli kayıt bekleniyor)
-## 5.0.0-b7 (yayınlanmadı)
+## 5.0.0-b7 (b9 ile yayınlandı)
 - Hızlı açılış: uygulama önce telefondaki kopyadan açılır, yeni sürüm arkada iner ve "Yenile" ile gelir; yarım kalmış yayın kurulmaz
 - Kur'an: bitiş tarihli hatim planı ve günlük pay; okunuş/anlam düğmesi sayfada ve üst çubukta, geçişte âyet yerinde kalır; açılış sayfası olarak Kur'an seçilebilir
 - Ana Sayfa bölümlerinin sırası değiştirilebilir
 - Pusula: iPhone'un bildirdiği sapma yüksekse uyarı ve ayar yönergesi; ayarsız pusulayla yön gösterilmez
 - Sesli zikir: kendi sesini kaydetme ya da dosya seçme, 1, 3, 7, 33 kez ya da sürekli çalma; yalnızca telefonda durur, sayıyı artırmaz
 - Android'de simgeye basılı tutunca Kur'an, Zikir, Serbest sayaç, Namaz vakitleri
-## 5.0.0-b6 (yayınlanmadı)
+## 5.0.0-b6 (b9 ile yayınlandı)
 - Kur'an kitap gibi: tek sayfa, küçük âyet numaraları metnin içinde; yalnız okunuş ya da yalnız anlam seçilince metin kesintisiz akar; başlıkta "sûre · âyet / toplam"
 - Okunuş ve anlam her temada ayrı renkte; okunuş artık düz yazı (italik ayarlardan açılabilir)
 - Yeni alt menü: Ana Sayfa, Kur'an, Zikir, Kendim (Kendini Tanı ve Düşün), Menü. Menü ekranı büyük simgeli düğmelerden oluşur
@@ -21,7 +25,7 @@
 - Kendi ney kaydın: Ayarlar › Ses'ten telefondaki bir ses dosyası seçilebilir; yalnızca cihazda durur
 - Gönül Sözleri: 170 yeni söz; 503 kaynaklı söz
 - Düzeltme: kapalı alt pencere ekranın dibinde boş bir çubuk olarak görünüyordu
-## 5.0.0-b5 (yayınlanmadı)
+## 5.0.0-b5 (b9 ile yayınlandı)
 - Gönül Sözleri: Abdülkadir Geylânî (10), Halid-i Bağdâdî (12) ve Niyâzî-i Mısrî (4) eklendi; 333 kaynaklı söz
 
 ## 5.0.0-b4 (yayınlandı: 2026-12-23)

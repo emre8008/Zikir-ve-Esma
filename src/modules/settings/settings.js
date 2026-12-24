@@ -1,4 +1,5 @@
 import { acilir } from "../../ui/controls.js";
+import { okumaAyarlari } from "../../ui/sesli-oku.ts";
 import { neyDegisti, neyGuncelle } from "../../services/ney.ts";
 import { neyDosyaOku, neyDosyaSil, neyDosyaYaz } from "../../services/ney-kendi.ts";
 import { sesHatasi } from "../../services/ses-deposu.ts";
@@ -475,6 +476,7 @@ export const SUBS = {
           "Hazır kayıt gerçek ney icrasıdır: SegahNey atölyesi, İzmir. Kayıt: xserra, Freesound (CC BY 4.0). Kendi seçtiğin dosya yalnızca bu cihazda durur; yedeğe girmez, hiçbir yere gönderilmez.",
         ),
         zikirSesleri(),
+        ...okumaAyarlari(renderSub),
         secT("Sesler"),
         grp(
           lnk("Tık sesi", TICKS[S.sTick][0], () => picker("sTick", "Tık sesi", TICKS)),
@@ -1201,6 +1203,7 @@ export const SUBS = {
     "Sürüm geçmişi",
     (h) => {
       const L = [
+          ["5.0.0-b10", "Sesli okuma: anlamlar, sözler ve yazılar"],
           ["5.0.0-b9", "İlk açılışta boş ekran yerine kalp"],
           ["5.0.0-b8", "Âyet tekrarı; sûrelere kendi ses dosyanı ekleme ve bölüm tekrarı"],
           ["5.0.0-b7", "Hızlı açılış, bitiş tarihli hatim planı, Ana Sayfa sırası, sesli zikir, pusula uyarısı"],

@@ -1,6 +1,7 @@
 import { S } from "../core/state.js";
 import { CATV, TAB } from "../ui/dom.js";
 import { ac } from "../ui/feedback.js";
+import { okuDurumu, okuyor } from "./oku.ts";
 import { kaydediyor, sesDurumu, zikirSesiCaliyor } from "./zikir-sesi.ts";
 import { neyDosyaOku } from "./ney-kendi.ts";
 
@@ -56,6 +57,7 @@ const uygun = (): boolean =>
   S.ney &&
   !zikirSesiCaliyor() &&
   !kaydediyor() &&
+  !okuyor() &&
   dokunuldu &&
   !document.hidden &&
   TAB !== "quran" &&
@@ -161,5 +163,6 @@ export function initNey(): void {
   };
   for (const o of ["click", "keydown"]) document.addEventListener(o, ilk, { once: true, capture: true });
   sesDurumu(() => void neyGuncelle());
+  okuDurumu(() => void neyGuncelle());
   document.addEventListener("visibilitychange", () => void neyGuncelle());
 }

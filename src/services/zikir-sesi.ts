@@ -12,15 +12,16 @@ let e: HTMLAudioElement | null = null,
   tekrar = 1,
   aralik: { b: number; s: number } | null = null,
   is = 0,
-  haber: () => void = () => {},
-  durum: () => void = () => {};
+  haber: () => void = () => {};
+const D: (() => void)[] = [];
 export const zikirSesiCaliyor = (): boolean => !!e && !e.paused;
 export const calanZikir = (): string => kimin;
 export const zikirSesi = () => ({ sn: e?.currentTime || 0, sure: e?.duration || 0, tur, tekrar, aralik });
 /** Ekrandaki denetimler buradan haber alır */
 export const sesDinle = (f: () => void): void => void (haber = f);
 /** Ney, zikir sesi çalarken susar */
-export const sesDurumu = (f: () => void): void => void (durum = f);
+export const sesDurumu = (f: () => void): void => void D.push(f);
+const durum = (): void => D.forEach((f) => f());
 const degisti = (): void => {
   haber();
   durum();

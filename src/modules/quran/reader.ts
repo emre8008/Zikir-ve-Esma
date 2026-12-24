@@ -3,6 +3,7 @@ import { assignCATV, CATV, mk } from "../../ui/dom.js";
 import { act, foot, grp, secT, segc, slr, srow, swc } from "../../ui/controls.js";
 import { applyTheme } from "../../ui/theme.js";
 import { closeSheet, sheet } from "../../ui/sheet.js";
+import { okunacaklar, sesliOku } from "../../ui/sesli-oku.ts";
 import { toast, toastUndo } from "../../ui/feedback.js";
 import { openCat, renderCat } from "../library/library.js";
 import { ayetMetni, ESER, sure } from "./text.ts";
@@ -160,6 +161,23 @@ function isaretle(s: number, a: number): void {
     yenile();
   });
 }
+/** Sûre açıksa o âyetten, değilse sûreyi açıp o âyetten okur */
+function buradanOku(s: number, a: number): void {
+  if (S.kGor === "okunus") {
+    S.kGor = "ikisi";
+    save();
+  }
+  sureAc(s, a);
+  const h = $("catb") as HTMLElement,
+    L = okunacaklar(h);
+  void sesliOku(
+    () => okunacaklar(h),
+    Math.max(
+      0,
+      L.findIndex((p) => p.el.closest<HTMLElement>(".ayet")?.dataset.a === String(a)),
+    ),
+  );
+}
 export function ayetSheet(s: number, a: number): void {
   const k = s + ":" + a;
   sheet(`${sure(s).ad} ${k}`, (p: HTMLElement) => {
@@ -174,6 +192,10 @@ export function ayetSheet(s: number, a: number): void {
         }),
         act(notu(s, a) ? "Notumu düzenle" : "Not yaz", () => notSheet(s, a)),
         act("Tekrar ederek oku…", () => tekrarBaslat(s, a)),
+        act("Anlamı buradan sesli oku", () => {
+          closeSheet();
+          buradanOku(s, a);
+        }),
         act("Yer imi koy", () => yerImiSheet(s, a)),
         ...(a > okunan(s) ? [act("Buraya kadar okudum", () => isaretle(s, a))] : []),
         act("Kopyala", () => {
@@ -231,6 +253,8 @@ function yeriKaydet(): void {
   const ust = h.scrollTop + 80,
     L = [...h.querySelectorAll<HTMLElement>(".ayet")],
     e =
+      // Sesli okumada yer, okunan âyettir
+      h.querySelector(".okunuyor")?.closest<HTMLElement>(".ayet") ||
       (Math.abs(h.scrollTop - gidilen) < 2 && L[hedef - 1]) ||
       L.find((x) => x.offsetTop + x.offsetHeight > ust) ||
       L.at(-1);
