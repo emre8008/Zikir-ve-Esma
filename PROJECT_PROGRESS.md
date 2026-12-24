@@ -23,7 +23,7 @@ Sıra:
 - [x] 3.6a Âyet tekrarı ve sûreye kendi ses dosyası
 - [ ] 3.6b Hazır kıraat: önce kayıt kaynağı ve okuyan kişi doğrulanmalı, kullanıcı kararı gerekir
 - [x] 3.7 Android simge kısayolları
-- [ ] 3.8 GitHub'da WebKit testleri ve yayın bitti; gerçek telefonda deneme kaldı
+- [ ] 3.8 GitHub'da WebKit testleri ve yayın bitti; kullanıcı telefonda kayıtlarının durduğunu bildirdi (2026-12-24); ses kaydı, kilitli ekranda ses ve pusula sonucu bekleniyor
 - [x] 3.9 İlk açılış (b9): dosyalar inerken kalp görünür (yavaş ağda ~1. sn; önceden ~1,9 sn boş ekran). Uygulamanın hazır olma süresi değişmedi (~2 sn). Dua ve söz metinleri (260 KB'ın ~113 KB'ı) ana sayfada hemen gerektiği için ayrılmadı
 - Beklemede: hesap ve eşitleme (kullanıcı: "Şimdilik dursun para harcamayalım"), widget (mağaza uygulaması gerekir)
 
