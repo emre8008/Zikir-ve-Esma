@@ -341,6 +341,23 @@ T('güvenlik ilkesi etkin: satır içi kod ve dış bağlantı engellenir, uygul
   const r=await p.evaluate(async()=>{const s=document.createElement('script');s.textContent='window.__kotu=1';document.body.append(s);let dis='';try{await fetch('https://example.com/')}catch(e){dis='engel'}await new Promise(r=>setTimeout(r,200));return[window.__kotu,dis,__i.length>=2]});assert.deepEqual(r,[undefined,'engel',true])});
 
 T('serbest sayaç klavyeyle sayar ve adı güncellenir',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.evaluate(()=>goTab('count'));await p.focus('#cbig');await p.keyboard.press('Enter');await p.waitForTimeout(400);await p.keyboard.press(' ');assert.equal(await p.evaluate(()=>S.free),2);assert.equal(await p.getAttribute('#cbig','aria-label'),'2, say')});
+T('sessiz zikir modu: karanlık ekranın her yeri sayar, hiç ses çıkmaz; −1, hedef ve kilit çalışır; geri tuşu ve ✕ ile çıkılır',async({sayfa})=>{const p=await sayfa();
+  await p.addInitScript(()=>{window.__osc=0;const A=window.AudioContext||window.webkitAudioContext;if(A){const o=A.prototype.createOscillator;A.prototype.createOscillator=function(){__osc++;return o.call(this)}}});
+  await p.goto('/');await p.evaluate(()=>{S.tg.b1=33;S.guard='off';S.sTick='wood';S.sEnd='chime';S.sMile='soft';S.sUi=true;openItem('b1',['b1'])});
+  await p.click('#rsessiz');await p.locator('#sessiz.on').waitFor();assert.deepEqual(await p.evaluate(()=>[document.activeElement.id,SESSIZ,$('p-read').inert]),['sbig',true,true]);
+  const o0=await p.evaluate(()=>__osc);await p.mouse.click(40,300);await p.mouse.click(350,600);await p.mouse.click(200,120);await p.focus('#sbig');await p.keyboard.press('Enter');
+  assert.equal(await p.evaluate(()=>S.today.b1),4);assert.equal(await p.textContent('#snum'),'4');assert.equal(await p.getAttribute('#sbig','aria-label'),'4 / 33 kalan 29. Say');
+  await p.click('#sminus');assert.equal(await p.evaluate(()=>S.today.b1),3);
+  await p.evaluate(()=>{setCount('b1',32);paint()});await p.mouse.click(200,400);await p.locator('#sessiz.done').waitFor();assert.equal(await p.evaluate(()=>S.today.b1),33);
+  await p.waitForTimeout(300);assert.equal(await p.evaluate(()=>__osc),o0,'sessiz modda ses çıktı');assert.equal(await p.locator('.cel').count(),0,'sessiz modda kutlama çizildi');
+  await p.click('#slock');assert.equal(await p.getAttribute('#slock','aria-pressed'),'true');await p.mouse.click(200,400);assert.equal(await p.evaluate(()=>S.today.b1),33);await p.evaluate(()=>setLock(false));
+  await p.evaluate(()=>history.back());await p.locator('#sessiz.on').waitFor({state:'detached'});assert.deepEqual(await p.evaluate(()=>[SESSIZ,$('p-read').classList.contains('on'),$('p-read').inert]),[false,true,false]);
+  await p.click('#rsessiz');await p.locator('#sessiz.on').waitFor();await p.click('#sx');await p.locator('#sessiz.on').waitFor({state:'detached'});assert.equal(await p.evaluate(()=>document.activeElement.id),'rsessiz');
+  await p.evaluate(o=>{window.__o0=o},o0);await p.click('#rring');await bekle(p,()=>__osc>__o0);assert.equal(await p.evaluate(()=>S.today.b1),34);
+  await p.reload();assert.equal(await p.evaluate(()=>S.today.b1),34);
+  await p.setViewportSize({width:320,height:640});await p.evaluate(()=>openItem('b1',['b1']));const r=await p.evaluate(()=>{const b=$('rsessiz').getBoundingClientRect();return[b.right<=innerWidth,b.width>=40,document.documentElement.scrollWidth>innerWidth]});assert.deepEqual(r,[true,true,false]);
+  await p.click('#rsessiz');for(const i of['sx','sminus','slock']){const b=await p.locator('#'+i).boundingBox();assert.ok(b.x>=0&&b.y>=0&&b.x+b.width<=320&&b.y+b.height<=640,i+' ekran dışında')}});
+
 
 T('günün âyeti: metin kaynakla aynı, büyük Kur’an dosyası açılışta inmez, sûrede açılır',async({sayfa})=>{const p=await sayfa(),ist=[];p.on('request',r=>{if(/kuran-.*json/.test(r.url())&&!r.serviceWorker())ist.push(r.url())});await p.goto('/');await p.getByRole('button',{name:'Daha fazla göster'}).click();await p.locator('.gayet').waitFor();assert.equal(ist.length,0);
   await p.evaluate(()=>kuranYukle());assert.deepEqual(await p.evaluate(()=>GUN_AYETLERI.filter(([s,a,ad,o,m])=>{const y=sure(s);return y.ad!==ad||y.ayet[a-1][0]!==o||y.ayet[a-1][1]!==m})),[]);
