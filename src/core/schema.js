@@ -47,6 +47,7 @@ export const ENUM = {
   kSira: ["mushaf", "nuzul"],
   kGor: ["ikisi", "okunus", "anlam"],
   okHiz: ["0.8", "1", "1.2", "1.5"],
+  okTon: ["0.65", "0.8", "1"],
   vOnce: [0, 5, 10, 15, 30],
 };
 export const RANGE = {

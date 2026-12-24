@@ -17,6 +17,8 @@ import {
   okuSurdur,
   okuYenile,
   okuyor,
+  secilenSes,
+  sesDene,
   sesKimligi,
   turkceSesler,
 } from "../services/oku.ts";
@@ -49,12 +51,23 @@ export function okunacakMetin(el: HTMLElement): string {
     const t = (x.textContent || "").trim();
     if (t) x.append(/[.!?…:;,]["”’)»]*$/.test(t) ? " " : ". ");
   });
-  return (k.textContent || "")
-    .replace(/\(s\.?a\.?v\.?\)/gi, "sallallâhu aleyhi ve sellem")
-    .replace(/\(a\.?s\.?\)/gi, "aleyhisselâm")
-    .replace(/[\p{Extended_Pictographic}\uFE0F☆★]/gu, "")
-    .replace(/\s+/g, " ")
-    .trim();
+  return (
+    (k.textContent || "")
+      .replace(/\(s\.?a\.?v\.?\)/gi, "sallallâhu aleyhi ve sellem")
+      .replace(/\(a\.?s\.?\)/gi, "aleyhisselâm")
+      .replace(/[\p{Extended_Pictographic}\uFE0F☆★]/gu, "")
+      // Ayraçlar kısa duraklamaya döner, tırnaklar okunmaz
+      .replace(/["“”«»]/g, "")
+      .replace(/[([]/g, ", ")
+      .replace(/[)\]]/g, ", ")
+      .replace(/’/g, "'")
+      .replace(/\s+/g, " ")
+      .replace(/(\s*,)+\s*([.,;:!?…])/g, "$2")
+      .replace(/\s+,/g, ",")
+      .replace(/([.!?…;:]),+/g, "$1")
+      .replace(/^[,\s]+|[,\s]+$/g, "")
+      .trim()
+  );
 }
 export function okunacaklar(kok: HTMLElement): Parca[] {
   return [...kok.querySelectorAll<HTMLElement>(OKUNUR)]
@@ -178,11 +191,23 @@ export function okumaAyarlari(yenile: () => void): HTMLElement[] {
         "Okuma hızı",
         HIZLAR.map((h) => [h, h.replace(".", ",") + "×"]),
         "okHiz",
-        okuYenile,
+        sesDene,
       ),
-      ...(V.length > 1
-        ? [lnk("Okuyan ses", (V.find((v) => sesKimligi(v) === S.okSes) || V[0]).name, () => sesSec(V, yenile))]
-        : []),
+      segRow(
+        "Ses tonu",
+        [
+          ["0.65", "Çok tok"],
+          ["0.8", "Tok"],
+          ["1", "Doğal"],
+        ],
+        "okTon",
+        sesDene,
+      ),
+      ...(V.length > 1 ? [lnk("Okuyan ses", secilenSes()?.name || "", () => sesSec(V, yenile))] : []),
+    ),
+    ...(V.length ? [act("▶ Sesi dene", sesDene)] : []),
+    foot(
+      "Daha doğal bir ses için iPhone’da Ayarlar › Erişilebilirlik › Seslendirilen İçerik › Sesler › Türkçe bölümünden “Geliştirilmiş” sesi, Android’de metin okuma ayarlarından yüksek kaliteli Türkçe sesi indir. Uygulamayı yeniden açınca kaliteli olan kendiliğinden seçilir.",
     ),
     foot(
       "Anlamları, sözleri ve yazıları telefonunun Türkçe sesi okur; metin hiçbir yere gönderilmez. Âyet ve zikirlerin okunuşu okunmaz, çünkü Türkçe ses Arapça harfleri yanlış söyler. Ney bu sırada susar. Ekran kilitlenince okuma durabilir.",
@@ -191,22 +216,29 @@ export function okumaAyarlari(yenile: () => void): HTMLElement[] {
 }
 function sesSec(V: SpeechSynthesisVoice[], yenile: () => void): void {
   sheet("Okuyan ses", (p: HTMLElement) => {
-    p.append(
-      grp(
-        ...V.map((v) =>
-          act((sesKimligi(v) === (S.okSes || sesKimligi(V[0])) ? "✓ " : "") + v.name, () => {
-            S.okSes = sesKimligi(v);
-            save();
-            closeSheet();
-            okuYenile();
-            yenile();
-          }),
-        ),
-      ),
-    );
-    const b = mk("button", "full", "Kapat");
-    b.onclick = closeSheet;
-    p.append(b);
+    const g = mk("div"),
+      ciz = (): void => {
+        const s = secilenSes();
+        g.replaceChildren(
+          grp(
+            ...V.map((v, i) =>
+              act(`${v === s ? "✓ " : ""}${i + 1}. ${v.name}`, () => {
+                S.okSes = sesKimligi(v);
+                save();
+                ciz();
+                sesDene();
+              }),
+            ),
+          ),
+        );
+      };
+    ciz();
+    const b = mk("button", "full", "Tamam");
+    b.onclick = () => {
+      closeSheet();
+      yenile();
+    };
+    p.append(foot("Dokunduğun ses kısa bir cümle okur."), g, b);
   });
 }
 export function initSesliOku(): void {

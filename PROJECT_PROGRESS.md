@@ -50,9 +50,9 @@ Ses kaynağı araştırması: QuranicAudio yalnızca kişisel kullanıma izin ve
 | + | 5.0.0-b6: kitap gibi Kur'an, yeni menü, renkli okunuş, temalar, modlar, kendi ney kaydı, 170 söz | bitti, yayında değil |
 | 14 | Yayın | 5.0.0-b4 yayında; kullanıcı telefonda kayıtlarının durduğunu bildirdi |
 
-Yayında olan: 5.0.0-b9 (2026-12-23).
+Yayında olan: 5.0.0-b10 (2026-12-24).
 ## Kaldığımız yer
-b9 yayında. Kalan: gerçek telefonda deneme (ses kaydı, kilitli ekranda ses, pusula), izinli kıraat ve Arapça metin. Ayrıntı: dosyanın başındaki Aşama 3.
+b10 yayında. Kalan: gerçek telefonda deneme (sesli okuma, ses kaydı, kilitli ekranda ses, pusula), izinli kıraat ve Arapça metin. Ayrıntı: dosyanın başındaki Aşama 3.
 ## "DEVAM ET" yazılınca
 Bu dosyayı oku → `git status` ve dalı denetle → PROJECT_TODO.md > KALP → işi sürdür.
 ## Değişmeyen kurallar

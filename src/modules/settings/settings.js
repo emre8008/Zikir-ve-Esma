@@ -1203,6 +1203,7 @@ export const SUBS = {
     "Sürüm geçmişi",
     (h) => {
       const L = [
+          ["5.0.0-b11", "Sesli okuma daha tok ve anlaşılır; ton ve ses seçimi"],
           ["5.0.0-b10", "Sesli okuma: anlamlar, sözler ve yazılar"],
           ["5.0.0-b9", "İlk açılışta boş ekran yerine kalp"],
           ["5.0.0-b8", "Âyet tekrarı; sûrelere kendi ses dosyanı ekleme ve bölüm tekrarı"],
