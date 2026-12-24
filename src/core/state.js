@@ -72,6 +72,7 @@ export let S = {
   ney: true,
   neyV: 35,
   okHiz: "1",
+  okTon: "0.8",
   okSes: "",
   pal: "zumrut",
   cust: { h: 170, s: 62, l: 30 },

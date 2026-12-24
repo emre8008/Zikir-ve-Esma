@@ -12,6 +12,7 @@
 | 5.0.0-b7: hızlı açılış, hatim planı, Ana Sayfa sırası, pusula, sesli zikir, kısayollar (Chromium, yerel) | 98/98; axe 9 ekran, 9 tema: 0 bulgu; b4'ten geçiş kayıpsız; 320 px'te taşma yok. Mikrofon yapay sesle, pusula benzetimle denendi; WebKit ve gerçek telefon denenmedi |
 | 5.0.0-b8: âyet tekrarı, sûreye kendi sesi (Chromium, yerel) | 101/101; axe yeni ekranlar, 9 tema: 0 bulgu; b4'ten geçiş kayıpsız; WebKit ve gerçek telefon denenmedi |
 | 5.0.0-b8 GitHub (f7b1df9) | Chromium geçti; WebKit 92/93: o ortamda MediaRecorder görünmedi, kayıt düğmesi çıkmadı. Test, kaydedici yoksa benzetimle sınayacak biçimde düzeltildi; yerelde 102/102. Gerçek iPhone kaydı denenmedi |
+| 5.0.0-b11: tok ton, ses seçimi (benzetilmiş ses motoru, yerel Chromium) | 111/111 |
 | 5.0.0-b10: sesli okuma (benzetilmiş ses motoru; gerçek telefon sesi denenmedi) | 110/110 yerel Chromium |
 | 5.0.0-b10 GitHub ve canlı site | Chromium ve WebKit geçti; canlı sitede düğme, okuma sırası ve çevrimdışı açılış benzetilmiş sesle denendi, hata yok |
 | 5.0.0-b9: ilk açılış ekranı (Chromium, yerel) | 103/103 |

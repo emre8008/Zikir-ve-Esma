@@ -9,12 +9,27 @@ export interface Parca {
 }
 /** Okunacakları yeniden toplar; ekran yeniden çizilince okuma yerini bulmak için */
 export type Topla = () => Parca[];
+/** 1× doğal hızdan biraz ağırdır: sözler daha anlaşılır olur */
+const AGIR = 0.9;
 export const HIZLAR = ["0.8", "1", "1.2", "1.5"];
 
 const motor = (): SpeechSynthesis | null => ("speechSynthesis" in window ? window.speechSynthesis : null);
-/** Cihazdaki Türkçe sesler */
+/** iPhone ve bazı Androidler ses kalitesini adında yazar */
+const kalite = (v: SpeechSynthesisVoice): number => {
+  const t = v.name + " " + v.voiceURI;
+  return /premium|neural|siri/i.test(t)
+    ? 3
+    : /enhanced|geliştirilmiş/i.test(t)
+      ? 2
+      : /compact|eloquence/i.test(t)
+        ? 0
+        : 1;
+};
+/** Cihazdaki Türkçe sesler; kaliteli olanlar önce */
 export const turkceSesler = (): SpeechSynthesisVoice[] =>
-  (motor()?.getVoices() || []).filter((v) => /^tr([-_]|$)/i.test(v.lang) && v.localService);
+  (motor()?.getVoices() || [])
+    .filter((v) => /^tr([-_]|$)/i.test(v.lang) && v.localService)
+    .sort((a, b) => kalite(b) - kalite(a) || +b.default - +a.default);
 /** Yedekte ve ayarda saklanan ses kimliği */
 export const sesKimligi = (v: SpeechSynthesisVoice): string => v.voiceURI.slice(0, 80);
 
@@ -25,6 +40,7 @@ let topla: Topla = () => [],
   j = 0,
   is = 0,
   calan = false,
+  deneme = false,
   baslayamadi = 0,
   u: SpeechSynthesisUtterance | null = null,
   kilit: WakeLockSentinel | null = null,
@@ -34,7 +50,11 @@ export const okuDurumu = (f: () => void): void => void D.push(f);
 export const okuHatasi = (f: (t: string) => void): void => void (hata = f);
 /** Okuma açık mı (duraklatılmış da olabilir) */
 export const okumaAcik = (): boolean => L.length > 0;
-export const okuyor = (): boolean => calan;
+export const okuyor = (): boolean => calan || deneme;
+export const secilenSes = (): SpeechSynthesisVoice | undefined => {
+  const V = turkceSesler();
+  return V.find((v) => sesKimligi(v) === S.okSes) || V[0];
+};
 export const okunanParca = (): { p?: Parca; i: number; n: number } => ({ p: L[i], i, n: L.length });
 const degisti = (): void => D.forEach((f) => f());
 
@@ -73,22 +93,49 @@ async function uyanik(ac: boolean): Promise<void> {
 }
 function sus(): void {
   is++;
+  deneme = false;
   clearTimeout(baslayamadi);
   u = null;
   motor()?.cancel();
+}
+function cumle(t: string): SpeechSynthesisUtterance | null {
+  const v = secilenSes();
+  if (!v) return null;
+  const x = new SpeechSynthesisUtterance(t);
+  x.voice = v;
+  x.lang = v.lang.replace("_", "-");
+  x.rate = (+S.okHiz || 1) * AGIR;
+  x.pitch = +S.okTon || 1;
+  x.volume = 1;
+  return x;
+}
+/** Ayarlarda seçilen sesi, tonu ve hızı kısa bir cümleyle dinletir */
+export function sesDene(): void {
+  if (kaydediyor()) return;
+  okuKapat();
+  sesDuraklat();
+  sus();
+  const x = cumle("Bir an dur. Kendini, hayatını ve Rabbini düşün."),
+    n = is;
+  if (!x) return;
+  const bitti = (): void => {
+    if (n !== is) return;
+    deneme = false;
+    degisti();
+  };
+  x.onend = x.onerror = bitti;
+  u = x;
+  deneme = true;
+  motor()?.speak(x);
+  degisti();
 }
 function soyle(): void {
   sus();
   const m = motor(),
     n = is;
   if (!m || !B[j]) return ilerle();
-  const S_ = turkceSesler(),
-    x = new SpeechSynthesisUtterance(B[j]),
-    v = S_.find((s) => sesKimligi(s) === S.okSes) || S_.find((s) => s.default) || S_[0];
-  if (!v) return durdurHata();
-  x.voice = v;
-  x.lang = v.lang.replace("_", "-");
-  x.rate = +S.okHiz || 1;
+  const x = cumle(B[j]);
+  if (!x) return durdurHata();
   x.onstart = () => n === is && clearTimeout(baslayamadi);
   x.onend = () => {
     if (n !== is) return;
@@ -210,13 +257,18 @@ export function initOku(): void {
   });
   // Kişinin kendi kaydı çalınca ya da kayıt başlayınca okuma susar
   sesDurumu(() => {
-    if (kaydediyor()) okuKapat();
-    else if (zikirSesiCaliyor()) okuDuraklat();
+    if (kaydediyor()) {
+      okuKapat();
+      if (deneme) sus();
+    } else if (zikirSesiCaliyor()) okuDuraklat();
   });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden || !calan) return;
     void uyanik(true);
     if (!motor()?.speaking) soyle();
   });
-  addEventListener("pagehide", okuKapat);
+  addEventListener("pagehide", () => {
+    okuKapat();
+    if (deneme) sus();
+  });
 }
