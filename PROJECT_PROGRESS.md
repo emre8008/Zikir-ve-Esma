@@ -1,4 +1,4 @@
-# İlerleme (son güncelleme: 2026-12-23)
+# İlerleme (son güncelleme: 2026-12-24)
 ## AŞAMA 3: ürün seviyesi (kullanıcı isteği, 2026-12-23)
 Durum (5.0.0-b8, 2026-12-23): 3.1-3.5, 3.7 ve âyet tekrarı bitti; 5.0.0-b9 yayında (2026-12-23) ve canlı sitede denendi; GitHub'da Chromium ve WebKit 103/103. Kullanıcı "DEVAM" deyince sıradaki ilk bitmemiş adımdan sürdür. Testler geçerse push, `main` birleştirmesi ve yayın için sorulmaz (kullanıcı, 2026-12-23).
 
@@ -26,6 +26,7 @@ Sıra:
 - [ ] 3.8 GitHub'da WebKit testleri ve yayın bitti; kullanıcı telefonda kayıtlarının durduğunu bildirdi (2026-12-24); ses kaydı, kilitli ekranda ses ve pusula sonucu bekleniyor
 - [x] 3.9 İlk açılış (b9): dosyalar inerken kalp görünür (yavaş ağda ~1. sn; önceden ~1,9 sn boş ekran). Uygulamanın hazır olma süresi değişmedi (~2 sn). Dua ve söz metinleri (260 KB'ın ~113 KB'ı) ana sayfada hemen gerektiği için ayrılmadı
 - [x] 3.10 Sesli okuma (b10): bütün okuma ekranlarında; gerçek telefon sesiyle deneme kullanıcıda
+- [x] 3.11 Sessiz zikir modu (b12, kullanıcı isteği 2026-12-24): karanlık ekran, her yere dokunarak sayma, hiç ses yok; titreşim ayara göre (33'te çift, hedefte üçlü). Geliştirme dalında; `main` birleştirmesi ve yayın kullanıcıya soruldu. Gerçek telefonda titreşim ve parlaklık denenmedi
 - Beklemede: hesap ve eşitleme (kullanıcı: "Şimdilik dursun para harcamayalım"), widget (mağaza uygulaması gerekir)
 
 Ses kaynağı araştırması: QuranicAudio yalnızca kişisel kullanıma izin veriyor; alquran.cloud ses haklarının sahiplerinde olduğunu yazıyor. Aday: Wikimedia Commons'ta Aaqib Azeez'in "kendi eseri" dediği CC0 Bakara kaydı (arama özetinden; tüm sûreler ve hak sahipliği doğrulanmadı). Internet Archive'daki "kamu malı" etiketleri yükleyenin beyanı, tek başına yeterli değil.
