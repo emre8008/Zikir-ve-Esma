@@ -1,6 +1,6 @@
 import { S } from "../core/state.js";
 import { CATV, TAB } from "../ui/dom.js";
-import { ac } from "../ui/feedback.js";
+import { SESSIZ, ac } from "../ui/feedback.js";
 import { okuDurumu, okuyor } from "./oku.ts";
 import { kaydediyor, sesDurumu, zikirSesiCaliyor } from "./zikir-sesi.ts";
 import { neyDosyaOku } from "./ney-kendi.ts";
@@ -52,9 +52,10 @@ let tampon: Promise<AudioBuffer> | null = null,
   is = 0;
 export const neyCaliyor = (): boolean => !!calan;
 const seviye = (): number => (S.neyV / 100) ** 1.4 * 0.9;
-/** Kur'an okunurken susar; uygulama arka plandayken de çalmaz */
+/** Kur'an okunurken ve sessiz zikir modunda susar; uygulama arka plandayken de çalmaz */
 const uygun = (): boolean =>
   S.ney &&
+  !SESSIZ &&
   !zikirSesiCaliyor() &&
   !kaydediyor() &&
   !okuyor() &&

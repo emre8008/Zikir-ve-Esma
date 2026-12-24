@@ -46,20 +46,18 @@ export function hap(n) {
   if (!S.vib) return;
   if (navigator.vibrate) {
     try {
-      navigator.vibrate(n > 1 ? [45, 45, 45, 45, 110] : 10);
+      navigator.vibrate(n > 2 ? [45, 45, 45, 45, 110] : n > 1 ? [30, 70, 30] : 10);
     } catch (e) {}
     return;
   }
   try {
     dokun();
-    if (n > 1) {
-      setTimeout(dokun, 90);
-      setTimeout(dokun, 200);
-    }
+    if (n > 1) setTimeout(dokun, 90);
+    if (n > 2) setTimeout(dokun, 200);
   } catch (e) {}
 }
 export function buzz(p) {
-  hap(Array.isArray(p) ? 3 : 1);
+  hap(Array.isArray(p) ? p.length : 1);
 }
 export let AC = null,
   MG = null,
@@ -215,20 +213,28 @@ export const MILES = {
   bell: ["Küçük çan", () => tone(880, 0, 0.9, 0.4)],
   off: ["Kapalı", null],
 };
+/** Sessiz zikir modu açıkken uygulama hiç ses çıkarmaz ve kutlama çizmez; titreşim ayara göre sürer */
+export let SESSIZ = false;
+export function sessizAyarla(v) {
+  SESSIZ = !!v;
+}
 export function tick() {
+  if (SESSIZ) return;
   const t = TICKS[S.sTick];
   if (t && t[1]) t[1]();
 }
 export function chime() {
+  if (SESSIZ) return;
   const t = ENDS[S.sEnd];
   if (t && t[1]) t[1]();
 }
 export function mile() {
+  if (SESSIZ) return;
   const t = MILES[S.sMile];
   if (t && t[1]) t[1]();
 }
 export function ui(k) {
-  if (!S.sUi) return;
+  if (!S.sUi || SESSIZ) return;
   if (k === "tab") tone(900, 0, 0.05, 0.2, "sine", 650);
   else if (k === "fav") tone(1200, 0, 0.1, 0.32, "sine", 1700);
   else if (k === "done") {
@@ -285,6 +291,7 @@ export function burst(el) {
   }
 }
 export function celebrate() {
+  if (SESSIZ) return;
   if (S.anim === "off") {
     burst(null);
     return;

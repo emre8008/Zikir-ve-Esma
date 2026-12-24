@@ -188,6 +188,17 @@
             ><button class="tb" id="rstar" aria-label="Favori">☆</button
             ><button class="tb" id="raa" aria-label="Görünüm ve seçenekler">Aa</button
             ><button class="tb" id="rfocus" aria-label="Odak modu">◎</button
+            ><button class="tb" id="rsessiz" aria-label="Sessiz zikir modu">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+              </svg></button
             ><button class="tb" id="rclose" aria-label="Kapat">
               <svg
                 viewBox="0 0 24 24"
@@ -215,6 +226,15 @@
           ><button class="circ tb" id="flock" aria-label="Dokunma kilidi" aria-pressed="false"></button
           ><button class="circ" id="freset" aria-label="Sıfırla">↺</button>
         </div>
+      </div>
+      <div id="sessiz" role="dialog" aria-modal="true" aria-label="Sessiz zikir">
+        <button class="sbig" id="sbig" aria-label="Say">
+          <span class="sad" id="sad"></span><b id="snum">0</b><span class="srem" id="srem"></span>
+        </button>
+        <button class="sx" id="sx" aria-label="Sessiz moddan çık">✕</button>
+        <div class="shint" id="shint">Ekranın her yerine dokun · çıkmak için ✕</div>
+        <button class="sc sminus" id="sminus" aria-label="−1, bir geri">−1</button>
+        <button class="sc tb" id="slock" aria-label="Dokunma kilidi" aria-pressed="false"></button>
       </div>
       <div id="scrim"></div>
       <div id="asheet" tabindex="-1" role="dialog" aria-modal="true" aria-label="Seçenekler"></div>

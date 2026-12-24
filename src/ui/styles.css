@@ -4727,3 +4727,139 @@ body:has(#yukle) #tabbar {
   padding: 0 4px;
   font-variant-numeric: tabular-nums;
 }
+
+/* ===== 5.0.0-b12: sessiz zikir modu ===== */
+#sessiz {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: #000;
+  color: #fff;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-2),
+    visibility var(--dur-2);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#sessiz.on {
+  opacity: 1;
+  visibility: visible;
+  /* Açılırken görünürlük hemen değişir; yoksa sayma düğmesi ilk karede odak alamaz */
+  transition: opacity var(--dur-2);
+}
+#sessiz .sbig {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 28px;
+  cursor: pointer;
+}
+#sessiz .sbig:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.16);
+  outline-offset: -12px;
+}
+/* Bilerek düşük karşıtlık: karanlıkta göze batmaması için. Sayı ekran okuyucuya düğmenin adıyla söylenir. */
+#sessiz .sbig b {
+  font:
+    600 clamp(64px, 22vw, 120px)/1 -apple-system,
+    "SF Pro Display",
+    system-ui;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.2);
+  transition: color var(--dur-2);
+}
+#sessiz .sad,
+#sessiz .srem {
+  font-size: var(--f15);
+  color: rgba(255, 255, 255, 0.14);
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#sessiz.done .sbig b {
+  color: rgba(224, 184, 79, 0.34);
+}
+#sessiz.locked .sbig b {
+  color: rgba(255, 255, 255, 0.08);
+}
+#sessiz .sx,
+#sessiz .sc {
+  position: absolute;
+  width: var(--tap);
+  min-width: var(--tap);
+  height: var(--tap);
+  flex: none;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.32);
+  display: grid;
+  place-items: center;
+  font-size: var(--f15);
+  font-weight: 600;
+}
+#sessiz .sx {
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  right: 14px;
+}
+#sessiz .sc {
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+}
+#sessiz .sminus {
+  left: 16px;
+}
+#sessiz #slock {
+  right: 16px;
+}
+#sessiz #slock svg {
+  width: 20px;
+  height: 20px;
+}
+#sessiz.locked #slock.on {
+  background: rgba(255, 255, 255, 0.24);
+  color: #000;
+}
+#sessiz .shint {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+  font-size: var(--f13);
+  color: rgba(255, 255, 255, 0.3);
+  pointer-events: none;
+  transition: opacity 1.2s;
+}
+#sessiz .shint.gone {
+  opacity: 0;
+}
+body.sessiz-on #toast {
+  background: #0b0b0b;
+  color: rgba(255, 255, 255, 0.35);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+[data-hand="left"] #sessiz .sminus {
+  left: auto;
+  right: 16px;
+}
+[data-hand="left"] #sessiz #slock {
+  right: auto;
+  left: 16px;
+}
