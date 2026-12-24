@@ -180,7 +180,9 @@ export function initTheme() {
   document.addEventListener("visibilitychange", () => {
     if (
       document.visibilityState === "visible" &&
-      ((S.wake && $("p-read").classList.contains("on")) || $("focus").classList.contains("on"))
+      ((S.wake && $("p-read").classList.contains("on")) ||
+        $("focus").classList.contains("on") ||
+        $("sessiz").classList.contains("on"))
     )
       wake(true);
   });

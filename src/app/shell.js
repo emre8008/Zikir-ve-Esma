@@ -6,7 +6,7 @@ import { toast, toastUndo } from "../ui/feedback.js";
 import { closeSheet } from "../ui/sheet.js";
 import { closeCat } from "../modules/library/library.js";
 import { closeSub } from "../modules/settings/settings.js";
-import { closeFocus, closeReader } from "../modules/zikir/reader.js";
+import { closeFocus, closeReader, closeSessiz } from "../modules/zikir/reader.js";
 import { BUILD } from "./pwa.js";
 
 export function showWelcome(force) {
@@ -43,6 +43,7 @@ export function topLayer() {
   if ($("onb") && $("onb").classList.contains("on")) return "onb";
   if ($("welcome").classList.contains("on")) return "welcome";
   if ($("asheet").classList.contains("on")) return "sheet";
+  if ($("sessiz").classList.contains("on")) return "sessiz";
   if ($("focus").classList.contains("on")) return "focus";
   if ($("p-read").classList.contains("on")) return "read";
   if ($("p-sub").classList.contains("on")) return "sub";
@@ -54,6 +55,7 @@ export function closeTop() {
   const t = topLayer();
   if (t === "welcome") closeWelcome();
   else if (t === "sheet") closeSheet();
+  else if (t === "sessiz") closeSessiz();
   else if (t === "focus") closeFocus();
   else if (t === "read") closeReader();
   else if (t === "sub") closeSub();

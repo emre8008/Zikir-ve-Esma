@@ -50,3 +50,5 @@
 - 2026-12-24 Sesli okuma: cihazdaki Türkçe ses (Web Speech, `localService`). İnternet sesi kullanılmaz. Âyet ve zikirlerin okunuşu okunmaz: Türkçe ses Arapça harfleri yanlış söyler. Kod: `src/services/oku.ts`, `src/ui/sesli-oku.ts`.
 - 2026-12-24 Kullanıcı: "Sesli modu kaldıralım". b10–b11 ile gelen sesli okuma kaldırıldı; istenirse kod git geçmişinde (`337be14`). Kişisel ses kayıtları kaldırılmadı.
 - 2026-12-25 Kullanıcı: "Kalp ney seside kalksın" (Ana Sayfa’daki kalp işaretli). Ney tümüyle, kalp yalnız Ana Sayfa’dan kaldırıldı. Önceden seçilmiş kişisel ney dosyası sessizce silinmez.
+- 2026-12-24 Sessiz zikir modu (kullanıcı: "Sessiz modu yap"): yeni kayıt alanı yok; sayım, kilit ve yanlış dokunma koruması okuma ekranınınki. Sessizde tık, zil, ney, sesli zikir, sesli okuma ve kutlama kapanır; titreşim `vib` ayarına uyar. Bildirim izni sorusu sessizde sorulmaz. Sayı bilerek düşük karşıtlıkta; ekran okuyucuya düğme adıyla söylenir. Web sayfası ekran parlaklığını değiştiremez, yalnızca siyah zemin kullanılır.
+- 2026-12-24 Kullanıcı (bu iş için): paketleri kurup testler geçerse geliştirme dalına gönderme onayı verdi; `main` ve yayın ayrıca sorulur.

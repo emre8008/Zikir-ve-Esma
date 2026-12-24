@@ -7,7 +7,20 @@ import { $, S, save } from "../../core/state.js";
 import { cur, get, setCount, target, todayTotal } from "../../core/counts.js";
 import { customDeleteSheet, customSheet } from "../library/custom.js";
 import { CTX, NL, RING, RT, assignCTX, assignRES, assignRT, first, live, mk, setRing } from "../../ui/dom.js";
-import { buzz, celebrate, chime, mile, popEl, tick, toast, toastSonra, toastUndo, ui } from "../../ui/feedback.js";
+import {
+  SESSIZ,
+  buzz,
+  celebrate,
+  chime,
+  mile,
+  popEl,
+  sessizAyarla,
+  tick,
+  toast,
+  toastSonra,
+  toastUndo,
+  ui,
+} from "../../ui/feedback.js";
 import { applyTheme, wake } from "../../ui/theme.js";
 import { closeSheet, sheet } from "../../ui/sheet.js";
 import { refresh } from "../../app/navigation.js";
@@ -33,6 +46,7 @@ export function openItem(id, ctx, rt) {
   if (S.wake) wake(true);
 }
 export function closeReader() {
+  if (SESSIZ) closeSessiz();
   $("p-read").classList.remove("on");
   sesliBirak();
   clearTimeout(ALT);
@@ -138,6 +152,7 @@ export function paint() {
   $("rtg").textContent = T ? "Hedef: " + T.toLocaleString(NL()) : "Hedef: serbest";
   const f = $("fring");
   if (f.firstChild) fill(f);
+  if (SESSIZ) sessizCiz(n, T, fin, rem, of);
 }
 export function autoNext() {
   setTimeout(() => {
@@ -165,7 +180,7 @@ export function dayGoalReached(t) {
   if (S.goalNotif && document.hidden) showNotif("Günlük hedef tamamlandı", "Bugün " + t + " zikir yaptın.");
   if (!S.notifAsked && NOTIF() && Notification.permission === "default")
     setTimeout(() => {
-      if (S.notifAsked) return;
+      if (S.notifAsked || SESSIZ) return;
       S.notifAsked = true;
       save();
       askNotif(
@@ -218,7 +233,8 @@ export function bump(d) {
       live("Hedef tamamlandı");
       if (RT && S.auto) autoNext();
     } else {
-      buzz(10);
+      if (n % 33 === 0 && SESSIZ) buzz([1, 1]);
+      else buzz(10);
       if (n % 33 === 0) {
         mile();
         live(String(n));
@@ -267,7 +283,7 @@ export function armAutoLock() {
 }
 export function setLock(v) {
   LOCK = !!v;
-  ["rlock", "flock"].forEach((i) => {
+  ["rlock", "flock", "slock"].forEach((i) => {
     const b = $(i);
     b.classList.toggle("on", LOCK);
     b.setAttribute("aria-pressed", String(LOCK));
@@ -275,6 +291,7 @@ export function setLock(v) {
   });
   $("p-read").classList.toggle("locked", LOCK);
   $("focus").classList.toggle("locked", LOCK);
+  $("sessiz").classList.toggle("locked", LOCK);
   $("fhint").textContent = LOCK ? "Kilitli · kilit simgesine basılı tutarak aç" : "Ekranın herhangi bir yerine dokunun";
   armAutoLock();
 }
@@ -341,6 +358,47 @@ export function fdim() {
   clearTimeout(FDT);
   FDT = setTimeout(() => f.classList.add("dim"), 5000);
 }
+/* --- Sessiz zikir modu: ekran kararır, ekranın tamamı tek sayma düğmesidir; ses çıkmaz, titreşim ayara göre sürer ---
+   Kayıt alanı eklemez: sayım, kilit ve yanlış dokunma koruması okuma ekranındakiyle aynıdır. */
+let SHT = null;
+const SESSIZ_ARKA = ["tabs", "tabbar", "p-read"];
+export function sessizCiz(n, T, fin, rem, of) {
+  const s = $("sessiz"),
+    x = cur();
+  s.classList.toggle("done", fin);
+  $("snum").textContent = n.toLocaleString(NL());
+  $("srem").textContent = T ? of + " · " + rem : "serbest";
+  $("sad").textContent = first(x.t);
+  $("sbig").setAttribute("aria-label", [n.toLocaleString(NL()) + " " + of, rem].filter(Boolean).join(" ") + ". Say");
+}
+export function openSessiz() {
+  if (SESSIZ) return;
+  sessizAyarla(true);
+  sesliBirak("");
+  $("focus").classList.remove("on");
+  document.body.classList.add("sessiz-on");
+  $("sessiz").classList.add("on");
+  SESSIZ_ARKA.forEach((i) => ($(i).inert = true));
+  setLock(LOCK);
+  paint();
+  wake(true);
+  const h = $("shint");
+  h.classList.remove("gone");
+  clearTimeout(SHT);
+  SHT = setTimeout(() => h.classList.add("gone"), 3500);
+  $("sbig").focus({ preventScroll: true });
+}
+export function closeSessiz() {
+  if (!SESSIZ) return;
+  sessizAyarla(false);
+  clearTimeout(SHT);
+  document.body.classList.remove("sessiz-on");
+  $("sessiz").classList.remove("on");
+  SESSIZ_ARKA.forEach((i) => ($(i).inert = false));
+  const r = $("p-read").classList.contains("on");
+  wake(S.wake && r);
+  if (r) $("rsessiz").focus({ preventScroll: true });
+}
 export function closeFocus() {
   $("focus").classList.remove("on");
   wake(S.wake && $("p-read").classList.contains("on"));
@@ -349,9 +407,14 @@ export function closeFocus() {
 
 export function initReader() {
   $("rclose").onclick = closeReader;
-  ["rlock", "flock", "clock"].forEach((i) => {
+  ["rlock", "flock", "clock", "slock"].forEach((i) => {
     $(i).innerHTML = LOCKSVG;
   });
+  bindLock($("slock"), () => LOCK, setLock);
+  $("rsessiz").onclick = openSessiz;
+  $("sbig").onclick = tap;
+  $("sx").onclick = closeSessiz;
+  $("sminus").onclick = () => bump(-1);
   bindLock($("rlock"), () => LOCK, setLock);
   bindLock($("flock"), () => LOCK, setLock);
   bindLock($("clock"), () => CLOCK, setCLock);
