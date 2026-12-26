@@ -1,10 +1,14 @@
 # Değişiklik Günlüğü
-## 5.0.0-b13 (yayınlanmadı)
+## 5.0.0-b14
+- Sessiz mod: sayı, zikrin adı, kalan sayı ve düğmeler telefonda okunmuyordu. Artık siyah zeminde göz almayan ama okunur gri tonlarda (en az 4,5:1); zikrin adı biraz büyüdü
+
+## 5.0.0-b13 (yayınlandı: 2026-12-25)
+- Not: sessiz mod 2026-12-24'te b11'in üstüne ayrıca yayınlandı (sitede sürüm adı 5.0.0-b12)
 - Sessiz zikir modu: zikir ekranındaki ay düğmesiyle açılır. Ekran kararır, ekranın her yeri tek sayma düğmesi olur; sayı çok soluk görünür
 - Bu modda hiç ses çıkmaz (tık, zil ve sesli zikir susar), kutlama çizilmez; titreşim ayara göre sürer, her 33'te çift, hedefte üçlü titreşim
 - −1, dokunma kilidi ve yanlış dokunma koruması burada da çalışır; ✕, geri tuşu ya da Esc ile çıkılır. Ekran açık kalır
 
-## 5.0.0-b12
+## 5.0.0-b12 (b13 ile yayınlandı)
 - Arka plandaki ney, ayarları, ses dosyası (1,4 MB) ve Ana Sayfa’daki kalp kaldırıldı. Uygulama simgesi değişmedi
 - Sesli okuma (telefon sesi) kullanıcı isteğiyle kaldırıldı. Kişinin kendi kayıtları (Sesli zikir, sûre sesi) duruyor
 

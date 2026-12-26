@@ -14,6 +14,7 @@
 | 5.0.0-b8 GitHub (f7b1df9) | Chromium geçti; WebKit 92/93: o ortamda MediaRecorder görünmedi, kayıt düğmesi çıkmadı. Test, kaydedici yoksa benzetimle sınayacak biçimde düzeltildi; yerelde 102/102. Gerçek iPhone kaydı denenmedi |
 | 5.0.0-b13: sessiz zikir modu (GitHub, claude/sessiz-zikir c3f16a7) | Chromium ve WebKit 112/112. Yeni test: her yere dokunma, klavye, −1, hedef, kilit, ses çıkmaması (osilatör sayımı), kutlama çizilmemesi, geri tuşu, ✕ ve odak, yenilemede sayı, 320 px. İlk denemede düğme açılış karesinde odak almıyordu, düzeltildi. Gerçek telefon titreşimi denenmedi |
 | 5.0.0-b13: sessiz mod ile b12 kaldırmaları birleştirildi (yerel Chromium) | 103/103 |
+| 5.0.0-b13 GitHub ve canlı site | Chromium ve WebKit geçti; canlıda kalp, ney ve sesli okuma yok, sessiz mod düğmesi var, çevrimdışı açılıyor, hata yok |
 | 5.0.0-b12: sesli okuma, ney ve Ana Sayfa kalbi kaldırıldı (yerel Chromium) | 102/102 |
 | 5.0.0-b11: tok ton, ses seçimi (benzetilmiş ses motoru, yerel Chromium) | 111/111 |
 | 5.0.0-b11 GitHub ve canlı site | Chromium ve WebKit geçti; canlıda hız 0,9 ve ton 0,8 benzetilmiş sesle doğrulandı, hata yok |

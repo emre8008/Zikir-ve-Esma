@@ -4689,33 +4689,33 @@ body:has(#yukle) #tabbar {
   cursor: pointer;
 }
 #sessiz .sbig:focus-visible {
-  outline: 1px solid rgba(255, 255, 255, 0.16);
+  outline: 1px solid #444;
   outline-offset: -12px;
 }
-/* Bilerek düşük karşıtlık: karanlıkta göze batmaması için. Sayı ekran okuyucuya düğmenin adıyla söylenir. */
+/* Siyah zeminde göz almayan ama okunur griler (en az 4,5:1). Beyaz kullanılmaz; ekran karanlıkta parlamaz. */
 #sessiz .sbig b {
   font:
     600 clamp(64px, 22vw, 120px)/1 -apple-system,
     "SF Pro Display",
     system-ui;
   font-variant-numeric: tabular-nums;
-  color: rgba(255, 255, 255, 0.2);
+  color: #b0b0b0;
   transition: color var(--dur-2);
 }
 #sessiz .sad,
 #sessiz .srem {
-  font-size: var(--f15);
-  color: rgba(255, 255, 255, 0.14);
+  font-size: var(--f17);
+  color: #8c8c8c;
   max-width: 100%;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 #sessiz.done .sbig b {
-  color: rgba(224, 184, 79, 0.34);
+  color: #d4af5a;
 }
 #sessiz.locked .sbig b {
-  color: rgba(255, 255, 255, 0.08);
+  color: #5e5e5e;
 }
 #sessiz .sx,
 #sessiz .sc {
@@ -4726,8 +4726,8 @@ body:has(#yukle) #tabbar {
   flex: none;
   border-radius: 50%;
   border: 0;
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.32);
+  background: #1c1c1c;
+  color: #a0a0a0;
   display: grid;
   place-items: center;
   font-size: var(--f15);
@@ -4751,7 +4751,7 @@ body:has(#yukle) #tabbar {
   height: 20px;
 }
 #sessiz.locked #slock.on {
-  background: rgba(255, 255, 255, 0.24);
+  background: #b8b8b8;
   color: #000;
 }
 #sessiz .shint {
@@ -4761,7 +4761,7 @@ body:has(#yukle) #tabbar {
   bottom: calc(80px + env(safe-area-inset-bottom, 0px));
   text-align: center;
   font-size: var(--f13);
-  color: rgba(255, 255, 255, 0.3);
+  color: #858585;
   pointer-events: none;
   transition: opacity 1.2s;
 }
@@ -4770,7 +4770,7 @@ body:has(#yukle) #tabbar {
 }
 body.sessiz-on #toast {
   background: #0b0b0b;
-  color: rgba(255, 255, 255, 0.35);
+  color: #a0a0a0;
   box-shadow: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
