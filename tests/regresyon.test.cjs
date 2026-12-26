@@ -359,6 +359,10 @@ T('sessiz zikir modu: karanlık ekranın her yeri sayar, hiç ses çıkmaz; −1
   await p.click('#rsessiz');for(const i of['sx','sminus','slock']){const b=await p.locator('#'+i).boundingBox();assert.ok(b.x>=0&&b.y>=0&&b.x+b.width<=320&&b.y+b.height<=640,i+' ekran dışında')}});
 
 
+T('sessiz zikir modu: yazılar siyah zeminde okunur (en az 4,5:1), beyaz değil',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.evaluate(()=>{S.tg.b1=33;openItem('b1',['b1'])});await p.click('#rsessiz');await p.locator('#sessiz.on').waitFor();await p.waitForTimeout(500);
+  const r=await p.evaluate(()=>{const L=c=>{const v=c.match(/[\d.]+/g).slice(0,3).map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};const o={};for(const i of['snum','sad','srem','shint','sx','sminus']){const c=getComputedStyle($(i)).color;o[i]=[+((L(c)+.05)/.05).toFixed(1),c]}return o});
+  for(const [i,[k,c]] of Object.entries(r)){assert.ok(k>=4.5,i+' okunmuyor: '+k+' '+c);assert.ok(k<18,i+' fazla parlak: '+c)}});
+
 T('günün âyeti: metin kaynakla aynı, büyük Kur’an dosyası açılışta inmez, sûrede açılır',async({sayfa})=>{const p=await sayfa(),ist=[];p.on('request',r=>{if(/kuran-.*json/.test(r.url())&&!r.serviceWorker())ist.push(r.url())});await p.goto('/');await p.getByRole('button',{name:'Daha fazla göster'}).click();await p.locator('.gayet').waitFor();assert.equal(ist.length,0);
   await p.evaluate(()=>kuranYukle());assert.deepEqual(await p.evaluate(()=>GUN_AYETLERI.filter(([s,a,ad,o,m])=>{const y=sure(s);return y.ad!==ad||y.ayet[a-1][0]!==o||y.ayet[a-1][1]!==m})),[]);
   const g=await p.evaluate(()=>gununAyeti(new Date()));assert.ok((await p.textContent('.gayet')).includes(g[2]+' '+g[0]+':'+g[1]+' · Ahmed Hulûsi'));await p.getByRole('button',{name:'Sûrede aç'}).click();await p.locator('#catb [data-a="'+g[1]+'"]').waitFor();
