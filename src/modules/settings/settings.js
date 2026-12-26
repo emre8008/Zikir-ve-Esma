@@ -1147,6 +1147,7 @@ export const SUBS = {
     "Sürüm geçmişi",
     (h) => {
       const L = [
+          ["5.0.0-b15", "Sessiz modda zikrin tamamı görünür"],
           ["5.0.0-b14", "Sessiz modda sayı ve yazılar karanlıkta okunur"],
           ["5.0.0-b13", "Sessiz zikir modu: karanlık ekran, her yere dokunarak sayma, ses yok"],
           ["5.0.0-b12", "Ney, Ana Sayfa’daki kalp ve sesli okuma kaldırıldı"],

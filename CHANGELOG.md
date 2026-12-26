@@ -1,4 +1,7 @@
 # Değişiklik Günlüğü
+## 5.0.0-b15
+- Sessiz mod: zikrin metni tek satırda kesiliyordu, geri kalanı görünmüyordu. Artık tamamı sayının üstünde satırlara sarılarak görünür; kısa metin büyük yazılır, çok uzun dua kaydırılarak okunur. Metne dokunmak da sayar. Sayı ekranın alt yarısına, başparmağa yakın yere indi
+
 ## 5.0.0-b14 (yayınlandı: 2026-12-26)
 - Sessiz mod: sayı, zikrin adı, kalan sayı ve düğmeler telefonda okunmuyordu. Artık siyah zeminde göz almayan ama okunur gri tonlarda (en az 4,5:1); zikrin adı biraz büyüdü
 

@@ -4683,9 +4683,10 @@ body:has(#yukle) #tabbar {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   gap: 12px;
-  padding: 0 28px;
+  /* Sayı alt yarıda, başparmağa yakın; üstte zikrin metni durur */
+  padding: 0 28px calc(112px + env(safe-area-inset-bottom, 0px));
   cursor: pointer;
 }
 #sessiz .sbig:focus-visible {
@@ -4702,7 +4703,6 @@ body:has(#yukle) #tabbar {
   color: #b0b0b0;
   transition: color var(--dur-2);
 }
-#sessiz .sad,
 #sessiz .srem {
   font-size: var(--f17);
   color: #8c8c8c;
@@ -4710,6 +4710,45 @@ body:has(#yukle) #tabbar {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+/* Zikrin tamamı. Sayının üstündeki alanı doldurur; kısa metin sayıya yakın durur, uzun metin kaydırılır */
+#sessiz .sad {
+  position: absolute;
+  top: calc(68px + env(safe-area-inset-top, 0px));
+  left: 22px;
+  right: 22px;
+  bottom: calc(112px + env(safe-area-inset-bottom, 0px) + clamp(64px, 22vw, 120px) + 52px);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  cursor: pointer;
+}
+#sessiz .sad::-webkit-scrollbar {
+  display: none;
+}
+#sessiz .sad.tasar {
+  -webkit-mask-image: linear-gradient(#000 85%, transparent);
+  mask-image: linear-gradient(#000 85%, transparent);
+}
+#sessiz .sad p {
+  margin: auto 0 0;
+  color: #8c8c8c;
+  text-align: center;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+#sessiz .sad p.k1 {
+  font-size: var(--f22);
+}
+#sessiz .sad p.k2 {
+  font-size: var(--f17);
+}
+#sessiz .sad p.k3 {
+  font-size: var(--f15);
 }
 #sessiz.done .sbig b {
   color: #d4af5a;

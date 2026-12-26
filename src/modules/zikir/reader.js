@@ -368,8 +368,22 @@ export function sessizCiz(n, T, fin, rem, of) {
   s.classList.toggle("done", fin);
   $("snum").textContent = n.toLocaleString(NL());
   $("srem").textContent = T ? of + " · " + rem : "serbest";
-  $("sad").textContent = first(x.t);
+  const t = $("sadt");
+  if (t.dataset.id !== x.id) {
+    // Zikrin tamamı: uzunluğa göre yazı küçülür; ekrana sığmazsa alan kaydırılır (dokunuş yine sayar)
+    t.dataset.id = x.id;
+    t.textContent = x.t;
+    const n2 = x.t.length;
+    t.className = n2 <= 110 ? "k1" : n2 <= 300 ? "k2" : "k3";
+    $("sad").scrollTop = 0;
+  }
+  sadMaske();
   $("sbig").setAttribute("aria-label", [n.toLocaleString(NL()) + " " + of, rem].filter(Boolean).join(" ") + ". Say");
+}
+/** Metin sığmıyorsa ve sonuna gelinmediyse altta hafif solma: devamı olduğunu gösterir */
+function sadMaske() {
+  const a = $("sad");
+  a.classList.toggle("tasar", a.scrollTop + a.clientHeight < a.scrollHeight - 2);
 }
 export function openSessiz() {
   if (SESSIZ) return;
@@ -413,6 +427,8 @@ export function initReader() {
   bindLock($("slock"), () => LOCK, setLock);
   $("rsessiz").onclick = openSessiz;
   $("sbig").onclick = tap;
+  $("sad").onclick = tap;
+  $("sad").addEventListener("scroll", sadMaske, { passive: true });
   $("sx").onclick = closeSessiz;
   $("sminus").onclick = () => bump(-1);
   bindLock($("rlock"), () => LOCK, setLock);
