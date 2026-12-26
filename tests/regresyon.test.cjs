@@ -360,8 +360,17 @@ T('sessiz zikir modu: karanlık ekranın her yeri sayar, hiç ses çıkmaz; −1
 
 
 T('sessiz zikir modu: yazılar siyah zeminde okunur (en az 4,5:1), beyaz değil',async({sayfa})=>{const p=await sayfa();await p.goto('/');await p.evaluate(()=>{S.tg.b1=33;openItem('b1',['b1'])});await p.click('#rsessiz');await p.locator('#sessiz.on').waitFor();await p.waitForTimeout(500);
-  const r=await p.evaluate(()=>{const L=c=>{const v=c.match(/[\d.]+/g).slice(0,3).map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};const o={};for(const i of['snum','sad','srem','shint','sx','sminus']){const c=getComputedStyle($(i)).color;o[i]=[+((L(c)+.05)/.05).toFixed(1),c]}return o});
+  const r=await p.evaluate(()=>{const L=c=>{const v=c.match(/[\d.]+/g).slice(0,3).map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};const o={};for(const i of['snum','sadt','srem','shint','sx','sminus']){const c=getComputedStyle($(i)).color;o[i]=[+((L(c)+.05)/.05).toFixed(1),c]}return o});
   for(const [i,[k,c]] of Object.entries(r)){assert.ok(k>=4.5,i+' okunmuyor: '+k+' '+c);assert.ok(k<18,i+' fazla parlak: '+c)}});
+
+T('sessiz zikir modu: zikrin tamamı görünür, sayıyla çakışmaz; uzun metin kaydırılır ve dokununca yine sayar',async({sayfa})=>{const p=await sayfa();await p.goto('/');
+  for(const [w,h] of [[390,844],[320,640]]){await p.setViewportSize({width:w,height:h});await p.evaluate(()=>{S.guard='off';openItem('b1',['b1'])});await p.click('#rsessiz');await p.locator('#sessiz.on').waitFor();
+    const r=await p.evaluate(()=>{const a=$('sad'),t=$('sadt'),n=$('snum').getBoundingClientRect(),x=$('sx').getBoundingClientRect(),b=t.getBoundingClientRect();return{tam:t.textContent===get('b1').t,tas:a.scrollHeight>a.clientHeight+1||t.scrollWidth>t.clientWidth+1,cak:b.bottom>n.top||b.top<x.bottom}});
+    assert.deepEqual(r,{tam:true,tas:false,cak:false},w+' px');await p.click('#sx');await p.locator('#sessiz.on').waitFor({state:'detached'})}
+  await p.evaluate(()=>{S.tg.y1=0;openItem('y1',['y1'])});await p.click('#rsessiz');await p.locator('#sessiz.on').waitFor();
+  const u=await p.evaluate(()=>{const a=$('sad');return[$('sadt').textContent===get('y1').t,a.scrollHeight>a.clientHeight,a.classList.contains('tasar'),$('sadt').getBoundingClientRect().top>=a.getBoundingClientRect().top-1]});assert.deepEqual(u,[true,true,true,true]);
+  await p.evaluate(()=>{$('sad').scrollTop=1e6;$('sad').dispatchEvent(new Event('scroll'))});await bekle(p,()=>!$('sad').classList.contains('tasar'));
+  const n0=await p.evaluate(()=>S.today.y1||0);await p.click('#sadt');assert.equal(await p.evaluate(()=>S.today.y1),n0+1)});
 
 T('günün âyeti: metin kaynakla aynı, büyük Kur’an dosyası açılışta inmez, sûrede açılır',async({sayfa})=>{const p=await sayfa(),ist=[];p.on('request',r=>{if(/kuran-.*json/.test(r.url())&&!r.serviceWorker())ist.push(r.url())});await p.goto('/');await p.getByRole('button',{name:'Daha fazla göster'}).click();await p.locator('.gayet').waitFor();assert.equal(ist.length,0);
   await p.evaluate(()=>kuranYukle());assert.deepEqual(await p.evaluate(()=>GUN_AYETLERI.filter(([s,a,ad,o,m])=>{const y=sure(s);return y.ad!==ad||y.ayet[a-1][0]!==o||y.ayet[a-1][1]!==m})),[]);
