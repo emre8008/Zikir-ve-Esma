@@ -1,4 +1,8 @@
 # Değişiklik Günlüğü
+## 5.0.0-b16
+- Geri dönüş: alt sayfalarda (zikir listeleri, Kur'an sûresi, ayarlar, Namaz, İstatistik) ekranın sol kenarından sağa kaydırınca bir önceki ekrana dönülür. Okuma ekranında kaydırma eskisi gibi önceki/sonraki zikre geçer. Telefonun ya da tarayıcının kendi geri hareketiyle aynı anda iki ekran kapanmaz
+- Okuma ekranı: alttaki altı düğmenin altında adları yazar (Kilit, Favori, Yazı, Odak, Sessiz, Kapat); sessiz ve odak modu simgenin arkasında saklı kalmaz. Favori yıldızının altın rengi yalnızca yıldıza verilir
+- Ana Sayfa "Tekrar hoş geldin" kartı: yazı kesilmez, düğmeler alt satıra indi; 0 zikirlik seans gösterilmez; hiç sayılmamışsa düğme "Başla" der; ✕ 44 piksele büyüdü ve ekran okuyucuya "Kartı kapat" diye söylenir
 ## 5.0.0-b15
 - Sessiz mod: zikrin metni tek satırda kesiliyordu, geri kalanı görünmüyordu. Artık tamamı sayının üstünde satırlara sarılarak görünür; kısa metin büyük yazılır, çok uzun dua kaydırılarak okunur. Metne dokunmak da sayar. Sayı ekranın alt yarısına, başparmağa yakın yere indi
 

@@ -1114,6 +1114,7 @@ export const SUBS = {
           ["👆", "Say", "Halkaya dokun. Hedef dolunca zil, titreşim ve ışık efekti gelir."],
           ["◎", "Odak modu", "Okuma ekranındaki ◎ ile tam ekran açılır; ekranın her yerine dokunarak say."],
           ["↔︎", "Kaydır", "Okuma ekranında sağa-sola kaydırarak önceki ve sonraki zikre geç."],
+          ["👈", "Geri", "Alt sayfalarda ekranın sol kenarından sağa kaydırarak bir önceki ekrana dön."],
           ["🎭", "Modlar", "Menü › Modlar’dan görünümü tek dokunuşla değiştir."],
           ["Aa", "Seçenekler", "Klasöre ekle, niyet notu, süreç başlat, sayıyı düzenle, paylaş."],
           ["🔎", "Ara", "“rızık”, “korunma”, “huzur” gibi konuyu yaz; kitaptan bulur."],
@@ -1147,6 +1148,7 @@ export const SUBS = {
     "Sürüm geçmişi",
     (h) => {
       const L = [
+          ["5.0.0-b16", "Soldan kaydırarak geri dönme, okuma düğmelerinde adlar, daha okunur hoş geldin kartı"],
           ["5.0.0-b15", "Sessiz modda zikrin tamamı görünür"],
           ["5.0.0-b14", "Sessiz modda sayı ve yazılar karanlıkta okunur"],
           ["5.0.0-b13", "Sessiz zikir modu: karanlık ekran, her yere dokunarak sayma, ses yok"],

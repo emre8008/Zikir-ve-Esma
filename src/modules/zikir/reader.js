@@ -118,8 +118,8 @@ export function renderReader(reset) {
   b.innerHTML = "";
   b.append(p);
   if (reset) b.scrollTop = 0;
-  $("rstar").textContent = S.fav[x.id] ? "★" : "☆";
-  $("rstar").style.color = S.fav[x.id] ? "var(--gold)" : "";
+  $("rstar").querySelector(".ti").textContent = S.fav[x.id] ? "★" : "☆";
+  $("rstar").querySelector(".ti").style.color = S.fav[x.id] ? "var(--gold)" : "";
   $("rring").innerHTML = RING + '<div class="rnum"><b></b> <span class="of"></span> <span class="rem"></span></div>';
   paint();
   applySym();
@@ -424,6 +424,7 @@ export function initReader() {
   ["rlock", "flock", "clock", "slock"].forEach((i) => {
     $(i).innerHTML = LOCKSVG;
   });
+  $("rlock").insertAdjacentHTML("beforeend", '<span class="tl">Kilit</span>');
   bindLock($("slock"), () => LOCK, setLock);
   $("rsessiz").onclick = openSessiz;
   $("sbig").onclick = tap;

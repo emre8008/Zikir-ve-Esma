@@ -51,6 +51,19 @@ export function topLayer() {
   if (PARENT[TAB]) return "tab";
   return null;
 }
+/** Kenardan kaydırma ile geri: alt sayfalar (liste, ayar, alt ekran). Okuma ekranında yatay kaydırma zikir değiştirir; orada çalışmaz. */
+export const KENAR = 28;
+const GERI_KATMAN = ["cat", "sub", "tab"];
+/** Tarayıcının ya da telefonun kendi geri hareketi kaydırmayla aynı anda gelirse ikinci katman kapanmasın */
+let sonKenar = 0,
+  sonPop = 0;
+export function kenarGeri(x0, y0, x1, y1) {
+  if (x0 > KENAR || x1 - x0 < 70 || Math.abs(y1 - y0) > 60) return null;
+  if (!GERI_KATMAN.includes(topLayer() || "")) return null;
+  if (Date.now() - sonPop < 600) return null;
+  sonKenar = Date.now();
+  return closeTop();
+}
 export function closeTop() {
   const t = topLayer();
   if (t === "welcome") closeWelcome();
@@ -113,8 +126,32 @@ export function initShell() {
     armBack();
   } catch (e) {}
   addEventListener("popstate", () => {
+    sonPop = Date.now();
+    if (sonPop - sonKenar < 600) return armBack();
     if (closeTop()) armBack();
   });
+  let kx = -1,
+    ky = 0;
+  document.addEventListener(
+    "touchstart",
+    (e) => {
+      const d = e.touches[0];
+      kx = e.touches.length === 1 && d.clientX <= KENAR ? d.clientX : -1;
+      ky = d.clientY;
+    },
+    { passive: true },
+  );
+  document.addEventListener(
+    "touchend",
+    (e) => {
+      if (kx < 0) return;
+      const d = e.changedTouches[0];
+      kenarGeri(kx, ky, d.clientX, d.clientY);
+      kx = -1;
+    },
+    { passive: true },
+  );
+  document.addEventListener("touchcancel", () => (kx = -1), { passive: true });
   /* Ana ekranda geri basıldıktan sonra yeniden katman açılırsa geri tuşu uygulamadan çıkmasın */
   document.addEventListener(
     "click",

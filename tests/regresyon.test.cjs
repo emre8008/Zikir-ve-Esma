@@ -759,3 +759,34 @@ T('sesli okuma kaldırıldı: düğmesi ve ayarı yok, eski ayarlı kayıt sorun
   for(const v of ['d:gonul','d:yazi:ofke','q:1']){await p.evaluate(v=>openCat(v),v);await p.waitForTimeout(200);assert.equal(await p.getByRole('button',{name:/sesli oku/i}).count(),0,v)}assert.equal(await p.locator('#coku').count(),0);
   await p.evaluate(async()=>{await ZSES.koy('b1',{ad:'x',tur:'audio/wav',veri:new ArrayBuffer(9)});closeCat(true);goTab('set');openSub('sound')});assert.equal(await p.getByText('Sesli okuma',{exact:true}).count(),0);
   await p.evaluate(()=>openItem('b1',['b1']));await p.getByText('Sesli zikir',{exact:true}).click();await p.getByRole('button',{name:'▶ Dinle'}).waitFor();assert.equal(await p.evaluate(()=>S.all.b1),7)},{seed:{zm2:JSON.stringify({setupDone:true,welcome:false,themeV:2,ney:false,ts:1,okHiz:'1.2',okTon:'0.65',okSes:'Yelda',all:{b1:7}})}});
+
+// 5.0.0-b16: kullanım kolaylığı (iPhone 390x844 ve küçük ekran 375x667)
+for(const [w,h] of [[390,844],[375,667]])
+T(`okuma araçlarının altında adları var, ${w}x${h} ekrana sığar; favori yıldızı adı silmez`,async({sayfa})=>{const p=await sayfa();await p.goto('/');
+  await p.evaluate(()=>openItem('b1',['b1']));await p.locator('#p-read.on').waitFor();await p.waitForTimeout(600);
+  const r=()=>p.evaluate(()=>[...document.querySelectorAll('#dock .tools .tb')].map(b=>{const l=b.querySelector('.tl'),r=b.getBoundingClientRect();return[l&&l.textContent,l&&l.scrollWidth<=l.clientWidth+1,r.bottom<=innerHeight&&r.right<=innerWidth&&r.left>=0,r.height>=44&&r.width>=44]}));
+  const ad=['Kilit','Favori','Yazı','Odak','Sessiz','Kapat'];
+  assert.deepEqual(await r(),ad.map(a=>[a,true,true,true]));
+  await p.click('#rstar');assert.equal(await p.textContent('#rstar .ti'),'★');assert.equal(await p.textContent('#rstar .tl'),'Favori');assert.equal(await p.evaluate(()=>!!S.fav.b1),true);
+  await p.click('#rlock');assert.equal(await p.textContent('#rlock .tl'),'Kilit');assert.equal(await p.locator('#rlock svg').count(),2);
+  assert.deepEqual((await r()).map(x=>x[0]),ad);
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false)},{ctx:{viewport:{width:w,height:h}}});
+
+T('Tekrar hoş geldin kartı: yazı kesilmez, boş seans gösterilmez, kapatma düğmesi parmağa uygun',async({sayfa})=>{const p=await sayfa();await p.goto('/');
+  const kart=p.locator('#today .resume');await kart.waitFor();
+  const r=await p.evaluate(()=>{const k=document.querySelector('#today .resume'),s=k.querySelector('.rsub'),x=k.querySelector('.xs'),b=k.querySelector('.btn'),xr=x.getBoundingClientRect(),kr=k.getBoundingClientRect();
+    return[s.textContent,s.scrollWidth<=s.clientWidth+1,xr.width>=44&&xr.height>=44,x.getAttribute('aria-label'),b.textContent,kr.right<=innerWidth]});
+  assert.deepEqual(r,['Tekrar hoş geldin',true,true,'Kartı kapat','Başla · 0/'+(await p.evaluate(()=>target(get('b1')))),true]);
+  await p.evaluate(()=>{S.lastSess={ms:180000,n:12,ts:Date.now()};S.today.b1=5;renderToday()});
+  assert.match(await p.textContent('#today .resume .rsub'),/son seans 3 dk, 12 zikir/);assert.match(await p.textContent('#today .resume .btn'),/^Devam · 5\//);
+  await p.click('#today .resume .xs');assert.equal(await p.locator('#today .resume').count(),0)},
+  {seed:{zm2:JSON.stringify({setupDone:true,welcome:false,themeV:2,ts:1,last:{id:'b1',ts:1},lastSess:{ms:60000,n:0,ts:1}})}});
+
+T('soldan kaydırınca alt sayfadan geri dönülür; okuma ekranında ve kenar dışında çalışmaz',async({sayfa})=>{const p=await sayfa();await p.goto('/');
+  await p.click('#tabbar button[data-k=lib]');await p.evaluate(()=>openCat('k:sabah'));await p.waitForTimeout(300);assert.equal(await p.evaluate(()=>topLayer()),'cat');
+  assert.deepEqual(await p.evaluate(()=>[kenarGeri(120,400,300,402),kenarGeri(10,400,40,400),kenarGeri(10,400,200,520),topLayer()]),[null,null,null,'cat']);
+  assert.equal(await p.evaluate(()=>kenarGeri(8,400,140,410)),'cat');assert.equal(await p.evaluate(()=>topLayer()),null);
+  await p.evaluate(()=>{openItem('b1',['b1'])});await p.waitForTimeout(700);assert.deepEqual(await p.evaluate(()=>[kenarGeri(8,400,140,400),topLayer(),S.sel]),[null,'read','b1']);
+  await p.evaluate(()=>closeReader());await p.waitForTimeout(700);
+  await p.evaluate(()=>{goTab('set');openSub('sound')});await p.waitForTimeout(700);assert.equal(await p.evaluate(()=>kenarGeri(5,300,160,300)),'sub');
+  await p.waitForTimeout(700);assert.equal(await p.evaluate(()=>kenarGeri(5,300,160,300)),'tab');assert.equal(await p.evaluate(()=>TAB),'more')});
