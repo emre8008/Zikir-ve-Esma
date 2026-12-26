@@ -1,5 +1,5 @@
 # Değişiklik Günlüğü
-## 5.0.0-b15
+## 5.0.0-b15 (yayınlandı: 2026-12-26)
 - Sessiz mod: zikrin metni tek satırda kesiliyordu, geri kalanı görünmüyordu. Artık tamamı sayının üstünde satırlara sarılarak görünür; kısa metin büyük yazılır, çok uzun dua kaydırılarak okunur. Metne dokunmak da sayar. Sayı ekranın alt yarısına, başparmağa yakın yere indi
 
 ## 5.0.0-b14 (yayınlandı: 2026-12-26)
