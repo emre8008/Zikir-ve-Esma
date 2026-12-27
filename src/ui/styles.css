@@ -4822,3 +4822,60 @@ body.sessiz-on #toast {
   right: auto;
   left: 16px;
 }
+
+/* ===== 5.0.0-b16: kullanım kolaylığı ===== */
+/* Okuma araçları: simgenin altında kısa ad (sessiz ve odak modu gizli kalmasın) */
+.tools .tb {
+  height: auto;
+  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 2px 5px;
+  line-height: 1;
+}
+.tools .tb .ti {
+  line-height: 1;
+}
+.tools .tb .tl {
+  font-size: var(--f12);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+}
+@media (max-height: 700px) {
+  .tools .tb {
+    min-height: 48px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+}
+/* "Tekrar hoş geldin" kartı: yazı tam görünür, düğmeler alt satırda ve parmağa uygun */
+.resume {
+  flex-wrap: wrap;
+}
+.resume > .rbilgi {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.resume .rsub {
+  white-space: normal;
+  overflow: visible;
+}
+.resume .rtt {
+  -webkit-line-clamp: 2;
+}
+.resume > .btn {
+  flex: 1 1 auto;
+  min-height: var(--tap);
+}
+.resume > .xs {
+  width: var(--tap);
+  height: var(--tap);
+  font-size: var(--f15);
+}

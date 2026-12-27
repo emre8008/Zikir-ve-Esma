@@ -99,20 +99,19 @@ export function renderToday() {
       n = S.today[x.id] || 0,
       T = target(x),
       bn = mk("div", "resume"),
-      tx = mk("div");
-    tx.style.cssText = "flex:1;min-width:0";
+      tx = mk("div", "rbilgi");
+    // Boş seans (0 zikir) gösterilmez; yazı kesilmesin diye düğmeler alt satırda
+    const ls = S.lastSess && S.lastSess.n > 0 ? S.lastSess : null;
     tx.append(
       mk(
         "div",
         "rsub",
         "Tekrar hoş geldin" +
-          (S.lastSess
-            ? " · son seans " + Math.max(1, Math.round(S.lastSess.ms / 60000)) + " dk, " + S.lastSess.n + " zikir"
-            : ""),
+          (ls ? " · son seans " + Math.max(1, Math.round(ls.ms / 60000)) + " dk, " + ls.n + " zikir" : ""),
       ),
       mk("div", "rtt serif", first(x.t)),
     );
-    const go = mk("button", "btn", T && n < T ? "Devam · " + n + "/" + T : "Aç");
+    const go = mk("button", "btn", T && n < T ? (n ? "Devam · " : "Başla · ") + n + "/" + T : "Aç");
     go.style.padding = "8px 16px";
     go.onclick = () =>
       openItem(
@@ -120,6 +119,7 @@ export function renderToday() {
         S.recent.filter((i) => get(i)),
       );
     const cl = mk("button", "xs", "✕");
+    cl.setAttribute("aria-label", "Kartı kapat");
     cl.onclick = () => {
       assignRES(false);
       renderToday();
