@@ -27,7 +27,7 @@ Sıra:
 - [x] 3.9 İlk açılış (b9): dosyalar inerken kalp görünür (yavaş ağda ~1. sn; önceden ~1,9 sn boş ekran). Uygulamanın hazır olma süresi değişmedi (~2 sn). Dua ve söz metinleri (260 KB'ın ~113 KB'ı) ana sayfada hemen gerektiği için ayrılmadı
 - [x] 3.10 Sesli okuma b10–b11 ile eklendi, kullanıcı isteğiyle b12 ile kaldırıldı
 - [x] 3.11 Sessiz zikir modu (b13, kullanıcı isteği 2026-12-24): karanlık ekran, her yere dokunarak sayma, hiç ses yok; titreşim ayara göre (33'te çift, hedefte üçlü). Yayında; canlıda açılış, sayma, −1 ve çıkış denendi. Gerçek telefonda titreşim ve parlaklık denenmedi b14 (2026-12-26): kullanıcı telefonda yazıların okunmadığını bildirdi; okunur griler (≥4,5:1), karşıtlık testi; kullanıcı onayıyla yayınlandı, canlıda görüldü.
-- [x] 3.12 Kullanım kolaylığı (b16, kullanıcı isteği 2026-12-26 "Arayüzü kullanımı geliştir"): canlı site 500 px genişlikte gözden geçirildi, 4 öneri sunuldu; kullanıcı "Testleri yap" deyince önerilen ilk üçü yapıldı: soldan kaydırarak geri, okuma araçlarında adlar, Tekrar hoş geldin kartı. Önerilip yapılmayan: Zikir sekmesindeki kitap bölümlerini sade listeye çevirmek. Testler 390x844 ve 375x667. Yayında değil
+- [x] 3.12 Kullanım kolaylığı (b16, kullanıcı isteği 2026-12-26 "Arayüzü kullanımı geliştir"): canlı site 500 px genişlikte gözden geçirildi, 4 öneri sunuldu; kullanıcı "Testleri yap" deyince önerilen ilk üçü yapıldı: soldan kaydırarak geri, okuma araçlarında adlar, Tekrar hoş geldin kartı. Önerilip yapılmayan: Zikir sekmesindeki kitap bölümlerini sade listeye çevirmek. Testler 390x844 ve 375x667 (Chromium ve WebKit 109/109). Kullanıcı onayıyla 2026-12-27 yayınlandı, canlıda okuma düğmelerinin adları ve yeni kart görüldü; soldan kaydırma gerçek telefonda denenmedi
 - Beklemede: hesap ve eşitleme (kullanıcı: "Şimdilik dursun para harcamayalım"), widget (mağaza uygulaması gerekir)
 
 Ses kaynağı araştırması: QuranicAudio yalnızca kişisel kullanıma izin veriyor; alquran.cloud ses haklarının sahiplerinde olduğunu yazıyor. Aday: Wikimedia Commons'ta Aaqib Azeez'in "kendi eseri" dediği CC0 Bakara kaydı (arama özetinden; tüm sûreler ve hak sahipliği doğrulanmadı). Internet Archive'daki "kamu malı" etiketleri yükleyenin beyanı, tek başına yeterli değil.
@@ -52,7 +52,7 @@ Ses kaynağı araştırması: QuranicAudio yalnızca kişisel kullanıma izin ve
 | + | 5.0.0-b6: kitap gibi Kur'an, yeni menü, renkli okunuş, temalar, modlar, kendi ney kaydı, 170 söz | bitti, yayında değil |
 | 14 | Yayın | 5.0.0-b4 yayında; kullanıcı telefonda kayıtlarının durduğunu bildirdi |
 
-Yayında olan: 5.0.0-b14 (2026-12-26).
+Yayında olan: 5.0.0-b16 (2026-12-27).
 ## Kaldığımız yer
 b13 yayında. Kalan: gerçek telefonda deneme (ses kaydı, kilitli ekranda ses, pusula), izinli kıraat ve Arapça metin. Ayrıntı: dosyanın başındaki Aşama 3.
 ## "DEVAM ET" yazılınca
